@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <meta name="description" content="Live Festival Countdown with Greetings and Themes"/>
+
+  <title>Festival Countdown 🎉</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body class="app-body dark-theme">
+
+  <!-- HEADER CONTROLS -->
+  <header class="top-bar">
+    <div class="controls">
+      <select id="themeSelect" title="Select Theme">
+        <option value="dark">🌙 Dark</option>
+        <option value="vibrant">🎨 Vibrant</option>
+        <option value="minimal">⚪ Minimal</option>
+        <option value="creative">✨ Creative</option>
+      </select>
+
+      <select id="animationSelect" title="Select Animation Style">
+        <option value="subtle">Soft</option>
+        <option value="balanced">Balanced</option>
+        <option value="festive">🎉 Festive</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- MAIN HERO -->
+  <main class="main-wrapper">
+
+    <div class="hero">
+
+      <h2 id="clock" class="clock"></h2>
+
+      <h1 id="greeting" class="greeting"></h1>
+
+      <!-- COUNTDOWN -->
+      <div class="countdown-grid">
+        <div class="card"><span id="days"></span><p>Days</p></div>
+        <div class="card"><span id="hours"></span><p>Hours</p></div>
+        <div class="card"><span id="minutes"></span><p>Minutes</p></div>
+        <div class="card"><span id="seconds"></span><p>Seconds</p></div>
+      </div>
+
+      <p id="nextFestival" class="next-festival"></p>
+
+    </div>
+
+    <!-- MESSAGE + SHARE CARD -->
+    <div class="message-card">
+
+      <textarea id="customMsg" placeholder="Write your festival message..."></textarea>
+
+      <button class="share-main" onclick="shareMessage()">
+        📤 Share Greeting
+      </button>
+
+      <div class="share-buttons">
+        <button class="wa" onclick="shareWhatsApp()">WhatsApp</button>
+        <button class="fb" onclick="shareFacebook()">Facebook</button>
+        <button class="tw" onclick="shareTwitter()">Twitter</button>
+        <button class="cp" onclick="copyLink()">Copy</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
