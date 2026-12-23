@@ -2,10 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="description" content="Festival Countdown India — History, Greetings, Cards & Custom Links for Diwali, Holi, Eid, Christmas and 50+ festivals"/>
+<meta name="description" content="Festival Countdown India — History, Greetings, Cards & Custom Links for Diwali, Holi, Eid, Christmas and 40+ festivals"/>
 <meta name="keywords" content="diwali history,holi history,eid history,christmas history,festival greetings india,festival countdown"/>
+<meta property="og:title" content="FestivCount — Festival History, Greetings & Cards"/>
+<meta property="og:description" content="Live festival countdowns, history articles, customisable greeting cards, and personalised share links for Diwali, Holi, Eid, Christmas & more."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="FestivCount — Festival History, Greetings & Cards"/>
+<meta name="twitter:description" content="Live festival countdowns, history articles, customisable greeting cards, and personalised share links."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E"/>
 <title>🎉 FestivCount — Festival History, Greetings & Cards</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<!-- AdSense: disabled while publisher ID is a placeholder. Set ADSENSE_CONFIG.enabled = true and replace client/slot IDs in script below once approved. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +43,9 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
 .nav-tab.active,.nav-tab:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 /* AD */
-.ad-top{width:100%;background:var(--ad-bg);border-bottom:1px solid var(--border);display:flex;justify-content:center;align-items:center;padding:8px 16px;min-height:70px}
+.ad-top,.ad-mid,.ad-sidebar,.modal-ad{display:none}
+body.ads-enabled .ad-top,body.ads-enabled .ad-mid,body.ads-enabled .ad-sidebar,body.ads-enabled .modal-ad{display:flex}
+.ad-top{width:100%;background:var(--ad-bg);border-bottom:1px solid var(--border);justify-content:center;align-items:center;padding:8px 16px;min-height:70px}
 .ad-label{font-size:0.62rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;text-align:center;margin-bottom:3px}
 .ad-slot{width:100%;display:flex;flex-direction:column;align-items:center}
 
@@ -64,7 +73,7 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;animation:fadeUp 0.7s ease both}
 .festival-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:6px 18px;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;color:var(--muted);backdrop-filter:var(--blur)}
 .clock{font-size:0.85rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
-.greeting{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,7vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 0%,var(--accent-b) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.greeting{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,7vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-0.02em;background:linear-gradient(135deg,var(--text) 0%,var(--accent-b) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;overflow-wrap:anywhere;max-width:100%}
 .sub-greeting{font-size:0.95rem;color:var(--muted);max-width:420px;line-height:1.6;text-align:center}
 .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:480px;animation:fadeUp 0.7s 0.12s ease both}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 8px 14px;backdrop-filter:var(--blur);display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;cursor:default}
@@ -81,6 +90,7 @@ body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans
 .tpl-btn{padding:4px 12px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.72rem;font-weight:500;cursor:pointer;transition:all 0.2s}
 .tpl-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--glow)}
 .name-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--border);background:rgba(0,0,0,0.15);transition:border-color 0.2s,box-shadow 0.2s}
+body.minimal .name-row,body.minimal textarea#customMsg{background:var(--bg2)}
 .name-row:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
 .name-icon{font-size:1rem;user-select:none}
 .name-row input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;font-weight:500}
@@ -246,14 +256,18 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 @keyframes burstOut{0%{transform:scale(0);opacity:1}100%{transform:scale(3);opacity:0}}
 .greeting.glow{animation:glowPulse 1.3s ease forwards}
 .greeting.pulse{animation:scaleBounce 0.7s ease}
-.confetti{position:fixed;top:-40px;pointer-events:none;z-index:9998;border-radius:2px;animation:confettiFall linear forwards}
-.petal{position:fixed;top:-30px;pointer-events:none;z-index:9998;border-radius:50% 0 50% 0;animation:petalSway linear forwards}
-.snowflake{position:fixed;top:-10px;pointer-events:none;z-index:9998;color:white;animation:snowFall linear forwards}
-.eid-star{position:fixed;pointer-events:none;z-index:9998;font-size:1rem;animation:starTwinkle ease-in-out infinite}
-.burst-dot{position:fixed;pointer-events:none;z-index:9998;border-radius:50%;animation:burstOut ease-out forwards}
+.confetti{position:fixed;top:-40px;pointer-events:none;z-index:50;border-radius:2px;animation:confettiFall linear forwards}
+.petal{position:fixed;top:-30px;pointer-events:none;z-index:50;border-radius:50% 0 50% 0;animation:petalSway linear forwards}
+.snowflake{position:fixed;top:-10px;pointer-events:none;z-index:50;color:white;animation:snowFall linear forwards}
+.eid-star{position:fixed;pointer-events:none;z-index:50;font-size:1rem;animation:starTwinkle ease-in-out infinite}
+.burst-dot{position:fixed;pointer-events:none;z-index:50;border-radius:50%;animation:burstOut ease-out forwards}
+.fest-diya{position:fixed;z-index:50;pointer-events:none}
+.empty-state{text-align:center;padding:28px 16px;color:var(--muted);font-size:0.88rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 @media(max-width:860px){.content-grid{grid-template-columns:1fr;padding:28px 16px}.main-col{padding-right:0}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar-card,.ad-sidebar{flex:1;min-width:240px}}
-@media(max-width:540px){.top-bar{padding:12px 14px;flex-wrap:wrap;gap:8px}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.top-bar{padding:12px 14px;flex-wrap:wrap;gap:8px}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.modal-content{padding:20px 18px 28px}.modal-title{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body class="dark">
@@ -261,17 +275,15 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <div id="festBg"></div>
 <div class="toast" id="toast"></div>
 <div class="cal-tooltip" id="calTooltip"></div>
-<div id="articleModal" class="modal-overlay">
+<div id="articleModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-box">
     <div class="modal-hero" id="modalHero"></div>
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" type="button" aria-label="Close article" onclick="closeModal()">✕</button>
     <div class="modal-content">
       <h1 class="modal-title" id="modalTitle"></h1>
       <div class="modal-meta" id="modalMeta"></div>
-      <div class="modal-ad">
+      <div class="modal-ad" id="adModalSlot">
         <div class="ad-label">Advertisement</div>
-        <ins class="adsbygoogle" style="display:block;width:100%;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5566778899" data-ad-format="fluid" data-full-width-responsive="true"></ins>
-        <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script>
       </div>
       <div class="article-prose" id="modalBody"></div>
     </div>
@@ -279,24 +291,22 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 </div>
 
 <div class="page">
-<div class="ad-top"><div class="ad-slot"><div class="ad-label">Advertisement</div>
-<ins class="adsbygoogle" style="display:block;width:100%;max-width:728px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div></div>
+<div class="ad-top" id="adTopSlot"><div class="ad-slot"><div class="ad-label">Advertisement</div></div></div>
 
 <header class="top-bar">
   <div class="brand">🎉 FestivCount</div>
   <div class="controls">
-    <div class="custom-select"><select id="themeSelect"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
-    <div class="custom-select"><select id="animationSelect"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
-    <div class="custom-select"><select id="countrySelect"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
+    <div class="custom-select"><select id="themeSelect" aria-label="Select theme"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
+    <div class="custom-select"><select id="animationSelect" aria-label="Select animation mode"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
+    <div class="custom-select"><select id="countrySelect" aria-label="Select country holidays"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
   </div>
 </header>
 
-<nav class="main-nav">
-  <button class="nav-tab active" data-tab="home">🏠 Home</button>
-  <button class="nav-tab" data-tab="history">📖 Festival History</button>
-  <button class="nav-tab" data-tab="cards">🎨 Greeting Cards</button>
-  <button class="nav-tab" data-tab="link">🔗 Custom Link</button>
+<nav class="main-nav" role="tablist" aria-label="Main sections">
+  <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home">🏠 Home</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="history">📖 Festival History</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="cards">🎨 Greeting Cards</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="link">🔗 Custom Link</button>
 </nav>
 
 <div class="content-grid">
@@ -318,9 +328,7 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
     <p class="next-festival" id="nextFestival"></p>
   </div>
 
-  <div class="ad-mid"><div class="ad-label">Advertisement</div>
-  <ins class="adsbygoogle" style="display:block;width:100%;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0987654321" data-ad-format="fluid" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>
+  <div class="ad-mid" id="adMidSlot"><div class="ad-label">Advertisement</div></div>
 
   <div class="message-card">
     <div class="msg-header">
@@ -387,30 +395,31 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
     <p class="link-intro">Generate a personalised greeting link to send to friends & family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.</p>
     <div class="link-stats" id="linkStats" style="margin-bottom:24px">
       <div class="stat-box"><div class="stat-num" id="statLinks">0</div><div class="stat-label">Links Created</div></div>
-      <div class="stat-box"><div class="stat-num" id="statFests">50+</div><div class="stat-label">Festivals</div></div>
+      <div class="stat-box"><div class="stat-num" id="statFests">40+</div><div class="stat-label">Festivals</div></div>
       <div class="stat-box"><div class="stat-num" id="statShares">0</div><div class="stat-label">Times Shared</div></div>
     </div>
     <div class="link-form">
-      <div class="link-field"><label>👤 Your Name</label><input type="text" id="linkName" placeholder="e.g. Priya Sharma" maxlength="40"/></div>
-      <div class="link-field"><label>💬 Message for your friend</label><input type="text" id="linkMsg" placeholder="e.g. Wishing you a sparkling Diwali!" maxlength="120"/></div>
-      <div class="link-field"><label>🎉 Festival</label>
+      <div class="link-field"><label for="linkName">👤 Your Name</label><input type="text" id="linkName" placeholder="e.g. Priya Sharma" maxlength="40"/></div>
+      <div class="link-field"><label for="linkMsg">💬 Message for your friend</label><input type="text" id="linkMsg" placeholder="e.g. Wishing you a sparkling Diwali!" maxlength="120"/></div>
+      <div class="link-field"><label for="linkFest">🎉 Festival</label>
         <div class="custom-select" style="width:100%"><select id="linkFest" style="width:100%;min-width:unset"></select></div>
       </div>
-      <div class="link-field"><label>🎨 Link Theme</label>
+      <div class="link-field"><label for="linkTheme">🎨 Link Theme</label>
         <div class="custom-select" style="width:100%"><select id="linkTheme" style="width:100%;min-width:unset">
           <option value="dark">🌙 Dark Glow</option><option value="golden">✨ Golden</option>
           <option value="vibrant">🔮 Vibrant</option><option value="ocean">🌊 Ocean</option>
+          <option value="minimal">☀️ Minimal</option>
         </select></div>
       </div>
-      <button class="gen-btn" onclick="generateLink()">✨ Generate My Link</button>
+      <button class="gen-btn" type="button" onclick="generateLink()">✨ Generate My Link</button>
     </div>
     <div class="link-result" id="linkResult">
       <div class="link-result-label">🔗 Your Personalised Link</div>
       <div class="link-url" id="linkUrl"></div>
       <div class="link-actions">
-        <button class="link-actions button btn-copy" onclick="copyGeneratedLink()">📋 Copy</button>
-        <button class="link-actions button btn-wa" onclick="shareGenWA()">WhatsApp</button>
-        <button class="link-actions button btn-tw" onclick="shareGenTW()">Twitter</button>
+        <button class="btn-copy" type="button" onclick="copyGeneratedLink()">📋 Copy</button>
+        <button class="btn-wa" type="button" onclick="shareGenWA()">WhatsApp</button>
+        <button class="btn-tw" type="button" onclick="shareGenTW()">Twitter</button>
       </div>
       <div class="link-preview" id="linkPreview"></div>
     </div>
@@ -422,15 +431,13 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <!-- SIDEBAR -->
 <div class="sidebar">
   <div class="sidebar-card calendar-card">
-    <div class="cal-header"><div class="cal-month" id="calMonth">April 2026</div><div class="cal-nav"><button onclick="changeMonth(-1)">‹</button><button onclick="changeMonth(1)">›</button></div></div>
+    <div class="cal-header"><div class="cal-month" id="calMonth">April 2026</div><div class="cal-nav"><button type="button" aria-label="Previous month" onclick="changeMonth(-1)">‹</button><button type="button" aria-label="Next month" onclick="changeMonth(1)">›</button></div></div>
     <div class="cal-days-header"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="cal-legend"><div class="cal-legend-dot"></div><span>Festival day</span></div>
   </div>
   <div class="sidebar-card"><div class="section-title">⏳ Coming Soon</div><div class="upcoming-list" id="upcomingList"></div></div>
-  <div class="ad-sidebar"><div class="ad-label">Advertisement</div>
-  <ins class="adsbygoogle" style="display:block;width:100%;min-height:250px;" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1122334455" data-ad-format="rectangle" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>
+  <div class="ad-sidebar" id="adSidebarSlot"><div class="ad-label">Advertisement</div></div>
 </div>
 
 </div><!-- /content-grid -->
@@ -438,6 +445,41 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 </div><!-- /page -->
 
 <script>
+/* ══ CONFIG ══ */
+const VALID_THEMES=new Set(["dark","vibrant","minimal","golden","ocean"]);
+const ADSENSE_CONFIG={
+  enabled:false, // Set to true after replacing with your approved AdSense publisher ID & slots
+  client:"ca-pub-XXXXXXXXXXXXXXXX",
+  slots:{top:"1234567890",mid:"0987654321",sidebar:"1122334455",modal:"5566778899"}
+};
+function initAds(){
+  if(!ADSENSE_CONFIG.enabled||!ADSENSE_CONFIG.client||ADSENSE_CONFIG.client.includes("XXXX"))return;
+  document.body.classList.add("ads-enabled");
+  const script=document.createElement("script");
+  script.async=true;
+  script.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
+  script.crossOrigin="anonymous";
+  document.head.appendChild(script);
+  const map=[
+    ["adTopSlot",ADSENSE_CONFIG.slots.top,"horizontal","display:block;width:100%;max-width:728px;"],
+    ["adMidSlot",ADSENSE_CONFIG.slots.mid,"fluid","display:block;width:100%;"],
+    ["adSidebarSlot",ADSENSE_CONFIG.slots.sidebar,"rectangle","display:block;width:100%;min-height:250px;"],
+    ["adModalSlot",ADSENSE_CONFIG.slots.modal,"fluid","display:block;width:100%;"]
+  ];
+  map.forEach(([id,slot,fmt,style])=>{
+    const host=document.getElementById(id);if(!host)return;
+    const ins=document.createElement("ins");
+    ins.className="adsbygoogle";
+    ins.style.cssText=style;
+    ins.dataset.adClient=ADSENSE_CONFIG.client;
+    ins.dataset.adSlot=slot;
+    ins.dataset.adFormat=fmt;
+    ins.dataset.fullWidthResponsive="true";
+    host.appendChild(ins);
+    (window.adsbygoogle=window.adsbygoogle||[]).push({});
+  });
+}
+
 /* ══ CANVAS ══ */
 const canvas=document.getElementById("bgCanvas"),ctx=canvas.getContext("2d");
 let W,H,stars=[];
@@ -449,17 +491,40 @@ resize();initStars();drawStars();window.addEventListener("resize",()=>{resize();
 
 /* ══ FESTIVAL BG FX ══ */
 const festBgCfg={"Diwali":{type:"diyas",colors:["#ff9d00","#ff6b00","#ffcc00"],gradient:"radial-gradient(ellipse at 50% 80%,rgba(255,150,0,0.25),transparent 60%)"},"Holi":{type:"petals",colors:["#ff3cac","#00f2fe","#43e97b","#fa709a","#fee140"],gradient:"radial-gradient(ellipse at 30% 40%,rgba(255,60,172,0.2),transparent 50%)"},"Christmas":{type:"snow",colors:["#ffffff","#c8e6ff"],gradient:"radial-gradient(ellipse at 50% 0%,rgba(100,180,255,0.18),transparent 60%)"},"Christmas Eve":{type:"snow",colors:["#ffffff","#c8e6ff"],gradient:"radial-gradient(ellipse at 50% 0%,rgba(100,180,255,0.15),transparent 60%)"},"Eid al-Fitr":{type:"stars",colors:["#ffd700","#c0a000","#fff7c0"],gradient:"radial-gradient(ellipse at 50% 30%,rgba(200,160,0,0.2),transparent 60%)"},"Eid al-Adha":{type:"stars",colors:["#ffd700","#c0a000"],gradient:"radial-gradient(ellipse at 50% 30%,rgba(200,160,0,0.2),transparent 60%)"},"New Year's Day":{type:"burst",colors:["#ff5f57","#ffd93d","#6bcb77","#4d96ff","#ff6bff"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(255,95,87,0.2),transparent 60%)"},"New Year's Eve":{type:"burst",colors:["#ff5f57","#ffd93d","#4d96ff"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(255,95,87,0.2),transparent 60%)"},"Republic Day":{type:"confetti",colors:["#ff9933","#ffffff","#138808"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(255,153,51,0.15),transparent 60%)"},"Independence Day":{type:"confetti",colors:["#ff9933","#ffffff","#138808"],gradient:""},"Navratri":{type:"petals",colors:["#ff69b4","#ff1493","#ffd700","#9370db"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(255,105,180,0.2),transparent 60%)"},"Valentine's Day":{type:"hearts",colors:["#ff1493","#ff69b4"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(255,20,147,0.2),transparent 60%)"},"Halloween":{type:"confetti",colors:["#ff6600","#660099","#cc3300"],gradient:"radial-gradient(ellipse at 50% 50%,rgba(102,0,153,0.25),transparent 60%)"},"default":{type:"confetti",colors:["#ff5f57","#ffd93d","#38bdf8","#c084fc","#34d399"],gradient:""}};
-function clearBgFx(){document.querySelectorAll(".petal,.snowflake,.eid-star,.burst-dot").forEach(e=>e.remove());document.getElementById("festBg").style.opacity="0";document.getElementById("festBg").style.background="none"}
-function triggerFestBg(n){clearBgFx();const c=festBgCfg[n]||festBgCfg["default"];const bg=document.getElementById("festBg");bg.style.background=c.gradient;bg.style.opacity="1";if(c.type==="petals"||c.type==="hearts"){for(let i=0;i<25;i++)setTimeout(()=>spawnPetal(c.colors,c.type),i*200);setInterval(()=>spawnPetal(c.colors,c.type),800)}if(c.type==="snow"){for(let i=0;i<30;i++)setTimeout(spawnSnow,i*150);setInterval(spawnSnow,500)}if(c.type==="stars")spawnEidStars(c.colors);if(c.type==="burst")spawnBurst(c.colors);if(c.type==="diyas")startDiyas();if(c.type==="confetti")spawnBgConfetti(c.colors)}
-function spawnPetal(colors,type){const p=document.createElement("div");p.className="petal";const isH=(type==="hearts");p.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*12+8}px;height:${Math.random()*12+8}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*4+4}s;animation-delay:${Math.random()*0.5}s;opacity:${Math.random()*0.6+0.4};border-radius:${isH?"50% 0 50% 0":"50% 10% 50% 10%"}`;if(isH){p.innerHTML="❤️";p.style.background="none";p.style.fontSize=`${Math.random()*12+10}px`}document.body.appendChild(p);setTimeout(()=>p.remove(),8000)}
-function spawnSnow(){const s=document.createElement("div");s.className="snowflake";s.style.cssText=`left:${Math.random()*100}vw;font-size:${Math.random()*14+8}px;animation-duration:${Math.random()*5+5}s;opacity:${Math.random()*0.6+0.3}`;s.textContent=["❄","❅","❆","·"][Math.floor(Math.random()*4)];document.body.appendChild(s);setTimeout(()=>s.remove(),10000)}
+let bgTimers=[],activeBgFestival=null;
+function registerBgTimer(id,isInterval=false){bgTimers.push({id,isInterval});return id}
+function clearBgFx(){
+  bgTimers.forEach(t=>t.isInterval?clearInterval(t.id):clearTimeout(t.id));
+  bgTimers=[];activeBgFestival=null;
+  document.querySelectorAll(".petal,.snowflake,.eid-star,.burst-dot,.fest-diya,.confetti").forEach(e=>e.remove());
+  const bg=document.getElementById("festBg");bg.style.opacity="0";bg.style.background="none";
+}
+function triggerFestBg(n){
+  if(activeBgFestival===n)return;
+  clearBgFx();activeBgFestival=n;
+  const c=festBgCfg[n]||festBgCfg["default"];const bg=document.getElementById("festBg");bg.style.background=c.gradient;bg.style.opacity="1";
+  if(c.type==="petals"||c.type==="hearts"){
+    for(let i=0;i<20;i++)registerBgTimer(setTimeout(()=>spawnPetal(c.colors,c.type),i*200));
+    registerBgTimer(setInterval(()=>spawnPetal(c.colors,c.type),900),true);
+  }
+  if(c.type==="snow"){
+    for(let i=0;i<24;i++)registerBgTimer(setTimeout(spawnSnow,i*150));
+    registerBgTimer(setInterval(spawnSnow,550),true);
+  }
+  if(c.type==="stars")spawnEidStars(c.colors);
+  if(c.type==="burst")spawnBurst(c.colors);
+  if(c.type==="diyas")startDiyas();
+  if(c.type==="confetti")spawnBgConfetti(c.colors);
+}
+function spawnPetal(colors,type){const p=document.createElement("div");p.className="petal";const isH=(type==="hearts");p.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*12+8}px;height:${Math.random()*12+8}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*4+4}s;animation-delay:${Math.random()*0.5}s;opacity:${Math.random()*0.6+0.4};border-radius:${isH?"50% 0 50% 0":"50% 10% 50% 10%"}`;if(isH){p.textContent="❤️";p.style.background="none";p.style.fontSize=`${Math.random()*12+10}px`}document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}
+function spawnSnow(){const s=document.createElement("div");s.className="snowflake";s.style.cssText=`left:${Math.random()*100}vw;font-size:${Math.random()*14+8}px;animation-duration:${Math.random()*5+5}s;opacity:${Math.random()*0.6+0.3}`;s.textContent=["❄","❅","❆","·"][Math.floor(Math.random()*4)];document.body.appendChild(s);setTimeout(()=>s.remove(),10500)}
 function spawnEidStars(colors){for(let i=0;i<20;i++){const s=document.createElement("div");s.className="eid-star";s.textContent=["★","✦","✧","☽"][Math.floor(Math.random()*4)];s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;color:${colors[Math.floor(Math.random()*colors.length)]};font-size:${Math.random()*14+8}px;animation-duration:${Math.random()*2+1}s;animation-delay:${Math.random()*2}s`;document.body.appendChild(s)}}
-function spawnBurst(colors){const cx=window.innerWidth/2,cy=window.innerHeight/3;for(let i=0;i<40;i++){const d=document.createElement("div");d.className="burst-dot";const a=Math.random()*Math.PI*2,r=Math.random()*40+20;d.style.cssText=`left:${cx+Math.cos(a)*r}px;top:${cy+Math.sin(a)*r}px;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*0.6+0.4}s;animation-delay:${Math.random()*0.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3000)}setTimeout(()=>spawnBurst(colors),2500)}
-function startDiyas(){for(let i=0;i<12;i++){const d=document.createElement("div");d.style.cssText=`position:fixed;bottom:${Math.random()*20+5}%;left:${Math.random()*100}vw;font-size:${Math.random()*20+14}px;animation:flameDance ${Math.random()*1+0.8}s ease-in-out infinite;z-index:9998;pointer-events:none`;d.textContent="🪔";document.body.appendChild(d)}}
-function spawnBgConfetti(colors){for(let i=0;i<30;i++)setTimeout(()=>{const c=document.createElement("div");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?"50%":"2px"};animation-duration:${Math.random()*2.5+3}s;animation-delay:${Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),6000)},i*100)}
+function spawnBurst(colors){const cx=window.innerWidth/2,cy=window.innerHeight/3;for(let i=0;i<36;i++){const d=document.createElement("div");d.className="burst-dot";const a=Math.random()*Math.PI*2,r=Math.random()*40+20;d.style.cssText=`left:${cx+Math.cos(a)*r}px;top:${cy+Math.sin(a)*r}px;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*0.6+0.4}s;animation-delay:${Math.random()*0.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}registerBgTimer(setTimeout(()=>spawnBurst(colors),2600))}
+function startDiyas(){for(let i=0;i<12;i++){const d=document.createElement("div");d.className="fest-diya";d.style.cssText=`bottom:${Math.random()*20+5}%;left:${Math.random()*95}vw;font-size:${Math.random()*20+14}px;animation:flameDance ${Math.random()*1+0.8}s ease-in-out infinite;`;d.textContent="🪔";document.body.appendChild(d)}}
+function spawnBgConfetti(colors){for(let i=0;i<30;i++)registerBgTimer(setTimeout(()=>{const c=document.createElement("div");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?"50%":"2px"};animation-duration:${Math.random()*2.5+3}s;animation-delay:${Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),6500)},i*100))}
 
 /* ══ FESTIVAL DATA ══ */
-const festivals=[
+const baseFestivals=[
   {name:"New Year's Day",date:"01-01",emoji:"🎆",cat:"National",msg:["Wishing you a year filled with joy, health, and prosperity! 🎆 Happy New Year!","365 new days, 365 new chances. Let's make it count! Happy New Year! 🥂"]},
   {name:"Guru Gobind Singh Jayanti",date:"01-06",emoji:"🙏",cat:"Sikh",msg:["Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh! 🙏 Happy Guru Gobind Singh Jayanti!"]},
   {name:"Lohri",date:"01-13",emoji:"🔥",cat:"Sikh",msg:["Happy Lohri! 🔥 May the bonfire of Lohri warm your heart and bring prosperity!"]},
@@ -561,8 +626,29 @@ const el={
   charCount:document.getElementById("charCount"),calGrid:document.getElementById("calGrid"),
   calMonth:document.getElementById("calMonth"),calTooltip:document.getElementById("calTooltip"),
 };
+let festivals=[...baseFestivals];
 let animationMode="subtle",activeFilter="All",calYear=new Date().getFullYear(),calMon=new Date().getMonth();
-let linkCount=parseInt(localStorage.getItem("lc")||0),shareCount=parseInt(localStorage.getItem("sc")||0);
+let hasSharedGreeting=false,sharedParams=null,lastFocusedEl=null;
+
+/* ══ SAFE STORAGE & ESCAPING ══ */
+function storageGet(k,fallback=""){try{const v=localStorage.getItem(k);return v===null?fallback:v}catch(e){return fallback}}
+function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function seededRand(seed){let x=Math.sin(seed++)*10000;return x-Math.floor(x)}
+function formatFestDate(mmdd){const[m,d]=mmdd.split("-").map(Number);const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return`${d} ${months[m-1]||""}`.trim()}
+function copyText(text,okMsg){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>showToast(okMsg)).catch(()=>fallbackCopy(text,okMsg));
+  }else{fallbackCopy(text,okMsg)}
+}
+function fallbackCopy(text,okMsg){
+  try{const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:-9999px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand("copy");ta.remove();showToast(ok?okMsg:"⚠️ Copy failed")}
+  catch(e){showToast("⚠️ Copy failed")}
+}
+function openExternal(url){window.open(url,"_blank","noopener,noreferrer")}
+
+let linkCount=parseInt(storageGet("lc","0"),10)||0;
+let shareCount=parseInt(storageGet("sc","0"),10)||0;
 
 /* ══ HELPERS ══ */
 const pad=n=>String(n).padStart(2,"0");
@@ -575,64 +661,78 @@ function getNextFestival(){
 }
 function getUpcoming(n=6){const now=new Date();return festivals.map(f=>{const[m,d]=f.date.split("-").map(Number);const fd=new Date(now.getFullYear(),m-1,d);if(fd<=now)fd.setFullYear(now.getFullYear()+1);return{...f,full:fd,diff:fd-now}}).sort((a,b)=>a.diff-b.diff).slice(0,n)}
 function daysUntil(s){const now=new Date();const[m,d]=s.split("-").map(Number);const fd=new Date(now.getFullYear(),m-1,d);if(fd<=now)fd.setFullYear(now.getFullYear()+1);return Math.ceil((fd-now)/86400000)}
-function getRandMsg(f){if(!f.msg||!f.msg.length)return`🎉 Happy ${f.name}! ✨`;return f.msg[Math.floor(Math.random()*f.msg.length)]}
+function getRandMsg(f){if(!f||!f.msg||!f.msg.length)return`🎉 Happy ${f?f.name:"Festival"}! ✨`;return f.msg[Math.floor(Math.random()*f.msg.length)]}
 function getUser(){return(el.userName.value||"").trim()}
-function showToast(m){el.toast.innerText=m;el.toast.classList.add("show");setTimeout(()=>el.toast.classList.remove("show"),2800)}
+let toastTimer=null;
+function showToast(m){el.toast.textContent=m;el.toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.toast.classList.remove("show"),2800)}
 
 /* ══ TAB NAVIGATION ══ */
 document.querySelectorAll(".nav-tab").forEach(btn=>{
   btn.addEventListener("click",()=>{
-    document.querySelectorAll(".nav-tab").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
+    document.querySelectorAll(".nav-tab").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false")});
+    btn.classList.add("active");btn.setAttribute("aria-selected","true");
     const tab=btn.dataset.tab;
     document.querySelectorAll(".section-page").forEach(p=>p.classList.remove("active"));
     document.getElementById("tab-"+tab).classList.add("active");
-    if(tab==="history")renderArticles();
+    if(tab==="history")renderArticles(document.getElementById("historySearch").value);
     if(tab==="cards")renderCards();
     if(tab==="link")updateLinkStats();
   });
 });
 
 /* ══ CLOCK ══ */
-function updateClock(){el.clock.innerText=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}
+function updateClock(){el.clock.textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}
 setInterval(updateClock,1000);updateClock();
 
 /* ══ UI / COUNTDOWN ══ */
 function updateUI(){
+  if(hasSharedGreeting)return;
   const f=getTodayFestival();
-  if(f){el.greeting.innerText=`${f.emoji} Happy ${f.name}!`;el.badge.innerText=`🎉 ${f.cat} — Today!`;el.subGreeting.innerText=getRandMsg(f);triggerFestBg(f.name);triggerAnimation()}
-  else{const next=getNextFestival();el.greeting.innerText="✨ Have a Wonderful Day!";el.badge.innerText=`🗓 Next: ${next?next.name:"Festival"} soon`;el.subGreeting.innerText=next?`${next.emoji} ${next.name} is coming up!`:"";clearBgFx()}
+  if(f){el.greeting.innerText=`${f.emoji} Happy ${f.name}!`;el.badge.textContent=`🎉 ${f.cat} — Today!`;el.subGreeting.textContent=getRandMsg(f);triggerFestBg(f.name);triggerAnimation()}
+  else{const next=getNextFestival();el.greeting.innerText="✨ Have a Wonderful Day!";el.badge.textContent=`🗓 Next: ${next?next.name:"Festival"} soon`;el.subGreeting.textContent=next?`${next.emoji} ${next.name} is coming up!`:"";clearBgFx()}
 }
 function updateCountdown(){
   const n=getNextFestival();if(!n)return;const diff=n.full-new Date();if(diff<=0)return;
-  el.days.innerText=pad(Math.floor(diff/86400000));el.hours.innerText=pad(Math.floor((diff/3600000)%24));
-  el.minutes.innerText=pad(Math.floor((diff/60000)%60));el.seconds.innerText=pad(Math.floor((diff/1000)%60));
-  el.nextFestival.innerText=`🗓 Counting down to ${n.emoji} ${n.name}`;
+  el.days.textContent=pad(Math.floor(diff/86400000));el.hours.textContent=pad(Math.floor((diff/3600000)%24));
+  el.minutes.textContent=pad(Math.floor((diff/60000)%60));el.seconds.textContent=pad(Math.floor((diff/1000)%60));
+  el.nextFestival.textContent=`🗓 Counting down to ${n.emoji} ${n.name}`;
 }
 
 /* ══ THEME / ANIMATION ══ */
-document.getElementById("themeSelect").addEventListener("change",e=>document.body.className=e.target.value);
+function applyTheme(theme){const safe=VALID_THEMES.has(theme)?theme:"dark";document.body.className=ADSENSE_CONFIG.enabled&&document.body.classList.contains("ads-enabled")?`${safe} ads-enabled`:safe;const sel=document.getElementById("themeSelect");if(sel)sel.value=safe}
+document.getElementById("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
 document.getElementById("animationSelect").addEventListener("change",e=>animationMode=e.target.value);
 function triggerAnimation(){const cls=animationMode==="balanced"?"pulse":animationMode==="subtle"?"glow":null;if(cls){el.greeting.classList.add(cls);setTimeout(()=>el.greeting.classList.remove(cls),1300)}if(animationMode==="festive")spawnConfetti()}
-function spawnConfetti(){const colors=["#ff5f57","#ff8c42","#bf5fff","#38bdf8","#34d399","#f472b6","#fbbf24"];for(let i=0;i<50;i++){const c=document.createElement("div");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?"50%":"2px"};animation-duration:${Math.random()*2.5+2.5}s;animation-delay:${Math.random()*.8}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
+function spawnConfetti(){const colors=["#ff5f57","#ff8c42","#bf5fff","#38bdf8","#34d399","#f472b6","#fbbf24"];for(let i=0;i<50;i++){const c=document.createElement("div");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?"50%":"2px"};animation-duration:${Math.random()*2.5+2.5}s;animation-delay:${Math.random()*.8}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
 
 /* ══ FESTIVAL LIST ══ */
+function findArticleForFestival(name){
+  const lower=name.toLowerCase();
+  return articles.find(a=>a.name.toLowerCase()===lower||lower.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(lower));
+}
 function renderFestivalList(filter="All"){
   const today=todayStr();const list=filter==="All"?festivals:festivals.filter(f=>f.cat===filter);
+  if(!list.length){el.festList.innerHTML=`<div class="empty-state">No festivals found in this category.</div>`;return}
   el.festList.innerHTML=list.map(f=>{
     const isToday=f.date===today;const days=daysUntil(f.date);
-    const art=articles.find(a=>a.name===f.name||f.name.includes(a.name)||a.name.includes(f.name));
-    return`<div class="fest-item ${isToday?"today":""}" onclick="loadFestivalMsg('${f.name.replace(/'/g,"\\'")}')">
-      <div class="fest-left"><span class="fest-emoji">${f.emoji}</span><div><div class="fest-name">${f.name}</div><div class="fest-cat">${f.cat}</div></div></div>
+    const art=findArticleForFestival(f.name);
+    return`<div class="fest-item ${isToday?"today":""}" data-fest="${escapeHtml(f.name)}">
+      <div class="fest-left"><span class="fest-emoji">${escapeHtml(f.emoji)}</span><div><div class="fest-name">${escapeHtml(f.name)}</div><div class="fest-cat">${escapeHtml(f.cat)} · ${escapeHtml(formatFestDate(f.date))}</div></div></div>
       <div style="display:flex;align-items:center;gap:8px">
         ${isToday?'<span class="fest-today-tag">TODAY</span>':`<span class="fest-date">${days}d</span>`}
-        ${art?`<button class="fest-read-btn" onclick="event.stopPropagation();openArticle('${art.id}')">Read</button>`:""}
+        ${art?`<button class="fest-read-btn" type="button" data-article="${escapeHtml(art.id)}">Read</button>`:""}
       </div>
     </div>`;
   }).join("");
 }
+el.festList.addEventListener("click",e=>{
+  const readBtn=e.target.closest(".fest-read-btn");
+  if(readBtn){e.stopPropagation();openArticle(readBtn.dataset.article);return}
+  const item=e.target.closest(".fest-item");
+  if(item&&item.dataset.fest)loadFestivalMsg(item.dataset.fest);
+});
 function loadFestivalMsg(name){
-  const f=festivals.find(f=>f.name===name);if(!f)return;
+  const f=festivals.find(x=>x.name===name);if(!f)return;
   const uname=getUser();let msg=getRandMsg(f);if(uname)msg+=`\n\n— ${uname}`;
   el.msg.value=msg;updateCharCount();
   document.querySelector('[data-tab="home"]')?.click();
@@ -640,14 +740,21 @@ function loadFestivalMsg(name){
 }
 document.getElementById("filterTabs").addEventListener("click",e=>{
   const btn=e.target.closest(".tab");if(!btn)return;
-  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active");
+  document.querySelectorAll("#filterTabs .tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active");
   activeFilter=btn.dataset.cat;renderFestivalList(activeFilter);
 });
 
 /* ══ UPCOMING ══ */
 function renderUpcoming(){
-  el.upcoming.innerHTML=getUpcoming(6).map(f=>{const days=Math.ceil(f.diff/86400000);return`<div class="upcoming-item" onclick="loadFestivalMsg('${f.name.replace(/'/g,"\\'")}')"><div class="upcoming-days">${days}<span>days</span></div><div class="upcoming-info"><div class="upcoming-name">${f.emoji} ${f.name}</div><div class="upcoming-date">${f.cat}</div></div></div>`}).join("");
+  el.upcoming.innerHTML=getUpcoming(6).map(f=>{
+    const days=Math.ceil(f.diff/86400000);
+    return`<div class="upcoming-item" data-fest="${escapeHtml(f.name)}"><div class="upcoming-days">${days}<span>days</span></div><div class="upcoming-info"><div class="upcoming-name">${escapeHtml(f.emoji)} ${escapeHtml(f.name)}</div><div class="upcoming-date">${escapeHtml(formatFestDate(f.date))} · ${escapeHtml(f.cat)}</div></div></div>`;
+  }).join("");
 }
+el.upcoming.addEventListener("click",e=>{
+  const item=e.target.closest(".upcoming-item");
+  if(item&&item.dataset.fest)loadFestivalMsg(item.dataset.fest);
+});
 
 /* ══ CALENDAR ══ */
 function renderCalendar(){
@@ -655,19 +762,48 @@ function renderCalendar(){
   const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
   el.calMonth.textContent=`${months[calMon]} ${calYear}`;
   const ms=pad(calMon+1);const festMap={};
-  festivals.forEach(f=>{if(f.date.startsWith(ms+"-")){const d=parseInt(f.date.split("-")[1]);if(!festMap[d])festMap[d]=[];festMap[d].push(f)}});
+  festivals.forEach(f=>{if(f.date.startsWith(ms+"-")){const d=parseInt(f.date.split("-")[1],10);if(!festMap[d])festMap[d]=[];festMap[d].push(f)}});
   let html="";for(let i=0;i<first.getDay();i++)html+=`<div class="cal-day empty"></div>`;
   for(let d=1;d<=last.getDate();d++){
     const isTd=d===today.getDate()&&calMon===today.getMonth()&&calYear===today.getFullYear();
     const hF=!!festMap[d];const fns=hF?festMap[d].map(f=>`${f.emoji} ${f.name}`).join(", "):"";
-    html+=`<div class="${["cal-day",isTd?"today":"",hF?"has-fest":""].filter(Boolean).join(" ")}" onmouseenter="showCalTip(event,'${fns.replace(/'/g,"\\'")}')" onmouseleave="hideCalTip()" onclick="handleCalClick(${d})">${d}</div>`;
+    html+=`<div class="${["cal-day",isTd?"today":"",hF?"has-fest":""].filter(Boolean).join(" ")}" data-day="${d}" data-fests="${escapeHtml(fns)}"${hF?` role="button" tabindex="0" aria-label="${escapeHtml(fns)}"`:""}>${d}</div>`;
   }
   el.calGrid.innerHTML=html;
 }
+el.calGrid.addEventListener("pointerover",e=>{
+  const cell=e.target.closest(".cal-day");if(!cell||!cell.dataset.fests)return;
+  showCalTip(cell,cell.dataset.fests);
+});
+el.calGrid.addEventListener("pointerout",e=>{
+  if(e.target.closest(".cal-day"))hideCalTip();
+});
+el.calGrid.addEventListener("click",e=>{
+  const cell=e.target.closest(".cal-day");if(!cell||!cell.dataset.day)return;
+  handleCalClick(parseInt(cell.dataset.day,10));
+});
+el.calGrid.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const cell=e.target.closest(".cal-day[data-fests]");
+    if(cell&&cell.dataset.fests){e.preventDefault();handleCalClick(parseInt(cell.dataset.day,10))}
+  }
+});
 function changeMonth(dir){calMon+=dir;if(calMon>11){calMon=0;calYear++}if(calMon<0){calMon=11;calYear--}renderCalendar()}
-function showCalTip(e,fests){if(!fests)return;const t=el.calTooltip;t.textContent=fests;t.classList.add("show");const r=e.target.getBoundingClientRect();t.style.left=`${r.left+r.width/2-60}px`;t.style.top=`${r.top-40}px`}
+function showCalTip(target,fests){
+  if(!fests)return;const t=el.calTooltip;t.textContent=fests;t.classList.add("show");
+  const r=target.getBoundingClientRect();const tw=t.offsetWidth||160;
+  const left=Math.max(8,Math.min(window.innerWidth-tw-8,r.left+r.width/2-tw/2));
+  const top=Math.max(8,r.top-40);
+  t.style.left=`${left}px`;t.style.top=`${top}px`;
+}
 function hideCalTip(){el.calTooltip.classList.remove("show")}
-function handleCalClick(d){const ms2=pad(calMon+1);const ds=`${ms2}-${pad(d)}`;const f=festivals.find(f=>f.date===ds);if(f)loadFestivalMsg(f.name)}
+function handleCalClick(d){
+  const ds=`${pad(calMon+1)}-${pad(d)}`;
+  const matches=festivals.filter(f=>f.date===ds);
+  if(!matches.length)return;
+  loadFestivalMsg(matches[0].name);
+  if(matches.length>1)showToast(`🎉 Also today: ${matches.slice(1).map(m=>m.name).join(", ")}`);
+}
 
 /* ══ MESSAGE ══ */
 function setTemplate(type){
@@ -677,46 +813,64 @@ function setTemplate(type){
   el.msg.value=t[type]||t.short;updateCharCount();
 }
 el.userName.addEventListener("input",()=>{if(!el.msg.value.trim())autoFill()});
-function updateCharCount(){const l=el.msg.value.length;el.charCount.innerText=`${l} / 280`;el.charCount.style.color=l>260?"var(--accent)":"var(--muted)"}
+function updateCharCount(){const l=el.msg.value.length;el.charCount.textContent=`${l} / 280`;el.charCount.style.color=l>260?"var(--accent)":"var(--muted)"}
 el.msg.addEventListener("input",updateCharCount);
-function autoFill(){const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const d=Math.ceil((next.full-new Date())/86400000);el.msg.value=`${next.emoji} ${next.name} is just ${d} day${d>1?"s":""} away! Get ready to celebrate! 🎉\n\nWishing everyone a wonderful ${next.name}! ✨${sig}`}updateCharCount()}
+function autoFill(){if(hasSharedGreeting)return;const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const d=Math.ceil((next.full-new Date())/86400000);el.msg.value=`${next.emoji} ${next.name} is just ${d} day${d>1?"s":""} away! Get ready to celebrate! 🎉\n\nWishing everyone a wonderful ${next.name}! ✨${sig}`}updateCharCount()}
 
 /* ══ SHARE ══ */
 function buildMsg(){const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${f.name}`:(next?`${next.emoji} ${next.name}`:"this occasion");const u=el.msg.value.trim();return(u||`🎉 Happy ${name}! ✨${sig}`)+`\n\n🌐 ${window.location.href}`}
-function shareMessage(){const t=buildMsg();if(navigator.share)navigator.share({title:"Festival Greetings",text:t,url:window.location.href});else window.open(`https://wa.me/?text=${encodeURIComponent(t)}`);trackShare()}
-function shareWhatsApp(){window.open(`https://wa.me/?text=${encodeURIComponent(buildMsg())}`);trackShare()}
-function shareFacebook(){window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}
-function shareTwitter(){window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildMsg())}`);trackShare()}
-function copyMsg(){navigator.clipboard.writeText(buildMsg()).then(()=>showToast("✅ Message copied!")).catch(()=>showToast("⚠️ Copy failed"))}
-function trackShare(){shareCount++;try{localStorage.setItem("sc",shareCount)}catch(e){}updateLinkStats()}
+function shareMessage(){const t=buildMsg();if(navigator.share){navigator.share({title:"Festival Greetings",text:t}).then(()=>trackShare()).catch(()=>{})}else{openExternal(`https://wa.me/?text=${encodeURIComponent(t)}`);trackShare()}}
+function shareWhatsApp(){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMsg())}`);trackShare()}
+function shareFacebook(){openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}
+function shareTwitter(){openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildMsg())}`);trackShare()}
+function copyMsg(){copyText(buildMsg(),"✅ Message copied!")}
+function trackShare(){shareCount++;storageSet("sc",shareCount);updateLinkStats()}
 
 /* ══ HISTORY ARTICLES ══ */
 function renderArticles(q=""){
   const grid=document.getElementById("articleGrid");
-  const list=q?articles.filter(a=>a.title.toLowerCase().includes(q.toLowerCase())||a.name.toLowerCase().includes(q.toLowerCase())):articles;
+  const query=q.trim().toLowerCase();
+  const list=query?articles.filter(a=>a.title.toLowerCase().includes(query)||a.name.toLowerCase().includes(query)||a.cat.toLowerCase().includes(query)):articles;
+  if(!list.length){grid.innerHTML=`<div class="empty-state">No articles match "${escapeHtml(q.trim())}".</div>`;return}
   grid.innerHTML=list.map(a=>`
-    <div class="article-card" onclick="openArticle('${a.id}')">
-      <div class="article-banner" style="background:${a.bg}"><span style="filter:drop-shadow(0 0 20px ${a.color})">${a.emoji}</span></div>
+    <div class="article-card" data-article="${escapeHtml(a.id)}" role="button" tabindex="0">
+      <div class="article-banner" style="background:${escapeHtml(a.bg)}"><span style="filter:drop-shadow(0 0 20px ${escapeHtml(a.color)})">${escapeHtml(a.emoji)}</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-tag">${a.cat}</span><span>📖 ${a.words} words</span><span>⏱ ${a.read} read</span></div>
-        <div class="article-title">${a.title}</div>
-        <div class="article-preview">${a.content.replace(/<[^>]+>/g,"").substring(0,120)}...</div>
+        <div class="article-meta"><span class="article-tag">${escapeHtml(a.cat)}</span><span>📖 ${escapeHtml(a.words)} words</span><span>⏱ ${escapeHtml(a.read)} read</span></div>
+        <div class="article-title">${escapeHtml(a.title)}</div>
+        <div class="article-preview">${escapeHtml(a.content.replace(/<[^>]+>/g,"").substring(0,120))}...</div>
       </div>
     </div>`).join("");
 }
+document.getElementById("articleGrid").addEventListener("click",e=>{
+  const card=e.target.closest(".article-card");if(card&&card.dataset.article)openArticle(card.dataset.article);
+});
+document.getElementById("articleGrid").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){const card=e.target.closest(".article-card");if(card&&card.dataset.article){e.preventDefault();openArticle(card.dataset.article)}}
+});
 function filterArticles(){renderArticles(document.getElementById("historySearch").value)}
 
 function openArticle(id){
-  const a=articles.find(a=>a.id===id);if(!a)return;
-  document.getElementById("modalHero").style.background=a.bg;
-  document.getElementById("modalHero").innerHTML=`<span style="font-size:5rem;filter:drop-shadow(0 0 30px ${a.color})">${a.emoji}</span>`;
+  const a=articles.find(x=>x.id===id);if(!a)return;
+  lastFocusedEl=document.activeElement;
+  const hero=document.getElementById("modalHero");
+  hero.style.background=a.bg;
+  hero.innerHTML=`<span style="font-size:5rem;filter:drop-shadow(0 0 30px ${escapeHtml(a.color)})">${escapeHtml(a.emoji)}</span>`;
   document.getElementById("modalTitle").textContent=a.title;
-  document.getElementById("modalMeta").innerHTML=`<span>📂 ${a.cat}</span><span>📖 ${a.words}</span><span>⏱ ${a.read} read</span>`;
+  document.getElementById("modalMeta").innerHTML=`<span>📂 ${escapeHtml(a.cat)}</span><span>📖 ${escapeHtml(a.words)}</span><span>⏱ ${escapeHtml(a.read)} read</span>`;
   document.getElementById("modalBody").innerHTML=a.content;
-  document.getElementById("articleModal").classList.add("open");
+  const modal=document.getElementById("articleModal");
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
+  modal.querySelector(".modal-close")?.focus();
 }
-function closeModal(){document.getElementById("articleModal").classList.remove("open");document.body.style.overflow=""}
+function closeModal(){
+  const modal=document.getElementById("articleModal");
+  if(!modal.classList.contains("open"))return;
+  modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  if(lastFocusedEl&&typeof lastFocusedEl.focus==="function")lastFocusedEl.focus();
+}
 document.getElementById("articleModal").addEventListener("click",e=>{if(e.target===document.getElementById("articleModal"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
@@ -725,101 +879,149 @@ let activeCardFilter="All";
 function renderCards(){
   const filterEl=document.getElementById("cardsFilter");
   const cats=["All",...new Set(cardTemplates.map(c=>c.name))];
-  filterEl.innerHTML=cats.map(c=>`<button class="tab ${c===activeCardFilter?"active":""}" onclick="setCardFilter('${c}')">${c}</button>`).join("");
+  filterEl.innerHTML=cats.map(c=>`<button class="tab ${c===activeCardFilter?"active":""}" type="button" data-card-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
   const name=document.getElementById("cardName").value.trim()||"Your Name";
   const list=activeCardFilter==="All"?cardTemplates:cardTemplates.filter(c=>c.name===activeCardFilter);
   document.getElementById("cardGrid").innerHTML=list.map((t,i)=>`
-    <div class="greeting-card" style="border-color:${t.accent}">
+    <div class="greeting-card" style="border-color:${escapeHtml(t.accent)}">
       <canvas class="gc-canvas" id="gc-${i}" width="480" height="360"></canvas>
-      <div class="gc-footer"><span class="gc-name">${t.name}</span><button class="gc-dl" onclick="downloadCard(${i},'${t.name}')">⬇ Download</button></div>
+      <div class="gc-footer"><span class="gc-name">${escapeHtml(t.name)}</span><button class="gc-dl" type="button" data-card-idx="${i}" data-card-name="${escapeHtml(t.name)}">⬇ Download</button></div>
     </div>`).join("");
-  list.forEach((t,i)=>setTimeout(()=>drawCard(i,t,name),50));
+  list.forEach((t,i)=>drawCard(i,t,name));
 }
+document.getElementById("cardsFilter").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-card-cat]");if(btn){activeCardFilter=btn.dataset.cardCat;renderCards()}
+});
+document.getElementById("cardGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-card-idx]");if(btn)downloadCard(parseInt(btn.dataset.cardIdx,10),btn.dataset.cardName);
+});
 function setCardFilter(cat){activeCardFilter=cat;renderCards()}
 function drawCard(idx,tpl,name){
-  const canvas=document.getElementById(`gc-${idx}`);if(!canvas)return;
-  const c=canvas.getContext("2d");const W=480,H=360;
-  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,tpl.bg1);g.addColorStop(1,tpl.bg2);
-  c.fillStyle=g;c.fillRect(0,0,W,H);
-  // Decorative pattern
-  if(tpl.pattern==="circles"){for(let i=0;i<8;i++){c.beginPath();c.arc(Math.random()*W,Math.random()*H,Math.random()*40+10,0,Math.PI*2);c.fillStyle=tpl.accent+(Math.floor(Math.random()*40+10).toString(16));c.fill()}}
-  if(tpl.pattern==="stars"){for(let i=0;i<20;i++){c.font=`${Math.random()*20+10}px sans-serif`;c.fillStyle=tpl.accent;c.fillText("★",Math.random()*W,Math.random()*H)}}
-  if(tpl.pattern==="snow"){for(let i=0;i<25;i++){c.font=`${Math.random()*16+8}px sans-serif`;c.fillStyle="rgba(255,255,255,0.7)";c.fillText("❄",Math.random()*W,Math.random()*H)}}
-  if(tpl.pattern==="burst"){for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,r=Math.random()*160+20;c.beginPath();c.arc(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,Math.random()*4+1,0,Math.PI*2);c.fillStyle=tpl.accent;c.fill()}}
-  if(tpl.pattern==="hearts"){for(let i=0;i<12;i++){c.font=`${Math.random()*24+12}px sans-serif`;c.fillText("❤️",Math.random()*W,Math.random()*H)}}
-  if(tpl.pattern==="tricolour"){c.fillStyle="#ff9933";c.fillRect(0,0,W,H/3);c.fillStyle="#ffffff";c.fillRect(0,H/3,W,H/3);c.fillStyle="#138808";c.fillRect(0,2*H/3,W,H/3);c.fillStyle="rgba(0,0,0,0.4)";c.fillRect(0,0,W,H)}
-  if(tpl.pattern==="diyas"){for(let i=0;i<8;i++){c.font=`${Math.random()*24+14}px sans-serif`;c.fillText("🪔",Math.random()*W*0.8+W*0.1,Math.random()*H*0.7+H*0.2)}}
+  const cardCanvas=document.getElementById(`gc-${idx}`);if(!cardCanvas)return;
+  const c=cardCanvas.getContext("2d");const cw=480,ch=360;
+  let seed=(idx+1)*137+(tpl.name.length*31);
+  const rand=()=>seededRand(seed++);
+  c.clearRect(0,0,cw,ch);c.textAlign="left";c.shadowBlur=0;
+  const g=c.createLinearGradient(0,0,cw,ch);g.addColorStop(0,tpl.bg1);g.addColorStop(1,tpl.bg2);
+  c.fillStyle=g;c.fillRect(0,0,cw,ch);
+  // Decorative pattern (deterministic so typing doesn't flicker)
+  if(tpl.pattern==="circles"){for(let i=0;i<8;i++){c.beginPath();c.arc(rand()*cw,rand()*ch,rand()*40+10,0,Math.PI*2);c.fillStyle=tpl.accent+(Math.floor(rand()*40+16).toString(16).padStart(2,"0"));c.fill()}}
+  if(tpl.pattern==="stars"){for(let i=0;i<20;i++){c.font=`${rand()*20+10}px sans-serif`;c.fillStyle=tpl.accent;c.fillText("★",rand()*cw,rand()*ch)}}
+  if(tpl.pattern==="snow"){for(let i=0;i<25;i++){c.font=`${rand()*16+8}px sans-serif`;c.fillStyle="rgba(255,255,255,0.7)";c.fillText("❄",rand()*cw,rand()*ch)}}
+  if(tpl.pattern==="burst"){for(let i=0;i<40;i++){const a=rand()*Math.PI*2,r=rand()*160+20;c.beginPath();c.arc(cw/2+Math.cos(a)*r,ch/2+Math.sin(a)*r,rand()*4+1,0,Math.PI*2);c.fillStyle=tpl.accent;c.fill()}}
+  if(tpl.pattern==="hearts"){for(let i=0;i<12;i++){c.font=`${rand()*24+12}px sans-serif`;c.fillText("❤️",rand()*cw,rand()*ch)}}
+  if(tpl.pattern==="tricolour"){c.fillStyle="#ff9933";c.fillRect(0,0,cw,ch/3);c.fillStyle="#ffffff";c.fillRect(0,ch/3,cw,ch/3);c.fillStyle="#138808";c.fillRect(0,2*ch/3,cw,ch/3);c.fillStyle="rgba(0,0,0,0.4)";c.fillRect(0,0,cw,ch)}
+  if(tpl.pattern==="diyas"){for(let i=0;i<8;i++){c.font=`${rand()*24+14}px sans-serif`;c.fillText("🪔",rand()*cw*0.8+cw*0.08,rand()*ch*0.7+ch*0.18)}}
   // Glow circle
-  const gr=c.createRadialGradient(W/2,H/2,0,W/2,H/2,180);gr.addColorStop(0,tpl.accent+"55");gr.addColorStop(1,"transparent");c.fillStyle=gr;c.fillRect(0,0,W,H);
+  const gr=c.createRadialGradient(cw/2,ch/2,0,cw/2,ch/2,180);gr.addColorStop(0,tpl.accent+"55");gr.addColorStop(1,"transparent");c.fillStyle=gr;c.fillRect(0,0,cw,ch);
   // Emoji
-  c.font="72px sans-serif";c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=30;c.fillText(tpl.emoji,W/2,H/2-20);c.shadowBlur=0;
+  c.font="72px sans-serif";c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=30;c.fillText(tpl.emoji,cw/2,ch/2-20);c.shadowBlur=0;
   // Festival name
   c.font="bold 28px 'Plus Jakarta Sans',sans-serif";c.fillStyle=tpl.accent;c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=15;
-  c.fillText(`Happy ${tpl.name}!`,W/2,H/2+55);c.shadowBlur=0;
+  c.fillText(`Happy ${tpl.name}!`,cw/2,ch/2+55,cw-40);c.shadowBlur=0;
   // User name
-  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.7)";c.fillText(`— ${name}`,W/2,H/2+88)}
+  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.8)";c.fillText(`— ${name}`,cw/2,ch/2+88,cw-48)}
   // Border
-  c.strokeStyle=tpl.accent;c.lineWidth=3;c.strokeRect(8,8,W-16,H-16);
+  c.strokeStyle=tpl.accent;c.lineWidth=3;c.strokeRect(8,8,cw-16,ch-16);
 }
 function downloadCard(idx,name){
-  const canvas=document.getElementById(`gc-${idx}`);if(!canvas)return;
-  const a=document.createElement("a");a.download=`${name.replace(/\s/g,"-")}-greeting-FestivCount.png`;a.href=canvas.toDataURL("image/png");a.click();showToast(`✅ Card downloaded!`);trackShare()}
+  const cardCanvas=document.getElementById(`gc-${idx}`);if(!cardCanvas)return;
+  const a=document.createElement("a");a.download=`${name.replace(/\s+/g,"-")}-greeting-FestivCount.png`;a.href=cardCanvas.toDataURL("image/png");a.click();showToast("✅ Card downloaded!");trackShare();
+}
 
 /* ══ CUSTOM LINK GENERATOR ══ */
 function populateLinkFest(){
-  const sel=document.getElementById("linkFest");
-  sel.innerHTML=festivals.map(f=>`<option value="${f.name}">${f.emoji} ${f.name}</option>`).join("");
+  const sel=document.getElementById("linkFest");const prev=sel.value;
+  sel.innerHTML=festivals.map(f=>`<option value="${escapeHtml(f.name)}">${escapeHtml(f.emoji)} ${escapeHtml(f.name)}</option>`).join("");
+  if(prev&&festivals.some(f=>f.name===prev)){sel.value=prev;return}
   const tf=getTodayFestival()||getNextFestival();if(tf)sel.value=tf.name;
 }
-let generatedLink="";
+let generatedLink="",generatedFest="",generatedName="";
 function generateLink(){
   const name=document.getElementById("linkName").value.trim();
   const msg=document.getElementById("linkMsg").value.trim();
   const fest=document.getElementById("linkFest").value;
   const theme=document.getElementById("linkTheme").value;
   if(!name){showToast("⚠️ Please enter your name");return}
-  const params=new URLSearchParams({from:name,msg:msg||"",fest:fest,theme:theme});
-  generatedLink=`${window.location.href.split("?")[0]}?${params.toString()}`;
+  const safeTheme=VALID_THEMES.has(theme)?theme:"dark";
+  const params=new URLSearchParams({from:name,msg:msg||"",fest:fest,theme:safeTheme});
+  const baseUrl=window.location.href.split(/[?#]/)[0];
+  generatedLink=`${baseUrl}?${params.toString()}`;
+  generatedFest=fest;generatedName=name;
   document.getElementById("linkUrl").textContent=generatedLink;
-  const f=festivals.find(f=>f.name===fest)||{emoji:"🎉",msg:["Wishing you joy!"]};
+  const f=festivals.find(x=>x.name===fest)||{emoji:"🎉",msg:["Wishing you joy!"]};
   const preview=msg||getRandMsg(f);
-  document.getElementById("linkPreview").innerHTML=`<p><strong>✉️ Preview:</strong><br><br>${f.emoji} <strong>${name}</strong> is wishing you:<br><em>"${preview}"</em><br><br>This link will open FestivCount with this personalised message.</p>`;
+  const previewBox=document.getElementById("linkPreview");
+  previewBox.innerHTML=`<p><strong>✉️ Preview:</strong><br><br>${escapeHtml(f.emoji)} <strong>${escapeHtml(name)}</strong> is wishing you:<br><em>"${escapeHtml(preview)}"</em><br><br>This link will open FestivCount with this personalised message.</p>`;
   document.getElementById("linkResult").classList.add("show");
-  linkCount++;try{localStorage.setItem("lc",linkCount)}catch(e){}
+  linkCount++;storageSet("lc",linkCount);
   updateLinkStats();showToast("✅ Your personalised link is ready!");
 }
-function copyGeneratedLink(){navigator.clipboard.writeText(generatedLink).then(()=>showToast("✅ Link copied!")).catch(()=>showToast("⚠️ Copy failed"))}
-function shareGenWA(){if(generatedLink)window.open(`https://wa.me/?text=${encodeURIComponent("🎉 "+document.getElementById("linkFest").value+" greetings from "+document.getElementById("linkName").value+"!\n\n"+generatedLink)}`);trackShare()}
-function shareGenTW(){if(generatedLink)window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent("🎉 Happy "+document.getElementById("linkFest").value+"! "+generatedLink)}`);trackShare()}
-function updateLinkStats(){document.getElementById("statLinks").textContent=linkCount;document.getElementById("statShares").textContent=shareCount}
+function copyGeneratedLink(){if(generatedLink)copyText(generatedLink,"✅ Link copied!")}
+function shareGenWA(){if(!generatedLink)return;openExternal(`https://wa.me/?text=${encodeURIComponent("🎉 "+generatedFest+" greetings from "+generatedName+"!\n\n"+generatedLink)}`);trackShare()}
+function shareGenTW(){if(!generatedLink)return;openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent("🎉 Happy "+generatedFest+"! "+generatedLink)}`);trackShare()}
+function updateLinkStats(){
+  document.getElementById("statLinks").textContent=linkCount;
+  document.getElementById("statFests").textContent=`${festivals.length}+`;
+  document.getElementById("statShares").textContent=shareCount;
+}
 
 /* ══ READ URL PARAMS (when someone opens a shared link) ══ */
+function applySharedGreeting(data){
+  const{from,msg,fest,theme}=data;
+  if(theme&&VALID_THEMES.has(theme))applyTheme(theme);
+  const f=festivals.find(x=>x.name===fest);
+  const greeting=msg||(f?getRandMsg(f):`🎉 Happy ${fest||"Festival"}!`);
+  el.msg.value=`${greeting}\n\n— ${from}`;updateCharCount();
+  el.badge.textContent=`💌 Personal greeting from ${from}`;
+  el.greeting.innerText=f?`${f.emoji} ${from} wishes you:\nHappy ${f.name}!`:`🎉 ${from} wishes you:\nHappy ${fest||"Celebration"}!`;
+  el.subGreeting.textContent=greeting;
+  triggerFestBg(f?f.name:"default");
+}
 function readURLParams(){
   const p=new URLSearchParams(window.location.search);
-  if(p.get("from")){
-    const from=p.get("from");const msg=p.get("msg");const fest=p.get("fest");const theme=p.get("theme");
-    if(theme)document.body.className=theme;
-    const f=festivals.find(f=>f.name===fest);
-    const greeting=msg||(f?getRandMsg(f):`🎉 Happy ${fest||"Festival"}!`);
-    showToast(`🎉 ${from} sent you a greeting!`);
-    setTimeout(()=>{
-      el.msg.value=`${greeting}\n\n— ${from}`;updateCharCount();
-      if(f){el.greeting.innerText=`${f.emoji} ${from} wishes you:\nHappy ${f.name}!`;triggerFestBg(f.name||"default");spawnConfetti()}
-    },600);
-  }
+  const from=(p.get("from")||"").trim();
+  if(!from)return;
+  hasSharedGreeting=true;
+  sharedParams={from:from.slice(0,40),msg:(p.get("msg")||"").trim().slice(0,240),fest:(p.get("fest")||"").trim().slice(0,60),theme:(p.get("theme")||"").trim()};
+  applySharedGreeting(sharedParams);
+  showToast(`🎉 ${sharedParams.from} sent you a greeting!`);
+  spawnConfetti();
 }
 
 /* ══ API MERGE ══ */
+let currentFetchId=0;
 async function fetchAndMerge(country="IN"){
-  try{const res=await fetch(`https://date.nager.at/api/v3/PublicHolidays/${new Date().getFullYear()}/${country}`);if(!res.ok)return;const data=await res.json();data.forEach(e=>{const date=e.date.slice(5);if(!festivals.some(f=>f.date===date&&f.cat==="National"))festivals.push({name:e.localName||e.name,date,emoji:"🗓",cat:"National",msg:[`🗓 Happy ${e.localName||e.name}! 🎉`]})});renderFestivalList(activeFilter);renderUpcoming();renderCalendar()}catch(e){}
+  const fetchId=++currentFetchId;
+  try{
+    const res=await fetch(`https://date.nager.at/api/v3/PublicHolidays/${new Date().getFullYear()}/${encodeURIComponent(country)}`);
+    if(!res.ok)return;
+    const data=await res.json();
+    if(fetchId!==currentFetchId||!Array.isArray(data))return;
+    const merged=[...baseFestivals];
+    data.forEach(e=>{
+      if(!e||!e.date)return;
+      const date=String(e.date).slice(5);
+      const name=String(e.localName||e.name||"").trim();
+      if(!date||!name)return;
+      const dup=merged.some(f=>f.date===date&&f.name.toLowerCase()===name.toLowerCase());
+      if(!dup)merged.push({name,date,emoji:"🗓",cat:"National",msg:[`🗓 Happy ${name}! 🎉`]});
+    });
+    festivals=merged;
+    if(hasSharedGreeting&&sharedParams)applySharedGreeting(sharedParams);
+    else updateUI();
+    updateCountdown();renderFestivalList(activeFilter);renderUpcoming();renderCalendar();populateLinkFest();updateLinkStats();
+  }catch(e){}
 }
 document.getElementById("countrySelect").addEventListener("change",e=>fetchAndMerge(e.target.value));
 
 /* ══ INIT ══ */
 async function init(){
+  initAds();
+  readURLParams();
   updateUI();updateCountdown();autoFill();
   renderFestivalList("All");renderUpcoming();renderCalendar();
-  populateLinkFest();readURLParams();updateLinkStats();
+  populateLinkFest();updateLinkStats();
   await fetchAndMerge("IN");
   setInterval(updateUI,60000);setInterval(updateCountdown,1000);
 }
