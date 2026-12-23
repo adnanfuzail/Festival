@@ -15,7 +15,7 @@
 <!-- AdSense: disabled while publisher ID is a placeholder. Set ADSENSE_CONFIG.enabled = true and replace client/slot IDs in script below once approved. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07070f;--bg2:#0e0e1e;--surface:rgba(255,255,255,0.05);--surface-solid:#141428;
@@ -31,7 +31,7 @@ body.ocean{--bg:#020c1b;--bg2:#0a1628;--surface-solid:#0c1e35;--surface:rgba(56,
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.6s,color 0.3s}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.6s,color 0.3s}
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #festBg{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 .page{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100vh}
@@ -267,6 +267,9 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 
 @media(max-width:860px){.content-grid{grid-template-columns:1fr;padding:28px 16px}.main-col{padding-right:0}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar-card,.ad-sidebar{flex:1;min-width:240px}}
 @media(max-width:540px){.top-bar{padding:12px 14px;flex-wrap:wrap;gap:8px}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.modal-content{padding:20px 18px 28px}.modal-title{font-size:1.5rem}}
+.article-note{font-size:0.8rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.custom-select select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
+.nav-tab,.tpl-btn,.share-main,.share-buttons button,.tab,.fest-read-btn,.gc-dl,.gen-btn,.link-actions button,.history-search input,.name-row input,textarea#customMsg,.link-field input,.link-field select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -296,6 +299,7 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <header class="top-bar">
   <div class="brand">🎉 FestivCount</div>
   <div class="controls">
+    <div class="custom-select"><select id="langSelect" aria-label="Select language"><option value="en">🇬🇧 English</option><option value="mr">🇮🇳 मराठी</option><option value="hi">🇮🇳 हिंदी</option></select></div>
     <div class="custom-select"><select id="themeSelect" aria-label="Select theme"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
     <div class="custom-select"><select id="animationSelect" aria-label="Select animation mode"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
     <div class="custom-select"><select id="countrySelect" aria-label="Select country holidays"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
@@ -303,10 +307,10 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 </header>
 
 <nav class="main-nav" role="tablist" aria-label="Main sections">
-  <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home">🏠 Home</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="history">📖 Festival History</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="cards">🎨 Greeting Cards</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="link">🔗 Custom Link</button>
+  <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home" data-i18n="navHome">🏠 Home</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="history" data-i18n="navHistory">📖 Festival History</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="cards" data-i18n="navCards">🎨 Greeting Cards</button>
+  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="link" data-i18n="navLink">🔗 Custom Link</button>
 </nav>
 
 <div class="content-grid">
@@ -320,49 +324,49 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
     <h1 class="greeting" id="greeting">✨ Have a Wonderful Day!</h1>
     <p class="sub-greeting" id="subGreeting"></p>
     <div class="countdown-grid">
-      <div class="card"><span id="days">00</span><p>Days</p></div>
-      <div class="card"><span id="hours">00</span><p>Hours</p></div>
-      <div class="card"><span id="minutes">00</span><p>Minutes</p></div>
-      <div class="card"><span id="seconds">00</span><p>Seconds</p></div>
+      <div class="card"><span id="days">00</span><p data-i18n="days">Days</p></div>
+      <div class="card"><span id="hours">00</span><p data-i18n="hours">Hours</p></div>
+      <div class="card"><span id="minutes">00</span><p data-i18n="minutes">Minutes</p></div>
+      <div class="card"><span id="seconds">00</span><p data-i18n="seconds">Seconds</p></div>
     </div>
     <p class="next-festival" id="nextFestival"></p>
   </div>
 
-  <div class="ad-mid" id="adMidSlot"><div class="ad-label">Advertisement</div></div>
+  <div class="ad-mid" id="adMidSlot"><div class="ad-label" data-i18n="adLabel">Advertisement</div></div>
 
   <div class="message-card">
     <div class="msg-header">
-      <span class="msg-title">📝 Your Greeting</span>
+      <span class="msg-title" data-i18n="msgTitle">📝 Your Greeting</span>
       <div class="msg-templates">
-        <button class="tpl-btn" onclick="setTemplate('formal')">Formal</button>
-        <button class="tpl-btn" onclick="setTemplate('fun')">Fun 🎊</button>
-        <button class="tpl-btn" onclick="setTemplate('short')">Short</button>
+        <button class="tpl-btn" type="button" data-i18n="tplFormal" onclick="setTemplate('formal')">Formal</button>
+        <button class="tpl-btn" type="button" data-i18n="tplFun" onclick="setTemplate('fun')">Fun 🎊</button>
+        <button class="tpl-btn" type="button" data-i18n="tplShort" onclick="setTemplate('short')">Short</button>
       </div>
     </div>
-    <div class="name-row"><span class="name-icon">👤</span><input type="text" id="userName" placeholder="Your name — personalises every message" maxlength="40"/></div>
-    <textarea id="customMsg" placeholder="Your festival message will appear here..."></textarea>
+    <div class="name-row"><span class="name-icon">👤</span><input type="text" id="userName" data-i18n-placeholder="namePlaceholder" placeholder="Your name — personalises every message" maxlength="40"/></div>
+    <textarea id="customMsg" data-i18n-placeholder="msgPlaceholder" placeholder="Your festival message will appear here..."></textarea>
     <div class="char-count" id="charCount">0 / 280</div>
-    <button class="share-main" onclick="shareMessage()">📤 Share Greeting</button>
+    <button class="share-main" type="button" data-i18n="shareBtn" onclick="shareMessage()">📤 Share Greeting</button>
     <div class="share-buttons">
-      <button class="wa" onclick="shareWhatsApp()">WhatsApp</button>
-      <button class="fb" onclick="shareFacebook()">Facebook</button>
-      <button class="tw" onclick="shareTwitter()">Twitter</button>
-      <button class="cp" onclick="copyMsg()">📋 Copy</button>
+      <button class="wa" type="button" onclick="shareWhatsApp()">WhatsApp</button>
+      <button class="fb" type="button" onclick="shareFacebook()">Facebook</button>
+      <button class="tw" type="button" onclick="shareTwitter()">Twitter</button>
+      <button class="cp" type="button" data-i18n="copyBtn" onclick="copyMsg()">📋 Copy</button>
     </div>
   </div>
 
   <div class="festivals-section">
-    <div class="section-title">🗓 All Festivals & Events</div>
+    <div class="section-title" data-i18n="allFestsTitle">🗓 All Festivals & Events</div>
     <div class="filter-tabs" id="filterTabs">
-      <button class="tab active" data-cat="All">All</button>
-      <button class="tab" data-cat="National">🇮🇳 National</button>
-      <button class="tab" data-cat="Hindu">🪔 Hindu</button>
-      <button class="tab" data-cat="Islamic">🌙 Islamic</button>
-      <button class="tab" data-cat="Christian">✝️ Christian</button>
-      <button class="tab" data-cat="Sikh">🙏 Sikh</button>
-      <button class="tab" data-cat="Buddhist">☸️ Buddhist</button>
-      <button class="tab" data-cat="Jain">🕉️ Jain</button>
-      <button class="tab" data-cat="Event">🌍 Events</button>
+      <button class="tab active" type="button" data-cat="All" data-i18n="catAll">All</button>
+      <button class="tab" type="button" data-cat="National" data-i18n="catNational">🇮🇳 National</button>
+      <button class="tab" type="button" data-cat="Hindu" data-i18n="catHindu">🪔 Hindu</button>
+      <button class="tab" type="button" data-cat="Islamic" data-i18n="catIslamic">🌙 Islamic</button>
+      <button class="tab" type="button" data-cat="Christian" data-i18n="catChristian">✝️ Christian</button>
+      <button class="tab" type="button" data-cat="Sikh" data-i18n="catSikh">🙏 Sikh</button>
+      <button class="tab" type="button" data-cat="Buddhist" data-i18n="catBuddhist">☸️ Buddhist</button>
+      <button class="tab" type="button" data-cat="Jain" data-i18n="catJain">🕉️ Jain</button>
+      <button class="tab" type="button" data-cat="Event" data-i18n="catEvent">🌍 Events</button>
     </div>
     <div class="festival-list" id="festivalList"></div>
   </div>
@@ -371,9 +375,9 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <!-- ══ HISTORY TAB ══ -->
 <div id="tab-history" class="section-page">
   <div class="history-page">
-    <div class="section-title">📖 Festival History & Significance</div>
+    <div class="section-title" data-i18n="historyTitle">📖 Festival History & Significance</div>
     <div class="history-search">
-      <input type="text" id="historySearch" placeholder="Search festivals..." oninput="filterArticles()"/>
+      <input type="text" id="historySearch" data-i18n-placeholder="searchPlaceholder" placeholder="Search festivals..." oninput="filterArticles()"/>
     </div>
     <div class="article-grid" id="articleGrid"></div>
   </div>
@@ -381,9 +385,9 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 
 <!-- ══ CARDS TAB ══ -->
 <div id="tab-cards" class="section-page">
-  <div class="section-title">🎨 Downloadable Greeting Cards</div>
-  <p class="cards-intro">Original digital greeting cards for every festival — generated in your browser, personalised with your name, free to download and share.</p>
-  <div class="name-row" style="margin-bottom:16px;max-width:360px"><span class="name-icon">👤</span><input type="text" id="cardName" placeholder="Your name on the card" maxlength="30" oninput="renderCards()"/></div>
+  <div class="section-title" data-i18n="cardsTitle">🎨 Downloadable Greeting Cards</div>
+  <p class="cards-intro" data-i18n="cardsIntro">Original digital greeting cards for every festival — generated in your browser, personalised with your name, free to download and share.</p>
+  <div class="name-row" style="margin-bottom:16px;max-width:360px"><span class="name-icon">👤</span><input type="text" id="cardName" data-i18n-placeholder="cardNamePlaceholder" placeholder="Your name on the card" maxlength="30" oninput="renderCards()"/></div>
   <div class="cards-filter" id="cardsFilter"></div>
   <div class="card-grid" id="cardGrid"></div>
 </div>
@@ -391,33 +395,33 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <!-- ══ CUSTOM LINK TAB ══ -->
 <div id="tab-link" class="section-page">
   <div class="link-tool">
-    <div class="section-title">🔗 Custom Festival Link Generator</div>
-    <p class="link-intro">Generate a personalised greeting link to send to friends & family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.</p>
+    <div class="section-title" data-i18n="linkTitle">🔗 Custom Festival Link Generator</div>
+    <p class="link-intro" id="linkIntro">Generate a personalised greeting link to send to friends & family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.</p>
     <div class="link-stats" id="linkStats" style="margin-bottom:24px">
-      <div class="stat-box"><div class="stat-num" id="statLinks">0</div><div class="stat-label">Links Created</div></div>
-      <div class="stat-box"><div class="stat-num" id="statFests">40+</div><div class="stat-label">Festivals</div></div>
-      <div class="stat-box"><div class="stat-num" id="statShares">0</div><div class="stat-label">Times Shared</div></div>
+      <div class="stat-box"><div class="stat-num" id="statLinks">0</div><div class="stat-label" data-i18n="statLinks">Links Created</div></div>
+      <div class="stat-box"><div class="stat-num" id="statFests">40+</div><div class="stat-label" data-i18n="statFests">Festivals</div></div>
+      <div class="stat-box"><div class="stat-num" id="statShares">0</div><div class="stat-label" data-i18n="statShares">Times Shared</div></div>
     </div>
     <div class="link-form">
-      <div class="link-field"><label for="linkName">👤 Your Name</label><input type="text" id="linkName" placeholder="e.g. Priya Sharma" maxlength="40"/></div>
-      <div class="link-field"><label for="linkMsg">💬 Message for your friend</label><input type="text" id="linkMsg" placeholder="e.g. Wishing you a sparkling Diwali!" maxlength="120"/></div>
-      <div class="link-field"><label for="linkFest">🎉 Festival</label>
+      <div class="link-field"><label for="linkName" data-i18n="linkNameLabel">👤 Your Name</label><input type="text" id="linkName" data-i18n-placeholder="linkNamePlaceholder" placeholder="e.g. Priya Sharma" maxlength="40"/></div>
+      <div class="link-field"><label for="linkMsg" data-i18n="linkMsgLabel">💬 Message for your friend</label><input type="text" id="linkMsg" data-i18n-placeholder="linkMsgPlaceholder" placeholder="e.g. Wishing you a sparkling Diwali!" maxlength="120"/></div>
+      <div class="link-field"><label for="linkFest" data-i18n="linkFestLabel">🎉 Festival</label>
         <div class="custom-select" style="width:100%"><select id="linkFest" style="width:100%;min-width:unset"></select></div>
       </div>
-      <div class="link-field"><label for="linkTheme">🎨 Link Theme</label>
+      <div class="link-field"><label for="linkTheme" data-i18n="linkThemeLabel">🎨 Link Theme</label>
         <div class="custom-select" style="width:100%"><select id="linkTheme" style="width:100%;min-width:unset">
           <option value="dark">🌙 Dark Glow</option><option value="golden">✨ Golden</option>
           <option value="vibrant">🔮 Vibrant</option><option value="ocean">🌊 Ocean</option>
           <option value="minimal">☀️ Minimal</option>
         </select></div>
       </div>
-      <button class="gen-btn" type="button" onclick="generateLink()">✨ Generate My Link</button>
+      <button class="gen-btn" type="button" data-i18n="genBtn" onclick="generateLink()">✨ Generate My Link</button>
     </div>
     <div class="link-result" id="linkResult">
-      <div class="link-result-label">🔗 Your Personalised Link</div>
+      <div class="link-result-label" data-i18n="linkResultLabel">🔗 Your Personalised Link</div>
       <div class="link-url" id="linkUrl"></div>
       <div class="link-actions">
-        <button class="btn-copy" type="button" onclick="copyGeneratedLink()">📋 Copy</button>
+        <button class="btn-copy" type="button" data-i18n="copyBtn" onclick="copyGeneratedLink()">📋 Copy</button>
         <button class="btn-wa" type="button" onclick="shareGenWA()">WhatsApp</button>
         <button class="btn-tw" type="button" onclick="shareGenTW()">Twitter</button>
       </div>
@@ -432,19 +436,325 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <div class="sidebar">
   <div class="sidebar-card calendar-card">
     <div class="cal-header"><div class="cal-month" id="calMonth">April 2026</div><div class="cal-nav"><button type="button" aria-label="Previous month" onclick="changeMonth(-1)">‹</button><button type="button" aria-label="Next month" onclick="changeMonth(1)">›</button></div></div>
-    <div class="cal-days-header"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+    <div class="cal-days-header" id="calDaysHeader"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
     <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-legend"><div class="cal-legend-dot"></div><span>Festival day</span></div>
+    <div class="cal-legend"><div class="cal-legend-dot"></div><span data-i18n="calLegend">Festival day</span></div>
   </div>
-  <div class="sidebar-card"><div class="section-title">⏳ Coming Soon</div><div class="upcoming-list" id="upcomingList"></div></div>
-  <div class="ad-sidebar" id="adSidebarSlot"><div class="ad-label">Advertisement</div></div>
+  <div class="sidebar-card"><div class="section-title" data-i18n="comingSoon">⏳ Coming Soon</div><div class="upcoming-list" id="upcomingList"></div></div>
+  <div class="ad-sidebar" id="adSidebarSlot"><div class="ad-label" data-i18n="adLabel">Advertisement</div></div>
 </div>
 
 </div><!-- /content-grid -->
-<footer class="footer">🎉 FestivCount &nbsp;·&nbsp; Celebrating Every Festival &nbsp;·&nbsp; Made with ❤️ by Adnan Fuzail</footer>
+<footer class="footer" id="siteFooter">🎉 FestivCount &nbsp;·&nbsp; Celebrating Every Festival &nbsp;·&nbsp; Made with ❤️ by Adnan Fuzail</footer>
 </div><!-- /page -->
 
 <script>
+/* ══ LANGUAGE & TRANSLATIONS (EN / MR / HI) ══ */
+const VALID_LANGS=new Set(["en","mr","hi"]);
+const I18N={
+  en:{
+    pageTitle:"🎉 FestivCount — Festival History, Greetings & Cards",
+    navHome:"🏠 Home",navHistory:"📖 Festival History",navCards:"🎨 Greeting Cards",navLink:"🔗 Custom Link",
+    adLabel:"Advertisement",
+    days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",daysShort:"days",
+    msgTitle:"📝 Your Greeting",tplFormal:"Formal",tplFun:"Fun 🎊",tplShort:"Short",
+    namePlaceholder:"Your name — personalises every message",
+    msgPlaceholder:"Your festival message will appear here...",
+    shareBtn:"📤 Share Greeting",copyBtn:"📋 Copy",
+    allFestsTitle:"🗓 All Festivals & Events",
+    catAll:"All",catNational:"🇮🇳 National",catHindu:"🪔 Hindu",catIslamic:"🌙 Islamic",catChristian:"✝️ Christian",catSikh:"🙏 Sikh",catBuddhist:"☸️ Buddhist",catJain:"🕉️ Jain",catEvent:"🌍 Events",
+    catNames:{National:"National",Hindu:"Hindu",Islamic:"Islamic",Christian:"Christian",Sikh:"Sikh",Buddhist:"Buddhist",Jain:"Jain",Event:"Event"},
+    todayTag:"TODAY",readBtn:"Read",emptyFests:"No festivals found in this category.",
+    historyTitle:"📖 Festival History & Significance",searchPlaceholder:"Search festivals...",
+    wordsLabel:"words",readTimeLabel:"read",emptyArticles:(q)=>`No articles match "${q}".`,
+    articleLangNote:"",
+    cardsTitle:"🎨 Downloadable Greeting Cards",
+    cardsIntro:"Original digital greeting cards for every festival — generated in your browser, personalised with your name, free to download and share.",
+    cardNamePlaceholder:"Your name on the card",downloadBtn:"⬇ Download",
+    cardGreeting:(name)=>`Happy ${name}!`,
+    linkTitle:"🔗 Custom Festival Link Generator",
+    linkIntroHtml:`Generate a personalised greeting link to send to friends &amp; family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.`,
+    statLinks:"Links Created",statFests:"Festivals",statShares:"Times Shared",
+    linkNameLabel:"👤 Your Name",linkNamePlaceholder:"e.g. Priya Sharma",
+    linkMsgLabel:"💬 Message for your friend",linkMsgPlaceholder:"e.g. Wishing you a sparkling Diwali!",
+    linkFestLabel:"🎉 Festival",linkThemeLabel:"🎨 Link Theme",
+    genBtn:"✨ Generate My Link",linkResultLabel:"🔗 Your Personalised Link",
+    calLegend:"Festival day",comingSoon:"⏳ Coming Soon",
+    months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+    monthsShort:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    weekdays:["Su","Mo","Tu","We","Th","Fr","Sa"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; Celebrating Every Festival &nbsp;·&nbsp; Made with ❤️ by Adnan Fuzail",
+    themeOpts:{dark:"🌙 Dark",vibrant:"🔮 Vibrant",minimal:"☀️ Minimal",golden:"✨ Golden",ocean:"🌊 Ocean"},
+    linkThemeOpts:{dark:"🌙 Dark Glow",golden:"✨ Golden",vibrant:"🔮 Vibrant",ocean:"🌊 Ocean",minimal:"☀️ Minimal"},
+    animOpts:{subtle:"✦ Subtle",balanced:"◉ Balanced",festive:"🎉 Festive"},
+    countryOpts:{IN:"🇮🇳 India",US:"🇺🇸 USA",GB:"🇬🇧 UK",AU:"🇦🇺 Australia"},
+    defaultGreeting:"✨ Have a Wonderful Day!",
+    todayBadge:(cat)=>`🎉 ${cat} — Today!`,
+    nextBadge:(name)=>`🗓 Next: ${name} soon`,
+    comingUp:(emoji,name)=>`${emoji} ${name} is coming up!`,
+    countingDown:(emoji,name)=>`🗓 Counting down to ${emoji} ${name}`,
+    happyFest:(emoji,name)=>`${emoji} Happy ${name}!`,
+    personalBadge:(from)=>`💌 Personal greeting from ${from}`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} wishes you:\nHappy ${name}!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ Preview:</strong><br><br>${emoji} <strong>${name}</strong> is wishing you:<br><em>"${preview}"</em><br><br>This link will open FestivCount with this personalised message.</p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} is just ${d} day${d>1?"s":""} away! Get ready to celebrate! 🎉\n\nWishing everyone a wonderful ${name}! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`Dear friends and family,\n\nOn the auspicious occasion of ${name}, I extend my warmest wishes to you and your loved ones. May this celebration bring peace, joy, and prosperity.\n\nWith warm regards ${emoji}`,
+      fun:(name,emoji)=>`YOOOO it's ${name}!! ${emoji}🎊🥳 Let's PARTY!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} Happy ${name}! Wishing you joy today! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} loaded`,
+      copied:"✅ Message copied!",linkCopied:"✅ Link copied!",copyFailed:"⚠️ Copy failed",
+      cardDownloaded:"✅ Card downloaded!",enterName:"⚠️ Please enter your name",
+      linkReady:"✅ Your personalised link is ready!",
+      sharedFrom:(from)=>`🎉 ${from} sent you a greeting!`,
+      alsoToday:(list)=>`🎉 Also today: ${list}`,
+      langChanged:"🇬🇧 Language switched to English"
+    },
+    locale:"en-IN"
+  },
+  mr:{
+    pageTitle:"🎉 FestivCount — सणांचा इतिहास, शुभेच्छा आणि कार्ड्स",
+    navHome:"🏠 मुख्यपृष्ठ",navHistory:"📖 सणांचा इतिहास",navCards:"🎨 शुभेच्छा कार्ड्स",navLink:"🔗 कस्टम लिंक",
+    adLabel:"जाहिरात",
+    days:"दिवस",hours:"तास",minutes:"मिनिटे",seconds:"सेकंद",daysShort:"दिवस",
+    msgTitle:"📝 तुमचा शुभेच्छा संदेश",tplFormal:"औपचारिक",tplFun:"मजेशीर 🎊",tplShort:"थोडक्यात",
+    namePlaceholder:"तुमचे नाव — प्रत्येक संदेशावर येईल",
+    msgPlaceholder:"तुमचा सणाचा शुभेच्छा संदेश इथे दिसेल...",
+    shareBtn:"📤 शुभेच्छा शेअर करा",copyBtn:"📋 कॉपी करा",
+    allFestsTitle:"🗓 सर्व सण आणि उत्सव",
+    catAll:"सर्व",catNational:"🇮🇳 राष्ट्रीय",catHindu:"🪔 हिंदू",catIslamic:"🌙 इस्लामिक",catChristian:"✝️ ख्रिश्चन",catSikh:"🙏 शीख",catBuddhist:"☸️ बौद्ध",catJain:"🕉️ जैन",catEvent:"🌍 विशेष दिवस",
+    catNames:{National:"राष्ट्रीय",Hindu:"हिंदू",Islamic:"इस्लामिक",Christian:"ख्रिश्चन",Sikh:"शीख",Buddhist:"बौद्ध",Jain:"जैन",Event:"विशेष दिवस"},
+    todayTag:"आज",readBtn:"वाचा",emptyFests:"या श्रेणीत कोणताही सण सापडला नाही.",
+    historyTitle:"📖 सणांचा इतिहास आणि महत्त्व",searchPlaceholder:"सण शोधा...",
+    wordsLabel:"शब्द",readTimeLabel:"वाचन",emptyArticles:(q)=>`"${q}" साठी कोणताही लेख सापडला नाही.`,
+    articleLangNote:"ℹ️ संपूर्ण सविस्तर इतिहास लेख सध्या इंग्रजीत उपलब्ध आहे.",
+    cardsTitle:"🎨 डाउनलोड करण्यायोग्य शुभेच्छा कार्ड्स",
+    cardsIntro:"प्रत्येक सणासाठी सुंदर डिजिटल शुभेच्छा कार्ड्स — तुमच्या नावासह, डाउनलोड आणि शेअर करण्यासाठी मोफत.",
+    cardNamePlaceholder:"कार्डवर तुमचे नाव",downloadBtn:"⬇ डाउनलोड",
+    cardGreeting:(name)=>`${name} च्या हार्दिक शुभेच्छा!`,
+    linkTitle:"🔗 कस्टम सण लिंक जनरेटर",
+    linkIntroHtml:`मित्र आणि कुटुंबासाठी तुमच्या नावाने खास शुभेच्छा लिंक तयार करा. ते लिंक उघडल्यावर त्यांना <em>तुमचा</em> संदेश दिसेल. WhatsApp, Instagram किंवा ईमेलवर शेअर करा.`,
+    statLinks:"तयार केलेल्या लिंक्स",statFests:"सण",statShares:"एकूण शेअर्स",
+    linkNameLabel:"👤 तुमचे नाव",linkNamePlaceholder:"उदा. प्रिया शर्मा",
+    linkMsgLabel:"💬 मित्रासाठी संदेश",linkMsgPlaceholder:"उदा. तुम्हाला दिवाळीच्या हार्दिक शुभेच्छा!",
+    linkFestLabel:"🎉 सण",linkThemeLabel:"🎨 लिंक थीम",
+    genBtn:"✨ माझी लिंक तयार करा",linkResultLabel:"🔗 तुमची खास लिंक",
+    calLegend:"सणाचा दिवस",comingSoon:"⏳ लवकरच येत आहे",
+    months:["जानेवारी","फेब्रुवारी","मार्च","एप्रिल","मे","जून","जुलै","ऑगस्ट","सप्टेंबर","ऑक्टोबर","नोव्हेंबर","डिसेंबर"],
+    monthsShort:["जाने","फेब्रु","मार्च","एप्रिल","मे","जून","जुलै","ऑग","सप्टें","ऑक्टो","नोव्हें","डिसें"],
+    weekdays:["र","सो","मं","बु","गु","शु","श"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; प्रत्येक सणाचा आनंद &nbsp;·&nbsp; Adnan Fuzail यांनी ❤️ ने बनवले",
+    themeOpts:{dark:"🌙 डार्क",vibrant:"🔮 व्हायब्रंट",minimal:"☀️ मिनिमल",golden:"✨ गोल्डन",ocean:"🌊 ओशन"},
+    linkThemeOpts:{dark:"🌙 डार्क ग्लो",golden:"✨ गोल्डन",vibrant:"🔮 व्हायब्रंट",ocean:"🌊 ओशन",minimal:"☀️ मिनिमल"},
+    animOpts:{subtle:"✦ सौम्य",balanced:"◉ संतुलित",festive:"🎉 उत्सवी"},
+    countryOpts:{IN:"🇮🇳 भारत",US:"🇺🇸 अमेरिका",GB:"🇬🇧 यूके",AU:"🇦🇺 ऑस्ट्रेलिया"},
+    defaultGreeting:"✨ तुमचा दिवस आनंदात जावो!",
+    todayBadge:(cat)=>`🎉 ${cat} — आज!`,
+    nextBadge:(name)=>`🗓 पुढील सण: ${name} लवकरच`,
+    comingUp:(emoji,name)=>`${emoji} ${name} लवकरच येत आहे!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} ची उलटगणना सुरू`,
+    happyFest:(emoji,name)=>`${emoji} ${name} च्या हार्दिक शुभेच्छा!`,
+    personalBadge:(from)=>`💌 ${from} यांच्याकडून खास शुभेच्छा`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} यांच्याकडून तुम्हाला:\n${name} च्या हार्दिक शुभेच्छा!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ पूर्वदृश्य:</strong><br><br>${emoji} <strong>${name}</strong> तुम्हाला शुभेच्छा देत आहेत:<br><em>"${preview}"</em><br><br>ही लिंक उघडल्यावर FestivCount मध्ये हा खास संदेश दिसेल.</p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} फक्त ${d} दिवसांवर आहे! सण साजरा करण्यासाठी सज्ज व्हा! 🎉\n\nसर्वांना ${name} च्या हार्दिक शुभेच्छा! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`प्रिय मित्र आणि कुटुंबीयांना,\n\n${name} च्या पावन निमित्ताने तुम्हाला आणि तुमच्या परिवाराला मनःपूर्वक शुभेच्छा. हा सण तुमच्या आयुष्यात सुख, शांती आणि समृद्धी घेऊन येवो.\n\nसप्रेम शुभेच्छा ${emoji}`,
+      fun:(name,emoji)=>`अरे वा! ${name} आला!! ${emoji}🎊🥳 चला जोरात साजरा करूया!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} ${name} च्या हार्दिक शुभेच्छा! आजचा दिवस आनंदात जावो! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} निवडले`,
+      copied:"✅ संदेश कॉपी झाला!",linkCopied:"✅ लिंक कॉपी झाली!",copyFailed:"⚠️ कॉपी करता आले नाही",
+      cardDownloaded:"✅ कार्ड डाउनलोड झाले!",enterName:"⚠️ कृपया तुमचे नाव लिहा",
+      linkReady:"✅ तुमची खास लिंक तयार आहे!",
+      sharedFrom:(from)=>`🎉 ${from} यांनी तुम्हाला शुभेच्छा पाठवल्या आहेत!`,
+      alsoToday:(list)=>`🎉 आज हेही आहे: ${list}`,
+      langChanged:"🇮🇳 भाषा मराठीमध्ये बदलली!"
+    },
+    locale:"mr-IN",
+    festNames:{
+      "New Year's Day":"नवीन वर्ष","Guru Gobind Singh Jayanti":"गुरु गोबिंद सिंग जयंती","Lohri":"लोहडी",
+      "Makar Sankranti":"मकर संक्रांत","Pongal":"पोंगल","Republic Day":"प्रजासत्ताक दिन",
+      "Basant Panchami":"वसंत पंचमी","Valentine's Day":"व्हॅलेंटाईन डे","Maha Shivratri":"महाशिवरात्री",
+      "International Women's Day":"आंतरराष्ट्रीय महिला दिन","Holi":"होळी","Eid al-Fitr":"ईद-उल-फित्र",
+      "Ram Navami":"राम नवमी","Mahavir Jayanti":"महावीर जयंती","Baisakhi":"बैसाखी",
+      "Good Friday":"गुड फ्रायडे","Easter":"ईस्टर","Earth Day":"वसुंधरा दिन","Labour Day":"कामगार दिन",
+      "Buddha Purnima":"बुद्ध पौर्णिमा","Mothers Day":"मातृदिन","Eid al-Adha":"ईद-उल-अधा",
+      "Fathers Day":"पितृदिन","Rath Yatra":"रथयात्रा","Independence Day":"स्वातंत्र्य दिन",
+      "Raksha Bandhan":"रक्षाबंधन","Janmashtami":"जन्माष्टमी","Ganesh Chaturthi":"गणेश चतुर्थी",
+      "Teachers Day":"शिक्षक दिन","Navratri":"नवरात्री","Gandhi Jayanti":"गांधी जयंती",
+      "Dussehra":"दसरा","Dhanteras":"धनत्रयोदशी","Diwali":"दिवाळी","Halloween":"हॅलोविन",
+      "Guru Nanak Jayanti":"गुरु नानक जयंती","Children's Day":"बालदिन","Christmas Eve":"ख्रिसमस इव्ह",
+      "Christmas":"ख्रिसमस","New Year's Eve":"नवीन वर्षाची पूर्वसंध्या"
+    },
+    cardNames:{
+      "Diwali":"दिवाळी","Holi":"होळी","Christmas":"ख्रिसमस","Eid":"ईद",
+      "New Year":"नवीन वर्ष","Navratri":"नवरात्री","Republic Day":"प्रजासत्ताक दिन","Valentine":"व्हॅलेंटाईन"
+    },
+    festMsgs:{
+      "Diwali":["दिवाळीच्या हार्दिक शुभेच्छा! 🪔 हा प्रकाशाचा सण तुमच्या घरात आनंद, सुख आणि समृद्धी घेऊन येवो.","दिव्यांच्या प्रकाशाने सर्व अंधार दूर होवो. शुभ दीपावली! 🪔"],
+      "Holi":["रंगांनी भरलेली आणि आनंदी होळीच्या हार्दिक शुभेच्छा! 🌈","बुरा ना मानो होली है! 🎨 शुभ होळी!"],
+      "Eid al-Fitr":["ईद मुबारक! 🌙 अल्लाह तुम्हाला सुख आणि समृद्धी देवो."],
+      "Eid al-Adha":["ईद-उल-अधा मुबारक! 🌙"],
+      "Christmas":["मेरी ख्रिसमस! 🎄 तुमच्या आयुष्यात आनंद आणि प्रेम येवो."],
+      "New Year's Day":["नवीन वर्षाच्या हार्दिक शुभेच्छा! 🎆 हे वर्ष सुख, आरोग्य आणि यशाचे जावो!"],
+      "Makar Sankranti":["तिळगुळ घ्या आणि गोड गोड बोला! मकर संक्रांतीच्या हार्दिक शुभेच्छा! 🪁"],
+      "Republic Day":["जय हिंद! 🇮🇳 प्रजासत्ताक दिनाच्या हार्दिक शुभेच्छा!"],
+      "Independence Day":["स्वातंत्र्य दिनाच्या हार्दिक शुभेच्छा! 🇮🇳 जय हिंद!"],
+      "Ganesh Chaturthi":["गणपती बाप्पा मोरया! 🐘 गणेश चतुर्थीच्या हार्दिक शुभेच्छा!"],
+      "Navratri":["नवरात्रीच्या हार्दिक शुभेच्छा! 🪔 जय माता दी! 🙏"],
+      "Dussehra":["दसऱ्याच्या हार्दिक शुभेच्छा! 🏹 सत्याचा नेहमी असत्यावर विजय होवो."],
+      "Raksha Bandhan":["रक्षाबंधनाच्या हार्दिक शुभेच्छा! 🪢 बहीण-भावाचे प्रेम अखंड राहो."]
+    }
+  },
+  hi:{
+    pageTitle:"🎉 FestivCount — त्योहारों का इतिहास, शुभकामनाएँ और कार्ड्स",
+    navHome:"🏠 होम",navHistory:"📖 त्योहार इतिहास",navCards:"🎨 ग्रीटिंग कार्ड्स",navLink:"🔗 कस्टम लिंक",
+    adLabel:"विज्ञापन",
+    days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",daysShort:"दिन",
+    msgTitle:"📝 आपका संदेश",tplFormal:"औपचारिक",tplFun:"मज़ेदार 🎊",tplShort:"छोटा",
+    namePlaceholder:"आपका नाम — हर संदेश में जुड़ेगा",
+    msgPlaceholder:"आपका त्योहार संदेश यहाँ दिखेगा...",
+    shareBtn:"📤 शुभकामना शेयर करें",copyBtn:"📋 कॉपी करें",
+    allFestsTitle:"🗓 सभी त्योहार और अवसर",
+    catAll:"सभी",catNational:"🇮🇳 राष्ट्रीय",catHindu:"🪔 हिंदू",catIslamic:"🌙 इस्लामिक",catChristian:"✝️ ईसाई",catSikh:"🙏 सिख",catBuddhist:"☸️ बौद्ध",catJain:"🕉️ जैन",catEvent:"🌍 विशेष दिवस",
+    catNames:{National:"राष्ट्रीय",Hindu:"हिंदू",Islamic:"इस्लामिक",Christian:"ईसाई",Sikh:"सिख",Buddhist:"बौद्ध",Jain:"जैन",Event:"विशेष दिवस"},
+    todayTag:"आज",readBtn:"पढ़ें",emptyFests:"इस श्रेणी में कोई त्योहार नहीं मिला।",
+    historyTitle:"📖 त्योहारों का इतिहास और महत्व",searchPlaceholder:"त्योहार खोजें...",
+    wordsLabel:"शब्द",readTimeLabel:"पढ़ने का समय",emptyArticles:(q)=>`"${q}" के लिए कोई लेख नहीं मिला।`,
+    articleLangNote:"ℹ️ पूरा विस्तृत इतिहास लेख अभी अंग्रेज़ी में उपलब्ध है।",
+    cardsTitle:"🎨 डाउनलोड करने योग्य ग्रीटिंग कार्ड्स",
+    cardsIntro:"हर त्योहार के लिए सुंदर डिजिटल ग्रीटिंग कार्ड्स — आपके नाम के साथ, डाउनलोड और शेयर करने के लिए बिल्कुल मुफ़्त।",
+    cardNamePlaceholder:"कार्ड पर आपका नाम",downloadBtn:"⬇ डाउनलोड",
+    cardGreeting:(name)=>`${name} की हार्दिक शुभकामनाएँ!`,
+    linkTitle:"🔗 कस्टम त्योहार लिंक जनरेटर",
+    linkIntroHtml:`दोस्तों और परिवार को भेजने के लिए अपने नाम से खास शुभकामना लिंक बनाएँ। जब वे इसे खोलेंगे तो उन्हें <em>आपका</em> संदेश दिखेगा। WhatsApp, Instagram या ईमेल पर शेयर करें।`,
+    statLinks:"बनाए गए लिंक",statFests:"त्योहार",statShares:"कुल शेयर",
+    linkNameLabel:"👤 आपका नाम",linkNamePlaceholder:"जैसे प्रिया शर्मा",
+    linkMsgLabel:"💬 दोस्त के लिए संदेश",linkMsgPlaceholder:"जैसे दिवाली की ढेर सारी शुभकामनाएँ!",
+    linkFestLabel:"🎉 त्योहार",linkThemeLabel:"🎨 लिंक थीम",
+    genBtn:"✨ मेरा लिंक बनाएँ",linkResultLabel:"🔗 आपका खास लिंक",
+    calLegend:"त्योहार का दिन",comingSoon:"⏳ जल्द आ रहा है",
+    months:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+    monthsShort:["जन","फ़र","मार्च","अप्रै","मई","जून","जुल","अग","सित","अक्टू","नवं","दिसं"],
+    weekdays:["र","सो","मं","बु","गु","शु","श"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; हर त्योहार का जश्न &nbsp;·&nbsp; Adnan Fuzail द्वारा ❤️ से बनाया गया",
+    themeOpts:{dark:"🌙 डार्क",vibrant:"🔮 वाइब्रेंट",minimal:"☀️ मिनिमल",golden:"✨ गोल्डन",ocean:"🌊 ओशन"},
+    linkThemeOpts:{dark:"🌙 डार्क ग्लो",golden:"✨ गोल्डन",vibrant:"🔮 वाइब्रेंट",ocean:"🌊 ओशन",minimal:"☀️ मिनिमल"},
+    animOpts:{subtle:"✦ सौम्य",balanced:"◉ संतुलित",festive:"🎉 उत्सवी"},
+    countryOpts:{IN:"🇮🇳 भारत",US:"🇺🇸 अमेरिका",GB:"🇬🇧 यूके",AU:"🇦🇺 ऑस्ट्रेलिया"},
+    defaultGreeting:"✨ आपका दिन शुभ हो!",
+    todayBadge:(cat)=>`🎉 ${cat} — आज!`,
+    nextBadge:(name)=>`🗓 अगला: ${name} जल्द`,
+    comingUp:(emoji,name)=>`${emoji} ${name} जल्द आ रहा है!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} की उलटी गिनती`,
+    happyFest:(emoji,name)=>`${emoji} ${name} की हार्दिक शुभकामनाएँ!`,
+    personalBadge:(from)=>`💌 ${from} की ओर से खास शुभकामना`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} की तरफ़ से:\n${name} की शुभकामनाएँ!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ पूर्वावलोकन:</strong><br><br>${emoji} <strong>${name}</strong> आपको शुभकामनाएँ भेज रहे हैं:<br><em>"${preview}"</em><br><br>यह लिंक FestivCount को इस खास संदेश के साथ खोलेगा।</p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} सिर्फ़ ${d} दिन दूर है! जश्न मनाने के लिए तैयार हो जाइए! 🎉\n\nसभी को ${name} की हार्दिक शुभकामनाएँ! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`प्रिय मित्रों और परिवारजनों,\n\n${name} के शुभ अवसर पर आपको और आपके परिवार को हार्दिक शुभकामनाएँ। यह त्योहार आपके जीवन में सुख, शांति और समृद्धि लाए।\n\nसादर शुभकामनाएँ ${emoji}`,
+      fun:(name,emoji)=>`अरे वाह! ${name} आ गया!! ${emoji}🎊🥳 चलो धूमधाम से जश्न मनाएँ!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} ${name} की हार्दिक शुभकामनाएँ! आपका दिन खुशियों भरा हो! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} लोड हुआ`,
+      copied:"✅ संदेश कॉपी हो गया!",linkCopied:"✅ लिंक कॉपी हो गया!",copyFailed:"⚠️ कॉपी नहीं हो सका",
+      cardDownloaded:"✅ कार्ड डाउनलोड हो गया!",enterName:"⚠️ कृपया अपना नाम लिखें",
+      linkReady:"✅ आपका खास लिंक तैयार है!",
+      sharedFrom:(from)=>`🎉 ${from} ने आपको शुभकामनाएँ भेजी हैं!`,
+      alsoToday:(list)=>`🎉 आज यह भी है: ${list}`,
+      langChanged:"🇮🇳 भाषा हिंदी में बदल गई!"
+    },
+    locale:"hi-IN",
+    festNames:{
+      "New Year's Day":"नया साल","Guru Gobind Singh Jayanti":"गुरु गोबिंद सिंह जयंती","Lohri":"लोहड़ी",
+      "Makar Sankranti":"मकर संक्रांति","Pongal":"पोंगल","Republic Day":"गणतंत्र दिवस",
+      "Basant Panchami":"बसंत पंचमी","Valentine's Day":"वैलेंटाइन डे","Maha Shivratri":"महाशिवरात्रि",
+      "International Women's Day":"अंतर्राष्ट्रीय महिला दिवस","Holi":"होली","Eid al-Fitr":"ईद-उल-फ़ित्र",
+      "Ram Navami":"राम नवमी","Mahavir Jayanti":"महावीर जयंती","Baisakhi":"बैसाखी",
+      "Good Friday":"गुड फ़्राइडे","Easter":"ईस्टर","Earth Day":"पृथ्वी दिवस","Labour Day":"मज़दूर दिवस",
+      "Buddha Purnima":"बुद्ध पूर्णिमा","Mothers Day":"मातृ दिवस","Eid al-Adha":"ईद-उल-अज़हा",
+      "Fathers Day":"पितृ दिवस","Rath Yatra":"रथ यात्रा","Independence Day":"स्वतंत्रता दिवस",
+      "Raksha Bandhan":"रक्षा बंधन","Janmashtami":"जन्माष्टमी","Ganesh Chaturthi":"गणेश चतुर्थी",
+      "Teachers Day":"शिक्षक दिवस","Navratri":"नवरात्रि","Gandhi Jayanti":"गांधी जयंती",
+      "Dussehra":"दशहरा","Dhanteras":"धनतेरस","Diwali":"दिवाली","Halloween":"हैलोवीन",
+      "Guru Nanak Jayanti":"गुरु नानक जयंती","Children's Day":"बाल दिवस","Christmas Eve":"क्रिसमस ईव",
+      "Christmas":"क्रिसमस","New Year's Eve":"नए साल की पूर्व संध्या"
+    },
+    cardNames:{
+      "Diwali":"दिवाली","Holi":"होली","Christmas":"क्रिसमस","Eid":"ईद",
+      "New Year":"नया साल","Navratri":"नवरात्रि","Republic Day":"गणतंत्र दिवस","Valentine":"वैलेंटाइन"
+    },
+    festMsgs:{
+      "Diwali":["दिवाली की हार्दिक शुभकामनाएँ! 🪔 रोशनी का यह त्योहार आपके घर खुशियाँ और समृद्धि लाए।","दीयों की रोशनी से सारा अंधकार दूर हो। शुभ दीपावली! 🪔"],
+      "Holi":["रंगों से भरी और खुशियों वाली होली की शुभकामनाएँ! 🌈","बुरा ना मानो होली है! 🎨 हैप्पी होली!"],
+      "Eid al-Fitr":["ईद मुबारक! 🌙 अल्लाह आपको खुशियाँ और बरकत दे।"],
+      "Eid al-Adha":["ईद-उल-अज़हा मुबारक! 🌙"],
+      "Christmas":["मेरी क्रिसमस! 🎄 आपका जीवन खुशियों से भरा रहे।"],
+      "New Year's Day":["नए साल की हार्दिक शुभकामनाएँ! 🎆 यह साल खुशियों और सफलता से भरा हो!"],
+      "Makar Sankranti":["मकर संक्रांति की हार्दिक शुभकामनाएँ! 🪁"],
+      "Republic Day":["जय हिंद! 🇮🇳 गणतंत्र दिवस की हार्दिक शुभकामनाएँ!"],
+      "Independence Day":["स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ! 🇮🇳 जय हिंद!"],
+      "Ganesh Chaturthi":["गणपति बप्पा मोरया! 🐘 गणेश चतुर्थी की हार्दिक शुभकामनाएँ!"],
+      "Navratri":["नवरात्रि की हार्दिक शुभकामनाएँ! 🪔 जय माता दी! 🙏"],
+      "Dussehra":["दशहरा की हार्दिक शुभकामनाएँ! 🏹 बुराई पर अच्छाई की जीत हमेशा हो।"],
+      "Raksha Bandhan":["रक्षा बंधन की हार्दिक शुभकामनाएँ! 🪢"]
+    }
+  }
+};
+let currentLang="en";
+function tr(){return I18N[currentLang]||I18N.en}
+function festLabel(name){const d=tr();return(d.festNames&&d.festNames[name])||name}
+function cardLabel(name){const d=tr();return(d.cardNames&&d.cardNames[name])||name}
+function catLabel(cat){const d=tr();return(d.catNames&&d.catNames[cat])||cat}
+function applyLanguage(lang,notify=false){
+  currentLang=VALID_LANGS.has(lang)?lang:"en";
+  storageSet("lang",currentLang);
+  document.documentElement.lang=currentLang;
+  const d=tr();
+  document.title=d.pageTitle;
+  const langSel=document.getElementById("langSelect");if(langSel)langSel.value=currentLang;
+  document.querySelectorAll("[data-i18n]").forEach(node=>{
+    const key=node.dataset.i18n;
+    if(typeof d[key]==="string")node.textContent=d[key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(node=>{
+    const key=node.dataset.i18nPlaceholder;
+    if(typeof d[key]==="string")node.placeholder=d[key];
+  });
+  const linkIntro=document.getElementById("linkIntro");if(linkIntro)linkIntro.innerHTML=d.linkIntroHtml;
+  const footer=document.getElementById("siteFooter");if(footer)footer.innerHTML=d.footer;
+  const calHdr=document.getElementById("calDaysHeader");if(calHdr)calHdr.innerHTML=d.weekdays.map(w=>`<span>${escapeHtml(w)}</span>`).join("");
+  const applyOpts=(id,map)=>{const s=document.getElementById(id);if(!s||!map)return;[...s.options].forEach(o=>{if(map[o.value])o.textContent=map[o.value]})};
+  applyOpts("themeSelect",d.themeOpts);
+  applyOpts("linkTheme",d.linkThemeOpts);
+  applyOpts("animationSelect",d.animOpts);
+  applyOpts("countrySelect",d.countryOpts);
+  updateClock();
+  if(hasSharedGreeting&&sharedParams)applySharedGreeting(sharedParams);
+  else updateUI();
+  updateCountdown();
+  if(!hasSharedGreeting)autoFill();
+  renderFestivalList(activeFilter);
+  renderUpcoming();
+  renderCalendar();
+  populateLinkFest();
+  renderArticles(document.getElementById("historySearch").value);
+  renderCards();
+  updateLinkStats();
+  if(generatedLink){
+    const f=festivals.find(x=>x.name===generatedFest)||{emoji:"🎉",msg:["Wishing you joy!"]};
+    const preview=generatedMsg||getRandMsg(f);
+    document.getElementById("linkPreview").innerHTML=d.previewHtml(escapeHtml(f.emoji),escapeHtml(generatedName),escapeHtml(preview));
+  }
+  if(notify)showToast(d.toasts.langChanged);
+}
+
 /* ══ CONFIG ══ */
 const VALID_THEMES=new Set(["dark","vibrant","minimal","golden","ocean"]);
 const ADSENSE_CONFIG={
@@ -635,15 +945,15 @@ function storageGet(k,fallback=""){try{const v=localStorage.getItem(k);return v=
 function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
 function escapeHtml(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function seededRand(seed){let x=Math.sin(seed++)*10000;return x-Math.floor(x)}
-function formatFestDate(mmdd){const[m,d]=mmdd.split("-").map(Number);const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return`${d} ${months[m-1]||""}`.trim()}
+function formatFestDate(mmdd){const[m,d]=mmdd.split("-").map(Number);const months=tr().monthsShort;return`${d} ${months[m-1]||""}`.trim()}
 function copyText(text,okMsg){
   if(navigator.clipboard&&window.isSecureContext){
     navigator.clipboard.writeText(text).then(()=>showToast(okMsg)).catch(()=>fallbackCopy(text,okMsg));
   }else{fallbackCopy(text,okMsg)}
 }
 function fallbackCopy(text,okMsg){
-  try{const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:-9999px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand("copy");ta.remove();showToast(ok?okMsg:"⚠️ Copy failed")}
-  catch(e){showToast("⚠️ Copy failed")}
+  try{const ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;top:-9999px;opacity:0";document.body.appendChild(ta);ta.focus();ta.select();const ok=document.execCommand("copy");ta.remove();showToast(ok?okMsg:tr().toasts.copyFailed)}
+  catch(e){showToast(tr().toasts.copyFailed)}
 }
 function openExternal(url){window.open(url,"_blank","noopener,noreferrer")}
 
@@ -661,7 +971,15 @@ function getNextFestival(){
 }
 function getUpcoming(n=6){const now=new Date();return festivals.map(f=>{const[m,d]=f.date.split("-").map(Number);const fd=new Date(now.getFullYear(),m-1,d);if(fd<=now)fd.setFullYear(now.getFullYear()+1);return{...f,full:fd,diff:fd-now}}).sort((a,b)=>a.diff-b.diff).slice(0,n)}
 function daysUntil(s){const now=new Date();const[m,d]=s.split("-").map(Number);const fd=new Date(now.getFullYear(),m-1,d);if(fd<=now)fd.setFullYear(now.getFullYear()+1);return Math.ceil((fd-now)/86400000)}
-function getRandMsg(f){if(!f||!f.msg||!f.msg.length)return`🎉 Happy ${f?f.name:"Festival"}! ✨`;return f.msg[Math.floor(Math.random()*f.msg.length)]}
+function getRandMsg(f){
+  if(!f)return tr().defaultGreeting;
+  const d=tr();
+  const localized=d.festMsgs&&d.festMsgs[f.name];
+  if(localized&&localized.length)return localized[Math.floor(Math.random()*localized.length)];
+  if(currentLang!=="en")return d.happyFest(f.emoji||"🎉",festLabel(f.name));
+  if(!f.msg||!f.msg.length)return d.happyFest(f.emoji||"🎉",f.name);
+  return f.msg[Math.floor(Math.random()*f.msg.length)];
+}
 function getUser(){return(el.userName.value||"").trim()}
 let toastTimer=null;
 function showToast(m){el.toast.textContent=m;el.toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.toast.classList.remove("show"),2800)}
@@ -681,24 +999,26 @@ document.querySelectorAll(".nav-tab").forEach(btn=>{
 });
 
 /* ══ CLOCK ══ */
-function updateClock(){el.clock.textContent=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}
+function updateClock(){el.clock.textContent=new Date().toLocaleTimeString(tr().locale,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})}
 setInterval(updateClock,1000);updateClock();
 
 /* ══ UI / COUNTDOWN ══ */
 function updateUI(){
   if(hasSharedGreeting)return;
+  const d=tr();
   const f=getTodayFestival();
-  if(f){el.greeting.innerText=`${f.emoji} Happy ${f.name}!`;el.badge.textContent=`🎉 ${f.cat} — Today!`;el.subGreeting.textContent=getRandMsg(f);triggerFestBg(f.name);triggerAnimation()}
-  else{const next=getNextFestival();el.greeting.innerText="✨ Have a Wonderful Day!";el.badge.textContent=`🗓 Next: ${next?next.name:"Festival"} soon`;el.subGreeting.textContent=next?`${next.emoji} ${next.name} is coming up!`:"";clearBgFx()}
+  if(f){const lbl=festLabel(f.name);el.greeting.innerText=d.happyFest(f.emoji,lbl);el.badge.textContent=d.todayBadge(catLabel(f.cat));el.subGreeting.textContent=getRandMsg(f);triggerFestBg(f.name);triggerAnimation()}
+  else{const next=getNextFestival();const lbl=next?festLabel(next.name):"";el.greeting.innerText=d.defaultGreeting;el.badge.textContent=d.nextBadge(lbl||"");el.subGreeting.textContent=next?d.comingUp(next.emoji,lbl):"";clearBgFx()}
 }
 function updateCountdown(){
   const n=getNextFestival();if(!n)return;const diff=n.full-new Date();if(diff<=0)return;
   el.days.textContent=pad(Math.floor(diff/86400000));el.hours.textContent=pad(Math.floor((diff/3600000)%24));
   el.minutes.textContent=pad(Math.floor((diff/60000)%60));el.seconds.textContent=pad(Math.floor((diff/1000)%60));
-  el.nextFestival.textContent=`🗓 Counting down to ${n.emoji} ${n.name}`;
+  el.nextFestival.textContent=tr().countingDown(n.emoji,festLabel(n.name));
 }
 
-/* ══ THEME / ANIMATION ══ */
+/* ══ LANGUAGE / THEME / ANIMATION ══ */
+document.getElementById("langSelect").addEventListener("change",e=>applyLanguage(e.target.value,true));
 function applyTheme(theme){const safe=VALID_THEMES.has(theme)?theme:"dark";document.body.className=ADSENSE_CONFIG.enabled&&document.body.classList.contains("ads-enabled")?`${safe} ads-enabled`:safe;const sel=document.getElementById("themeSelect");if(sel)sel.value=safe}
 document.getElementById("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
 document.getElementById("animationSelect").addEventListener("change",e=>animationMode=e.target.value);
@@ -711,16 +1031,17 @@ function findArticleForFestival(name){
   return articles.find(a=>a.name.toLowerCase()===lower||lower.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(lower));
 }
 function renderFestivalList(filter="All"){
-  const today=todayStr();const list=filter==="All"?festivals:festivals.filter(f=>f.cat===filter);
-  if(!list.length){el.festList.innerHTML=`<div class="empty-state">No festivals found in this category.</div>`;return}
+  const d=tr();const today=todayStr();const list=filter==="All"?festivals:festivals.filter(f=>f.cat===filter);
+  if(!list.length){el.festList.innerHTML=`<div class="empty-state">${escapeHtml(d.emptyFests)}</div>`;return}
   el.festList.innerHTML=list.map(f=>{
     const isToday=f.date===today;const days=daysUntil(f.date);
     const art=findArticleForFestival(f.name);
+    const label=festLabel(f.name);
     return`<div class="fest-item ${isToday?"today":""}" data-fest="${escapeHtml(f.name)}">
-      <div class="fest-left"><span class="fest-emoji">${escapeHtml(f.emoji)}</span><div><div class="fest-name">${escapeHtml(f.name)}</div><div class="fest-cat">${escapeHtml(f.cat)} · ${escapeHtml(formatFestDate(f.date))}</div></div></div>
+      <div class="fest-left"><span class="fest-emoji">${escapeHtml(f.emoji)}</span><div><div class="fest-name">${escapeHtml(label)}</div><div class="fest-cat">${escapeHtml(catLabel(f.cat))} · ${escapeHtml(formatFestDate(f.date))}</div></div></div>
       <div style="display:flex;align-items:center;gap:8px">
-        ${isToday?'<span class="fest-today-tag">TODAY</span>':`<span class="fest-date">${days}d</span>`}
-        ${art?`<button class="fest-read-btn" type="button" data-article="${escapeHtml(art.id)}">Read</button>`:""}
+        ${isToday?`<span class="fest-today-tag">${escapeHtml(d.todayTag)}</span>`:`<span class="fest-date">${days}${currentLang==="en"?"d":" "+escapeHtml(d.daysShort)}</span>`}
+        ${art?`<button class="fest-read-btn" type="button" data-article="${escapeHtml(art.id)}">${escapeHtml(d.readBtn)}</button>`:""}
       </div>
     </div>`;
   }).join("");
@@ -736,7 +1057,7 @@ function loadFestivalMsg(name){
   const uname=getUser();let msg=getRandMsg(f);if(uname)msg+=`\n\n— ${uname}`;
   el.msg.value=msg;updateCharCount();
   document.querySelector('[data-tab="home"]')?.click();
-  el.msg.scrollIntoView({behavior:"smooth",block:"center"});showToast(`✅ ${f.emoji} ${f.name} loaded`);
+  el.msg.scrollIntoView({behavior:"smooth",block:"center"});showToast(tr().toasts.loaded(f.emoji,festLabel(f.name)));
 }
 document.getElementById("filterTabs").addEventListener("click",e=>{
   const btn=e.target.closest(".tab");if(!btn)return;
@@ -746,9 +1067,10 @@ document.getElementById("filterTabs").addEventListener("click",e=>{
 
 /* ══ UPCOMING ══ */
 function renderUpcoming(){
+  const d=tr();
   el.upcoming.innerHTML=getUpcoming(6).map(f=>{
     const days=Math.ceil(f.diff/86400000);
-    return`<div class="upcoming-item" data-fest="${escapeHtml(f.name)}"><div class="upcoming-days">${days}<span>days</span></div><div class="upcoming-info"><div class="upcoming-name">${escapeHtml(f.emoji)} ${escapeHtml(f.name)}</div><div class="upcoming-date">${escapeHtml(formatFestDate(f.date))} · ${escapeHtml(f.cat)}</div></div></div>`;
+    return`<div class="upcoming-item" data-fest="${escapeHtml(f.name)}"><div class="upcoming-days">${days}<span>${escapeHtml(d.daysShort)}</span></div><div class="upcoming-info"><div class="upcoming-name">${escapeHtml(f.emoji)} ${escapeHtml(festLabel(f.name))}</div><div class="upcoming-date">${escapeHtml(formatFestDate(f.date))} · ${escapeHtml(catLabel(f.cat))}</div></div></div>`;
   }).join("");
 }
 el.upcoming.addEventListener("click",e=>{
@@ -759,14 +1081,14 @@ el.upcoming.addEventListener("click",e=>{
 /* ══ CALENDAR ══ */
 function renderCalendar(){
   const today=new Date();const first=new Date(calYear,calMon,1);const last=new Date(calYear,calMon+1,0);
-  const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const months=tr().months;
   el.calMonth.textContent=`${months[calMon]} ${calYear}`;
   const ms=pad(calMon+1);const festMap={};
   festivals.forEach(f=>{if(f.date.startsWith(ms+"-")){const d=parseInt(f.date.split("-")[1],10);if(!festMap[d])festMap[d]=[];festMap[d].push(f)}});
   let html="";for(let i=0;i<first.getDay();i++)html+=`<div class="cal-day empty"></div>`;
   for(let d=1;d<=last.getDate();d++){
     const isTd=d===today.getDate()&&calMon===today.getMonth()&&calYear===today.getFullYear();
-    const hF=!!festMap[d];const fns=hF?festMap[d].map(f=>`${f.emoji} ${f.name}`).join(", "):"";
+    const hF=!!festMap[d];const fns=hF?festMap[d].map(f=>`${f.emoji} ${festLabel(f.name)}`).join(", "):"";
     html+=`<div class="${["cal-day",isTd?"today":"",hF?"has-fest":""].filter(Boolean).join(" ")}" data-day="${d}" data-fests="${escapeHtml(fns)}"${hF?` role="button" tabindex="0" aria-label="${escapeHtml(fns)}"`:""}>${d}</div>`;
   }
   el.calGrid.innerHTML=html;
@@ -802,42 +1124,44 @@ function handleCalClick(d){
   const matches=festivals.filter(f=>f.date===ds);
   if(!matches.length)return;
   loadFestivalMsg(matches[0].name);
-  if(matches.length>1)showToast(`🎉 Also today: ${matches.slice(1).map(m=>m.name).join(", ")}`);
+  if(matches.length>1)showToast(tr().toasts.alsoToday(matches.slice(1).map(m=>festLabel(m.name)).join(", ")));
 }
 
 /* ══ MESSAGE ══ */
 function setTemplate(type){
-  const f=getTodayFestival(),next=getNextFestival();const name=f?f.name:(next?next.name:"the occasion");const emoji=f?f.emoji:(next?next.emoji:"🎉");
+  const d=tr();
+  const f=getTodayFestival(),next=getNextFestival();const rawName=f?f.name:(next?next.name:"");const name=rawName?festLabel(rawName):d.allFestsTitle;const emoji=f?f.emoji:(next?next.emoji:"🎉");
   const sig=getUser()?`\n\n— ${getUser()}`:"";
-  const t={formal:`Dear friends and family,\n\nOn the auspicious occasion of ${name}, I extend my warmest wishes to you and your loved ones. May this celebration bring peace, joy, and prosperity.\n\nWith warm regards ${emoji}${sig}`,fun:`YOOOO it's ${name}!! ${emoji}🎊🥳 Let's PARTY!! 🎉🎈${sig}`,short:`${emoji} Happy ${name}! Wishing you joy today! ✨${sig}`};
-  el.msg.value=t[type]||t.short;updateCharCount();
+  const fn=d.tpls[type]||d.tpls.short;
+  el.msg.value=fn(name,emoji)+sig;updateCharCount();
 }
 el.userName.addEventListener("input",()=>{if(!el.msg.value.trim())autoFill()});
 function updateCharCount(){const l=el.msg.value.length;el.charCount.textContent=`${l} / 280`;el.charCount.style.color=l>260?"var(--accent)":"var(--muted)"}
 el.msg.addEventListener("input",updateCharCount);
-function autoFill(){if(hasSharedGreeting)return;const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const d=Math.ceil((next.full-new Date())/86400000);el.msg.value=`${next.emoji} ${next.name} is just ${d} day${d>1?"s":""} away! Get ready to celebrate! 🎉\n\nWishing everyone a wonderful ${next.name}! ✨${sig}`}updateCharCount()}
+function autoFill(){if(hasSharedGreeting)return;const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const days=Math.ceil((next.full-new Date())/86400000);el.msg.value=d.autoUpcoming(next.emoji,festLabel(next.name),days)+sig}updateCharCount()}
 
 /* ══ SHARE ══ */
-function buildMsg(){const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${f.name}`:(next?`${next.emoji} ${next.name}`:"this occasion");const u=el.msg.value.trim();return(u||`🎉 Happy ${name}! ✨${sig}`)+`\n\n🌐 ${window.location.href}`}
-function shareMessage(){const t=buildMsg();if(navigator.share){navigator.share({title:"Festival Greetings",text:t}).then(()=>trackShare()).catch(()=>{})}else{openExternal(`https://wa.me/?text=${encodeURIComponent(t)}`);trackShare()}}
+function buildMsg(){const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${festLabel(f.name)}`:(next?`${next.emoji} ${festLabel(next.name)}`:"");const u=el.msg.value.trim();return(u||(d.happyFest("",name).trim()+sig))+`\n\n🌐 ${window.location.href}`}
+function shareMessage(){const t=buildMsg();if(navigator.share){navigator.share({title:"FestivCount",text:t}).then(()=>trackShare()).catch(()=>{})}else{openExternal(`https://wa.me/?text=${encodeURIComponent(t)}`);trackShare()}}
 function shareWhatsApp(){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMsg())}`);trackShare()}
 function shareFacebook(){openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}
 function shareTwitter(){openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildMsg())}`);trackShare()}
-function copyMsg(){copyText(buildMsg(),"✅ Message copied!")}
+function copyMsg(){copyText(buildMsg(),tr().toasts.copied)}
 function trackShare(){shareCount++;storageSet("sc",shareCount);updateLinkStats()}
 
 /* ══ HISTORY ARTICLES ══ */
 function renderArticles(q=""){
+  const d=tr();
   const grid=document.getElementById("articleGrid");
   const query=q.trim().toLowerCase();
-  const list=query?articles.filter(a=>a.title.toLowerCase().includes(query)||a.name.toLowerCase().includes(query)||a.cat.toLowerCase().includes(query)):articles;
-  if(!list.length){grid.innerHTML=`<div class="empty-state">No articles match "${escapeHtml(q.trim())}".</div>`;return}
+  const list=query?articles.filter(a=>a.title.toLowerCase().includes(query)||a.name.toLowerCase().includes(query)||festLabel(a.name).toLowerCase().includes(query)||a.cat.toLowerCase().includes(query)||catLabel(a.cat).toLowerCase().includes(query)):articles;
+  if(!list.length){grid.innerHTML=`<div class="empty-state">${escapeHtml(d.emptyArticles(q.trim()))}</div>`;return}
   grid.innerHTML=list.map(a=>`
     <div class="article-card" data-article="${escapeHtml(a.id)}" role="button" tabindex="0">
       <div class="article-banner" style="background:${escapeHtml(a.bg)}"><span style="filter:drop-shadow(0 0 20px ${escapeHtml(a.color)})">${escapeHtml(a.emoji)}</span></div>
       <div class="article-body">
-        <div class="article-meta"><span class="article-tag">${escapeHtml(a.cat)}</span><span>📖 ${escapeHtml(a.words)} words</span><span>⏱ ${escapeHtml(a.read)} read</span></div>
-        <div class="article-title">${escapeHtml(a.title)}</div>
+        <div class="article-meta"><span class="article-tag">${escapeHtml(catLabel(a.cat))}</span><span>📖 ${escapeHtml(a.words)} ${escapeHtml(d.wordsLabel)}</span><span>⏱ ${escapeHtml(a.read)} ${escapeHtml(d.readTimeLabel)}</span></div>
+        <div class="article-title">${escapeHtml(currentLang==="en"?a.title:festLabel(a.name)+" — "+a.title)}</div>
         <div class="article-preview">${escapeHtml(a.content.replace(/<[^>]+>/g,"").substring(0,120))}...</div>
       </div>
     </div>`).join("");
@@ -851,14 +1175,16 @@ document.getElementById("articleGrid").addEventListener("keydown",e=>{
 function filterArticles(){renderArticles(document.getElementById("historySearch").value)}
 
 function openArticle(id){
+  const d=tr();
   const a=articles.find(x=>x.id===id);if(!a)return;
   lastFocusedEl=document.activeElement;
   const hero=document.getElementById("modalHero");
   hero.style.background=a.bg;
   hero.innerHTML=`<span style="font-size:5rem;filter:drop-shadow(0 0 30px ${escapeHtml(a.color)})">${escapeHtml(a.emoji)}</span>`;
-  document.getElementById("modalTitle").textContent=a.title;
-  document.getElementById("modalMeta").innerHTML=`<span>📂 ${escapeHtml(a.cat)}</span><span>📖 ${escapeHtml(a.words)}</span><span>⏱ ${escapeHtml(a.read)} read</span>`;
-  document.getElementById("modalBody").innerHTML=a.content;
+  document.getElementById("modalTitle").textContent=currentLang==="en"?a.title:`${festLabel(a.name)} — ${a.title}`;
+  document.getElementById("modalMeta").innerHTML=`<span>📂 ${escapeHtml(catLabel(a.cat))}</span><span>📖 ${escapeHtml(a.words)} ${escapeHtml(d.wordsLabel)}</span><span>⏱ ${escapeHtml(a.read)} ${escapeHtml(d.readTimeLabel)}</span>`;
+  const note=d.articleLangNote?`<div class="article-note">${escapeHtml(d.articleLangNote)}</div>`:"";
+  document.getElementById("modalBody").innerHTML=note+a.content;
   const modal=document.getElementById("articleModal");
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
@@ -877,15 +1203,16 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 /* ══ GREETING CARDS ══ */
 let activeCardFilter="All";
 function renderCards(){
+  const d=tr();
   const filterEl=document.getElementById("cardsFilter");
   const cats=["All",...new Set(cardTemplates.map(c=>c.name))];
-  filterEl.innerHTML=cats.map(c=>`<button class="tab ${c===activeCardFilter?"active":""}" type="button" data-card-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+  filterEl.innerHTML=cats.map(c=>`<button class="tab ${c===activeCardFilter?"active":""}" type="button" data-card-cat="${escapeHtml(c)}">${escapeHtml(c==="All"?d.catAll:cardLabel(c))}</button>`).join("");
   const name=document.getElementById("cardName").value.trim()||"Your Name";
   const list=activeCardFilter==="All"?cardTemplates:cardTemplates.filter(c=>c.name===activeCardFilter);
   document.getElementById("cardGrid").innerHTML=list.map((t,i)=>`
     <div class="greeting-card" style="border-color:${escapeHtml(t.accent)}">
       <canvas class="gc-canvas" id="gc-${i}" width="480" height="360"></canvas>
-      <div class="gc-footer"><span class="gc-name">${escapeHtml(t.name)}</span><button class="gc-dl" type="button" data-card-idx="${i}" data-card-name="${escapeHtml(t.name)}">⬇ Download</button></div>
+      <div class="gc-footer"><span class="gc-name">${escapeHtml(cardLabel(t.name))}</span><button class="gc-dl" type="button" data-card-idx="${i}" data-card-name="${escapeHtml(t.name)}">${escapeHtml(d.downloadBtn)}</button></div>
     </div>`).join("");
   list.forEach((t,i)=>drawCard(i,t,name));
 }
@@ -917,49 +1244,50 @@ function drawCard(idx,tpl,name){
   // Emoji
   c.font="72px sans-serif";c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=30;c.fillText(tpl.emoji,cw/2,ch/2-20);c.shadowBlur=0;
   // Festival name
-  c.font="bold 28px 'Plus Jakarta Sans',sans-serif";c.fillStyle=tpl.accent;c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=15;
-  c.fillText(`Happy ${tpl.name}!`,cw/2,ch/2+55,cw-40);c.shadowBlur=0;
+  c.font="bold 28px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle=tpl.accent;c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=15;
+  c.fillText(tr().cardGreeting(cardLabel(tpl.name)),cw/2,ch/2+55,cw-40);c.shadowBlur=0;
   // User name
-  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.8)";c.fillText(`— ${name}`,cw/2,ch/2+88,cw-48)}
+  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle="rgba(255,255,255,0.8)";c.fillText(`— ${name}`,cw/2,ch/2+88,cw-48)}
   // Border
   c.strokeStyle=tpl.accent;c.lineWidth=3;c.strokeRect(8,8,cw-16,ch-16);
 }
 function downloadCard(idx,name){
   const cardCanvas=document.getElementById(`gc-${idx}`);if(!cardCanvas)return;
-  const a=document.createElement("a");a.download=`${name.replace(/\s+/g,"-")}-greeting-FestivCount.png`;a.href=cardCanvas.toDataURL("image/png");a.click();showToast("✅ Card downloaded!");trackShare();
+  const a=document.createElement("a");a.download=`${name.replace(/\s+/g,"-")}-greeting-FestivCount.png`;a.href=cardCanvas.toDataURL("image/png");a.click();showToast(tr().toasts.cardDownloaded);trackShare();
 }
 
 /* ══ CUSTOM LINK GENERATOR ══ */
 function populateLinkFest(){
   const sel=document.getElementById("linkFest");const prev=sel.value;
-  sel.innerHTML=festivals.map(f=>`<option value="${escapeHtml(f.name)}">${escapeHtml(f.emoji)} ${escapeHtml(f.name)}</option>`).join("");
+  sel.innerHTML=festivals.map(f=>`<option value="${escapeHtml(f.name)}">${escapeHtml(f.emoji)} ${escapeHtml(festLabel(f.name))}</option>`).join("");
   if(prev&&festivals.some(f=>f.name===prev)){sel.value=prev;return}
   const tf=getTodayFestival()||getNextFestival();if(tf)sel.value=tf.name;
 }
-let generatedLink="",generatedFest="",generatedName="";
+let generatedLink="",generatedFest="",generatedName="",generatedMsg="";
 function generateLink(){
+  const d=tr();
   const name=document.getElementById("linkName").value.trim();
   const msg=document.getElementById("linkMsg").value.trim();
   const fest=document.getElementById("linkFest").value;
   const theme=document.getElementById("linkTheme").value;
-  if(!name){showToast("⚠️ Please enter your name");return}
+  if(!name){showToast(d.toasts.enterName);return}
   const safeTheme=VALID_THEMES.has(theme)?theme:"dark";
-  const params=new URLSearchParams({from:name,msg:msg||"",fest:fest,theme:safeTheme});
+  const params=new URLSearchParams({from:name,msg:msg||"",fest:fest,theme:safeTheme,lang:currentLang});
   const baseUrl=window.location.href.split(/[?#]/)[0];
   generatedLink=`${baseUrl}?${params.toString()}`;
-  generatedFest=fest;generatedName=name;
+  generatedFest=fest;generatedName=name;generatedMsg=msg;
   document.getElementById("linkUrl").textContent=generatedLink;
   const f=festivals.find(x=>x.name===fest)||{emoji:"🎉",msg:["Wishing you joy!"]};
   const preview=msg||getRandMsg(f);
   const previewBox=document.getElementById("linkPreview");
-  previewBox.innerHTML=`<p><strong>✉️ Preview:</strong><br><br>${escapeHtml(f.emoji)} <strong>${escapeHtml(name)}</strong> is wishing you:<br><em>"${escapeHtml(preview)}"</em><br><br>This link will open FestivCount with this personalised message.</p>`;
+  previewBox.innerHTML=d.previewHtml(escapeHtml(f.emoji),escapeHtml(name),escapeHtml(preview));
   document.getElementById("linkResult").classList.add("show");
   linkCount++;storageSet("lc",linkCount);
-  updateLinkStats();showToast("✅ Your personalised link is ready!");
+  updateLinkStats();showToast(d.toasts.linkReady);
 }
-function copyGeneratedLink(){if(generatedLink)copyText(generatedLink,"✅ Link copied!")}
-function shareGenWA(){if(!generatedLink)return;openExternal(`https://wa.me/?text=${encodeURIComponent("🎉 "+generatedFest+" greetings from "+generatedName+"!\n\n"+generatedLink)}`);trackShare()}
-function shareGenTW(){if(!generatedLink)return;openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent("🎉 Happy "+generatedFest+"! "+generatedLink)}`);trackShare()}
+function copyGeneratedLink(){if(generatedLink)copyText(generatedLink,tr().toasts.linkCopied)}
+function shareGenWA(){if(!generatedLink)return;openExternal(`https://wa.me/?text=${encodeURIComponent("🎉 "+festLabel(generatedFest)+" — "+generatedName+"\n\n"+generatedLink)}`);trackShare()}
+function shareGenTW(){if(!generatedLink)return;openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent(tr().happyFest("🎉",festLabel(generatedFest))+" "+generatedLink)}`);trackShare()}
 function updateLinkStats(){
   document.getElementById("statLinks").textContent=linkCount;
   document.getElementById("statFests").textContent=`${festivals.length}+`;
@@ -968,24 +1296,28 @@ function updateLinkStats(){
 
 /* ══ READ URL PARAMS (when someone opens a shared link) ══ */
 function applySharedGreeting(data){
+  const d=tr();
   const{from,msg,fest,theme}=data;
   if(theme&&VALID_THEMES.has(theme))applyTheme(theme);
   const f=festivals.find(x=>x.name===fest);
-  const greeting=msg||(f?getRandMsg(f):`🎉 Happy ${fest||"Festival"}!`);
+  const lbl=f?festLabel(f.name):festLabel(fest||"");
+  const greeting=msg||(f?getRandMsg(f):d.happyFest("🎉",lbl||""));
   el.msg.value=`${greeting}\n\n— ${from}`;updateCharCount();
-  el.badge.textContent=`💌 Personal greeting from ${from}`;
-  el.greeting.innerText=f?`${f.emoji} ${from} wishes you:\nHappy ${f.name}!`:`🎉 ${from} wishes you:\nHappy ${fest||"Celebration"}!`;
+  el.badge.textContent=d.personalBadge(from);
+  el.greeting.innerText=d.personalHero(f?f.emoji:"🎉",from,lbl||"Celebration");
   el.subGreeting.textContent=greeting;
   triggerFestBg(f?f.name:"default");
 }
 function readURLParams(){
   const p=new URLSearchParams(window.location.search);
+  const langParam=(p.get("lang")||"").trim();
+  if(VALID_LANGS.has(langParam)){currentLang=langParam;storageSet("lang",currentLang)}
   const from=(p.get("from")||"").trim();
   if(!from)return;
   hasSharedGreeting=true;
   sharedParams={from:from.slice(0,40),msg:(p.get("msg")||"").trim().slice(0,240),fest:(p.get("fest")||"").trim().slice(0,60),theme:(p.get("theme")||"").trim()};
   applySharedGreeting(sharedParams);
-  showToast(`🎉 ${sharedParams.from} sent you a greeting!`);
+  showToast(tr().toasts.sharedFrom(sharedParams.from));
   spawnConfetti();
 }
 
@@ -1018,10 +1350,10 @@ document.getElementById("countrySelect").addEventListener("change",e=>fetchAndMe
 /* ══ INIT ══ */
 async function init(){
   initAds();
+  const savedLang=storageGet("lang","en");
+  if(VALID_LANGS.has(savedLang))currentLang=savedLang;
   readURLParams();
-  updateUI();updateCountdown();autoFill();
-  renderFestivalList("All");renderUpcoming();renderCalendar();
-  populateLinkFest();updateLinkStats();
+  applyLanguage(currentLang,false);
   await fetchAndMerge("IN");
   setInterval(updateUI,60000);setInterval(updateCountdown,1000);
 }
