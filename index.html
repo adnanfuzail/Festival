@@ -12,6 +12,10 @@
 <meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="FestivCount — Festival History, Greetings & Cards"/>
 <meta name="twitter:description" content="Live festival countdowns, history articles, customisable greeting cards, and personalised share links."/>
+<meta name="theme-color" content="#ff5f57"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="FestivCount"/>
+<link rel="manifest" href="manifest.json"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E"/>
 <title>🎉 FestivCount — Festival History, Greetings & Cards</title>
 <!-- AdSense: disabled while publisher ID is a placeholder. Set ADSENSE_CONFIG.enabled = true and replace client/slot IDs in script below once approved. -->
@@ -240,6 +244,28 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 .fx-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));border-color:transparent;color:#fff;box-shadow:0 2px 10px var(--glow)}
 .greeting-live-banner{display:none;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--glow);color:var(--text);font-size:0.84rem;line-height:1.45}
 .greeting-live-banner.show{display:block;animation:pageReveal 0.3s ease both}
+/* ══ WHOLE-SITE POLISH & ANIMATIONS ══ */
+.num-pop{animation:numPop 0.36s cubic-bezier(0.22,1.4,0.36,1)}
+@keyframes numPop{0%{transform:scale(0.84);filter:brightness(1.4)}100%{transform:scale(1);filter:brightness(1)}}
+.greeting{background:linear-gradient(110deg,var(--text) 10%,var(--accent-b) 42%,var(--accent) 55%,var(--text) 88%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmerTitle 6s linear infinite}
+@keyframes shimmerTitle{0%{background-position:0% center}100%{background-position:220% center}}
+.share-main{position:relative;overflow:hidden}
+.share-main::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent);transform:skewX(-20deg);animation:btnSheen 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes btnSheen{0%,62%{left:-100%}100%{left:160%}}
+.fest-item,.upcoming-item,.article-card{animation:staggerIn 0.42s ease both}
+.fest-item:nth-child(2),.upcoming-item:nth-child(2),.article-card:nth-child(2){animation-delay:0.04s}
+.fest-item:nth-child(3),.upcoming-item:nth-child(3),.article-card:nth-child(3){animation-delay:0.08s}
+.fest-item:nth-child(4),.upcoming-item:nth-child(4),.article-card:nth-child(4){animation-delay:0.12s}
+.fest-item:nth-child(5),.upcoming-item:nth-child(5),.article-card:nth-child(5){animation-delay:0.16s}
+.fest-item:nth-child(n+6),.upcoming-item:nth-child(n+6),.article-card:nth-child(n+6){animation-delay:0.2s}
+@keyframes staggerIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tilt-card{transform-style:preserve-3d;will-change:transform}
+.tap-spark{position:fixed;pointer-events:none;z-index:9997;font-size:1rem;animation:tapSparkFly 0.72s ease-out forwards}
+@keyframes tapSparkFly{0%{transform:translate(-50%,-50%) scale(0.5);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1);opacity:0}}
+.studio-stage.drag-over{border-color:var(--accent)!important;box-shadow:0 0 0 4px var(--glow),0 16px 44px rgba(0,0,0,0.45)!important}
+.studio-drop-hint{font-size:0.7rem;color:var(--muted);text-align:center;margin-top:-6px}
+.toggle-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.toggle-chip.active{border-color:var(--accent);background:var(--glow);color:var(--text)}
 .studio-stage.reveal{animation:cardReveal 0.65s cubic-bezier(0.22,1.2,0.36,1) both}
 .studio-canvas{display:block;width:100%;height:100%}
 .audio-bar{display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border)}
@@ -570,6 +596,10 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
           <label class="studio-label" for="studioOverlay" data-i18n="studioDimLabel">🌗 Photo Dim</label>
           <input class="studio-range" type="range" id="studioOverlay" min="0" max="85" value="45"/>
         </div>
+        <div>
+          <label class="studio-label" for="studioBrightness" data-i18n="studioBrightLabel">☀️ Brightness</label>
+          <input class="studio-range" type="range" id="studioBrightness" min="60" max="150" value="100"/>
+        </div>
       </div>
 
       <div>
@@ -647,6 +677,23 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
         </div>
       </div>
 
+      <div class="studio-inline">
+        <div>
+          <span class="studio-label" data-i18n="studioPosLabel">↕ Text Position</span>
+          <div class="fx-btn-row" id="studioTextPosBtns">
+            <button type="button" class="fx-btn" data-tpos="top" data-i18n="posTop">Top</button>
+            <button type="button" class="fx-btn active" data-tpos="center" data-i18n="posCenter">Center</button>
+            <button type="button" class="fx-btn" data-tpos="bottom" data-i18n="posBottom">Bottom</button>
+          </div>
+        </div>
+        <div>
+          <span class="studio-label" data-i18n="studioReadabilityLabel">💬 Text Box</span>
+          <div class="fx-btn-row">
+            <button type="button" class="toggle-chip" id="studioTextPillBtn" aria-pressed="false" data-i18n="studioTextPill">▭ Dark Pill</button>
+          </div>
+        </div>
+      </div>
+
       <div>
         <span class="studio-label" data-i18n="studioAudioLabel">🎵 Add Your Audio (optional)</span>
         <div class="upload-row">
@@ -654,6 +701,7 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
             <span data-i18n="studioUploadAudio">🎵 Upload Audio</span>
             <input type="file" id="studioAudioInput" accept="audio/*"/>
           </label>
+          <button class="toggle-chip" type="button" id="studioChimeToggle" aria-pressed="false" data-i18n="studioChimeBtn">🔔 Built-in Chime</button>
           <button class="mini-btn" type="button" id="studioRemoveAudio" style="display:none" data-i18n="studioRemove">✕ Remove</button>
           <span class="file-chip" id="studioAudioName"></span>
         </div>
@@ -682,6 +730,7 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
       <div class="studio-stage anim-sparkle" id="studioStage">
         <canvas class="studio-canvas" id="studioCanvas" width="960" height="720"></canvas>
       </div>
+      <p class="studio-drop-hint" data-i18n="studioDropHint">Drag &amp; drop a photo onto the card preview above</p>
       <div class="audio-bar" id="studioAudioBar">
         <button class="audio-play-btn" type="button" id="studioAudioPlayBtn" data-i18n="studioPlayAudio">▶ Play</button>
         <div class="eq-bars" id="studioEqBars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -696,6 +745,7 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
         <button class="mini-btn" type="button" id="studioReplayBtn" data-i18n="studioReplay">▶ Replay Card Animation</button>
         <button class="mini-btn" type="button" id="studioCopyCaptionBtn" data-i18n="studioCopyCaption">📋 Copy Caption</button>
         <button class="mini-btn" type="button" id="studioStatusPresetBtn" data-i18n="studioStatusSize">📱 9:16 Status</button>
+        <button class="mini-btn" type="button" id="studioResetBtn" data-i18n="studioReset">↺ Reset</button>
       </div>
       <div class="article-note" style="margin:0;font-size:0.74rem;line-height:1.5" data-i18n="studioShareTip">💡 To reach 100+ people safely: tap 9:16 Status, download PNG/Video, copy caption, and post once on WhatsApp Status, a Broadcast List, or a WhatsApp/Telegram Channel.</div>
       <p class="studio-note" data-i18n="studioNote">Everything runs privately inside your browser — photos &amp; audio are never uploaded to any server. Export Video records your animation + audio.</p>
@@ -830,6 +880,9 @@ const I18N={
     studioCopyCaption:"📋 Copy Caption",
     studioStatusSize:"📱 9:16 Status",
     studioShareTip:"💡 To reach 100+ people safely: tap 9:16 Status, download PNG/Video, copy caption, and post once on WhatsApp Status, a Broadcast List, or a WhatsApp/Telegram Channel.",
+    studioBrightLabel:"☀️ Brightness",studioPosLabel:"↕ Text Position",posTop:"Top",posCenter:"Center",posBottom:"Bottom",
+    studioReadabilityLabel:"💬 Text Box",studioTextPill:"▭ Dark Pill",studioChimeBtn:"🔔 Built-in Chime",
+    studioDropHint:"Drag & drop a photo onto the card preview above",studioReset:"↺ Reset",
     studioNote:"Everything runs privately inside your browser — photos & audio are never uploaded to any server. Export Video records your animation + audio.",
     templatesTitle:"🎉 Ready-Made Festival Cards",
     activeAnimPrefix:"Active card effect:",
@@ -938,6 +991,9 @@ const I18N={
     studioCopyCaption:"📋 कॅप्शन कॉपी करा",
     studioStatusSize:"📱 9:16 स्टेटस",
     studioShareTip:"💡 १००+ लोकांपर्यंत सुरक्षित पोहोचण्यासाठी: 9:16 स्टेटस निवडा, PNG/व्हिडिओ डाउनलोड करा, कॅप्शन कॉपी करा आणि WhatsApp स्टेटस, ब्रॉडकास्ट किंवा चॅनेलवर एकदा पोस्ट करा.",
+    studioBrightLabel:"☀️ ब्राइटनेस",studioPosLabel:"↕ मजकूर जागा",posTop:"वर",posCenter:"मध्यभागी",posBottom:"खाली",
+    studioReadabilityLabel:"💬 मजकूर बॉक्स",studioTextPill:"▭ डार्क पिल",studioChimeBtn:"🔔 इन-बिल्ट ट्यून",
+    studioDropHint:"कार्ड प्रीव्ह्यूवर फोटो ड्रॅग आणि ड्रॉप करा",studioReset:"↺ रीसेट",
     studioNote:"सर्व काही तुमच्या ब्राउझरमध्येच खाजगीरीत्या होते — फोटो आणि ऑडिओ कोणत्याही सर्व्हरवर अपलोड होत नाहीत. व्हिडिओ एक्सपोर्टमध्ये अॅनिमेशन आणि ऑडिओ दोन्ही सेव्ह होतात.",
     templatesTitle:"🎉 तयार सण शुभेच्छा कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड अॅनिमेशन:",
@@ -1080,6 +1136,9 @@ const I18N={
     studioCopyCaption:"📋 कैप्शन कॉपी करें",
     studioStatusSize:"📱 9:16 स्टेटस",
     studioShareTip:"💡 100+ लोगों तक सुरक्षित रूप से पहुँचने के लिए: 9:16 स्टेटस चुनें, PNG/वीडियो डाउनलोड करें, कैप्शन कॉपी करें और WhatsApp स्टेटस, ब्रॉडकास्ट लिस्ट या चैनल पर एक बार पोस्ट करें।",
+    studioBrightLabel:"☀️ ब्राइटनेस",studioPosLabel:"↕ टेक्स्ट जगह",posTop:"ऊपर",posCenter:"बीच में",posBottom:"नीचे",
+    studioReadabilityLabel:"💬 टेक्स्ट बॉक्स",studioTextPill:"▭ डार्क पिल",studioChimeBtn:"🔔 इन-बिल्ट ट्यून",
+    studioDropHint:"कार्ड प्रीव्यू पर फोटो ड्रैग & ड्रॉप करें",studioReset:"↺ रीसेट",
     studioNote:"सब कुछ आपके ब्राउज़र में ही सुरक्षित चलता है — फोटो और ऑडियो किसी सर्वर पर अपलोड नहीं होते। वीडियो एक्सपोर्ट में एनीमेशन और ऑडियो दोनों सेव होते हैं।",
     templatesTitle:"🎉 तैयार त्योहार कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड एनीमेशन:",
@@ -1222,6 +1281,9 @@ const I18N={
     studioCopyCaption:"📋 કેપ્શન કોપી કરો",
     studioStatusSize:"📱 9:16 સ્ટેટસ",
     studioShareTip:"💡 100+ લોકો સુધી સુરક્ષિત રીતે પહોંચવા: 9:16 સ્ટેટસ પસંદ કરો, PNG/વિડિયો ડાઉનલોડ કરો, કેપ્શન કોપી કરો અને WhatsApp સ્ટેટસ અથવા ચેનલ પર એકવાર પોસ્ટ કરો.",
+    studioBrightLabel:"☀️ બ્રાઇટનેસ",studioPosLabel:"↕ ટેક્સ્ટ સ્થાન",posTop:"ઉપર",posCenter:"વચ્ચે",posBottom:"નીચે",
+    studioReadabilityLabel:"💬 ટેક્સ્ટ બોક્સ",studioTextPill:"▭ ડાર્ક પિલ",studioChimeBtn:"🔔 ઇન-બિલ્ટ ટ્યુન",
+    studioDropHint:"કાર્ડ પ્રીવ્યૂ પર ફોટો ડ્રેગ અને ડ્રોપ કરો",studioReset:"↺ રીસેટ",
     studioNote:"બધું તમારા બ્રાઉઝરમાં જ ખાનગી રીતે ચાલે છે — ફોટો અને ઓડિયો કોઈ સર્વર પર અપલોડ થતા નથી.",
     templatesTitle:"🎉 તૈયાર તહેવાર કાર્ડ્સ",activeAnimPrefix:"સક્રિય કાર્ડ એનિમેશન:",
     studioDefaultQuote:"આ તહેવાર તમારા જીવનમાં પ્રકાશ, પ્રેમ અને અપાર ખુશીઓ લાવે. ✨",
@@ -1346,6 +1408,9 @@ const I18N={
     studioCopyCaption:"📋 வாசகம் நகலெடு",
     studioStatusSize:"📱 9:16 ஸ்டேட்டஸ்",
     studioShareTip:"💡 100+ பேரைப் பாதுகாப்பாக அடைய: 9:16 ஸ்டேட்டஸ் தேர்ந்தெடுத்து, PNG/வீடியோ பதிவிறக்கி, WhatsApp ஸ்டேட்டஸ் அல்லது சேனலில் ஒருமுறை பகிருங்கள்.",
+    studioBrightLabel:"☀️ பிரகாசம்",studioPosLabel:"↕ எழுத்து இடம்",posTop:"மேலே",posCenter:"மையம்",posBottom:"கீழே",
+    studioReadabilityLabel:"💬 எழுத்துப் பெட்டி",studioTextPill:"▭ கருப்பு பின்னணி",studioChimeBtn:"🔔 உள்ளமைந்த இசை",
+    studioDropHint:"புகைப்படத்தை கார்டின் மேல் இழுத்துப் போடவும்",studioReset:"↺ மீட்டமை",
     studioNote:"அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாக நடக்கும் — புகைப்படம் மற்றும் ஆடியோ எங்கும் பதிவேற்றப்படாது.",
     templatesTitle:"🎉 தயார் திருவிழா அட்டைகள்",activeAnimPrefix:"செயலில் உள்ள அனிமேஷன்:",
     studioDefaultQuote:"இந்த விழா உங்கள் வாழ்வில் ஒளியும் அன்பும் மகிழ்ச்சியும் கொண்டு வரட்டும். ✨",
@@ -1470,6 +1535,9 @@ const I18N={
     studioCopyCaption:"📋 ক্যাপশন কপি",
     studioStatusSize:"📱 9:16 স্ট্যাটাস",
     studioShareTip:"💡 ১০০+ মানুষের কাছে নিরাপদে পৌঁছাতে: 9:16 স্ট্যাটাস বেছে নিন, PNG/ভিডিও ডাউনলোড করুন, ক্যাপশন কপি করে WhatsApp স্ট্যাটাস বা চ্যানেলে একবার পোস্ট করুন।",
+    studioBrightLabel:"☀️ উজ্জ্বলতা",studioPosLabel:"↕ লেখার অবস্থান",posTop:"উপরে",posCenter:"মাঝখানে",posBottom:"নিচে",
+    studioReadabilityLabel:"💬 টেক্সট বক্স",studioTextPill:"▭ ডার্ক পিল",studioChimeBtn:"🔔 বিল্ট-ইন টিউন",
+    studioDropHint:"কার্ড প্রিভিউতে ফটো ড্র্যাগ ও ড্রপ করুন",studioReset:"↺ রিসেট",
     studioNote:"সবকিছু আপনার ব্রাউজারেই নিরাপদে হয় — ফটো ও অডিও কোনো সার্ভারে আপলোড হয় না।",
     templatesTitle:"🎉 তৈরি উৎসব কার্ড",activeAnimPrefix:"সক্রিয় অ্যানিমেশন:",
     studioDefaultQuote:"এই উৎসব আপনার জীবনে আলো, ভালোবাসা ও অসীম আনন্দ নিয়ে আসুক। ✨",
@@ -1593,6 +1661,9 @@ const I18N={
     studioCopyCaption:"📋 کیپشن کاپی کریں",
     studioStatusSize:"📱 9:16 اسٹیٹس",
     studioShareTip:"💡 100+ لوگوں تک محفوظ طریقے سے پہنچنے کے لیے: 9:16 اسٹیٹس منتخب کریں، PNG/ویڈیو ڈاؤن لوڈ کریں، کیپشن کاپی کرکے WhatsApp اسٹیٹس یا چینل پر ایک بار پوسٹ کریں۔",
+    studioBrightLabel:"☀️ روشنی",studioPosLabel:"↕ تحریر کی جگہ",posTop:"اوپر",posCenter:"درمیان",posBottom:"نیچے",
+    studioReadabilityLabel:"💬 ٹیکسٹ باکس",studioTextPill:"▭ ڈارک پل",studioChimeBtn:"🔔 بلٹ ان دھن",
+    studioDropHint:"تصویر کو کارڈ پریویو پر ڈریگ اور ڈراپ کریں",studioReset:"↺ ری سیٹ",
     studioNote:"سب کچھ آپ کے براؤزر میں ہی محفوظ رہتا ہے — تصویر اور آڈیو کسی سرور پر اپ لوڈ نہیں ہوتے۔",
     templatesTitle:"🎉 تیار تہوار کارڈز",activeAnimPrefix:"فعال اینیمیشن:",
     studioDefaultQuote:"یہ تہوار آپ کی زندگی میں روشنی، محبت اور بے شمار خوشیاں لے کر آئے۔ ✨",
@@ -1808,44 +1879,44 @@ function spawnBurst(colors){const cx=window.innerWidth/2,cy=window.innerHeight/3
 function startDiyas(){for(let i=0;i<12;i++){const d=document.createElement("div");d.className="fest-diya";d.style.cssText=`bottom:${Math.random()*20+5}%;left:${Math.random()*95}vw;font-size:${Math.random()*20+14}px;animation:flameDance ${Math.random()*1+0.8}s ease-in-out infinite;`;d.textContent="🪔";document.body.appendChild(d)}}
 function spawnBgConfetti(colors){for(let i=0;i<30;i++)registerBgTimer(setTimeout(()=>{const c=document.createElement("div");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?"50%":"2px"};animation-duration:${Math.random()*2.5+3}s;animation-delay:${Math.random()}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),6500)},i*100))}
 
-/* ══ FESTIVAL DATA ══ */
+/* ══ FESTIVAL DATA (2027 verified dates for lunar/moveable festivals) ══ */
 const baseFestivals=[
   {name:"New Year's Day",date:"01-01",emoji:"🎆",cat:"National",msg:["Wishing you a year filled with joy, health, and prosperity! 🎆 Happy New Year!","365 new days, 365 new chances. Let's make it count! Happy New Year! 🥂"]},
-  {name:"Guru Gobind Singh Jayanti",date:"01-06",emoji:"🙏",cat:"Sikh",msg:["Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh! 🙏 Happy Guru Gobind Singh Jayanti!"]},
   {name:"Lohri",date:"01-13",emoji:"🔥",cat:"Sikh",msg:["Happy Lohri! 🔥 May the bonfire of Lohri warm your heart and bring prosperity!"]},
   {name:"Makar Sankranti",date:"01-14",emoji:"🪁",cat:"Hindu",msg:["May this Makar Sankranti bring sweetness and warmth of the sun into your life! 🪁"]},
   {name:"Pongal",date:"01-14",emoji:"🍚",cat:"Hindu",msg:["Happy Pongal! 🍚 May this harvest festival bring you joy and abundance."]},
+  {name:"Guru Gobind Singh Jayanti",date:"01-15",emoji:"🙏",cat:"Sikh",msg:["Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh! 🙏 Happy Guru Gobind Singh Jayanti!"]},
   {name:"Republic Day",date:"01-26",emoji:"🇮🇳",cat:"National",msg:["Jai Hind! 🇮🇳 Happy Republic Day! Proud to be an Indian on this glorious day."]},
-  {name:"Basant Panchami",date:"02-02",emoji:"💛",cat:"Hindu",msg:["May Goddess Saraswati bless you with knowledge and wisdom! Happy Basant Panchami! 💛"]},
+  {name:"Basant Panchami",date:"02-11",emoji:"💛",cat:"Hindu",msg:["May Goddess Saraswati bless you with knowledge and wisdom! Happy Basant Panchami! 💛"]},
   {name:"Valentine's Day",date:"02-14",emoji:"❤️",cat:"Event",msg:["Happy Valentine's Day! ❤️ You make every day special."]},
-  {name:"Maha Shivratri",date:"02-26",emoji:"🔱",cat:"Hindu",msg:["Om Namah Shivaya! 🔱 May Lord Shiva bless you. Happy Maha Shivratri!"]},
+  {name:"Maha Shivratri",date:"03-06",emoji:"🔱",cat:"Hindu",msg:["Om Namah Shivaya! 🔱 May Lord Shiva bless you. Happy Maha Shivratri!"]},
   {name:"International Women's Day",date:"03-08",emoji:"👩",cat:"Event",msg:["Happy Women's Day! 👩 To every woman who dares to dream — you inspire us all."]},
-  {name:"Holi",date:"03-14",emoji:"🌈",cat:"Hindu",msg:["Wishing you a colourful and joyful Holi! 🌈","Bura na mano Holi hai! 🎨 Happy Holi!"]},
-  {name:"Eid al-Fitr",date:"03-31",emoji:"🌙",cat:"Islamic",msg:["Eid Mubarak! 🌙 May Allah bless you with happiness."]},
-  {name:"Ram Navami",date:"04-06",emoji:"🙏",cat:"Hindu",msg:["Jai Shri Ram! 🙏 Happy Ram Navami!"]},
-  {name:"Mahavir Jayanti",date:"04-10",emoji:"🕉️",cat:"Jain",msg:["Jai Jinendra! 🕉️ Happy Mahavir Jayanti!"]},
-  {name:"Baisakhi",date:"04-13",emoji:"🌾",cat:"Sikh",msg:["Happy Baisakhi! 🌾 May this harvest festival bring joy and prosperity!"]},
-  {name:"Good Friday",date:"04-18",emoji:"✝️",cat:"Christian",msg:["Reflecting on the sacrifice of Jesus Christ on Good Friday. ✝️ God bless you."]},
-  {name:"Easter",date:"04-20",emoji:"🐣",cat:"Christian",msg:["Happy Easter! 🐣 May the resurrection of Jesus bring hope to your heart."]},
+  {name:"Eid al-Fitr",date:"03-10",emoji:"🌙",cat:"Islamic",msg:["Eid Mubarak! 🌙 May Allah bless you with happiness."]},
+  {name:"Holi",date:"03-22",emoji:"🌈",cat:"Hindu",msg:["Wishing you a colourful and joyful Holi! 🌈","Bura na mano Holi hai! 🎨 Happy Holi!"]},
+  {name:"Good Friday",date:"03-26",emoji:"✝️",cat:"Christian",msg:["Reflecting on the sacrifice of Jesus Christ on Good Friday. ✝️ God bless you."]},
+  {name:"Easter",date:"03-28",emoji:"🐣",cat:"Christian",msg:["Happy Easter! 🐣 May the resurrection of Jesus bring hope to your heart."]},
+  {name:"Baisakhi",date:"04-14",emoji:"🌾",cat:"Sikh",msg:["Happy Baisakhi! 🌾 May this harvest festival bring joy and prosperity!"]},
+  {name:"Ram Navami",date:"04-15",emoji:"🙏",cat:"Hindu",msg:["Jai Shri Ram! 🙏 Happy Ram Navami!"]},
+  {name:"Mahavir Jayanti",date:"04-19",emoji:"🕉️",cat:"Jain",msg:["Jai Jinendra! 🕉️ Happy Mahavir Jayanti!"]},
   {name:"Earth Day",date:"04-22",emoji:"🌍",cat:"Event",msg:["Happy Earth Day! 🌍 Let's pledge to protect our planet."]},
   {name:"Labour Day",date:"05-01",emoji:"✊",cat:"Event",msg:["Happy Labour Day! ✊ Saluting every worker who builds our nation."]},
-  {name:"Buddha Purnima",date:"05-12",emoji:"☸️",cat:"Buddhist",msg:["Happy Buddha Purnima! ☸️ May the teachings of Lord Buddha bring peace."]},
-  {name:"Mothers Day",date:"05-11",emoji:"💐",cat:"Event",msg:["Happy Mother's Day! 💐 Thank you for everything, Maa."]},
-  {name:"Eid al-Adha",date:"06-07",emoji:"🌙",cat:"Islamic",msg:["Eid ul Adha Mubarak! 🌙 May Allah accept your sacrifices."]},
-  {name:"Fathers Day",date:"06-15",emoji:"👨",cat:"Event",msg:["Happy Father's Day! 👨 To the man who taught me everything — thank you."]},
-  {name:"Rath Yatra",date:"06-27",emoji:"🛕",cat:"Hindu",msg:["Jai Jagannath! 🛕 Happy Rath Yatra!"]},
+  {name:"Mothers Day",date:"05-09",emoji:"💐",cat:"Event",msg:["Happy Mother's Day! 💐 Thank you for everything, Maa."]},
+  {name:"Eid al-Adha",date:"05-17",emoji:"🌙",cat:"Islamic",msg:["Eid ul Adha Mubarak! 🌙 May Allah accept your sacrifices."]},
+  {name:"Buddha Purnima",date:"05-20",emoji:"☸️",cat:"Buddhist",msg:["Happy Buddha Purnima! ☸️ May the teachings of Lord Buddha bring peace."]},
+  {name:"Fathers Day",date:"06-20",emoji:"👨",cat:"Event",msg:["Happy Father's Day! 👨 To the man who taught me everything — thank you."]},
+  {name:"Rath Yatra",date:"07-05",emoji:"🛕",cat:"Hindu",msg:["Jai Jagannath! 🛕 Happy Rath Yatra!"]},
   {name:"Independence Day",date:"08-15",emoji:"🇮🇳",cat:"National",msg:["Happy Independence Day! 🇮🇳 Jai Hind!"]},
-  {name:"Raksha Bandhan",date:"08-09",emoji:"🪢",cat:"Hindu",msg:["Happy Raksha Bandhan! 🪢 The bond of love between siblings is priceless."]},
-  {name:"Janmashtami",date:"08-16",emoji:"🦚",cat:"Hindu",msg:["Radhe Radhe! 🦚 Happy Janmashtami! Jai Shri Krishna!"]},
-  {name:"Ganesh Chaturthi",date:"08-27",emoji:"🐘",cat:"Hindu",msg:["Ganpati Bappa Morya! 🐘 Happy Ganesh Chaturthi!"]},
+  {name:"Raksha Bandhan",date:"08-17",emoji:"🪢",cat:"Hindu",msg:["Happy Raksha Bandhan! 🪢 The bond of love between siblings is priceless."]},
+  {name:"Janmashtami",date:"08-25",emoji:"🦚",cat:"Hindu",msg:["Radhe Radhe! 🦚 Happy Janmashtami! Jai Shri Krishna!"]},
+  {name:"Ganesh Chaturthi",date:"09-04",emoji:"🐘",cat:"Hindu",msg:["Ganpati Bappa Morya! 🐘 Happy Ganesh Chaturthi!"]},
   {name:"Teachers Day",date:"09-05",emoji:"📚",cat:"Event",msg:["Happy Teacher's Day! 📚 Thank you for shaping minds and changing lives."]},
-  {name:"Navratri",date:"09-22",emoji:"🪔",cat:"Hindu",msg:["Happy Navratri! 🪔 Jai Mata Di! 🙏"]},
+  {name:"Navratri",date:"09-30",emoji:"🪔",cat:"Hindu",msg:["Happy Navratri! 🪔 Jai Mata Di! 🙏"]},
   {name:"Gandhi Jayanti",date:"10-02",emoji:"🕊️",cat:"National",msg:["Be the change you wish to see in the world. Happy Gandhi Jayanti! 🕊️"]},
-  {name:"Dussehra",date:"10-02",emoji:"🏹",cat:"Hindu",msg:["Happy Dussehra! 🏹 May good always triumph over evil."]},
-  {name:"Dhanteras",date:"10-20",emoji:"💰",cat:"Hindu",msg:["Happy Dhanteras! 💰 May Goddess Lakshmi bless your home."]},
-  {name:"Diwali",date:"10-21",emoji:"🪔",cat:"Hindu",msg:["Happy Diwali! 🪔 May the festival of lights fill your home with joy.","Let the diyas dispel all darkness. Happy Diwali! 🪔"]},
+  {name:"Dussehra",date:"10-09",emoji:"🏹",cat:"Hindu",msg:["Happy Dussehra! 🏹 May good always triumph over evil."]},
+  {name:"Dhanteras",date:"10-27",emoji:"💰",cat:"Hindu",msg:["Happy Dhanteras! 💰 May Goddess Lakshmi bless your home."]},
+  {name:"Diwali",date:"10-29",emoji:"🪔",cat:"Hindu",msg:["Happy Diwali! 🪔 May the festival of lights fill your home with joy.","Let the diyas dispel all darkness. Happy Diwali! 🪔"]},
   {name:"Halloween",date:"10-31",emoji:"🎃",cat:"Event",msg:["Happy Halloween! 🎃 More treat than trick!"]},
-  {name:"Guru Nanak Jayanti",date:"11-05",emoji:"🙏",cat:"Sikh",msg:["Waheguru! Happy Guru Nanak Jayanti! 🙏"]},
+  {name:"Guru Nanak Jayanti",date:"11-14",emoji:"🙏",cat:"Sikh",msg:["Waheguru! Happy Guru Nanak Jayanti! 🙏"]},
   {name:"Children's Day",date:"11-14",emoji:"🧒",cat:"Event",msg:["Happy Children's Day! 🧒 May every child be blessed with love and dreams."]},
   {name:"Christmas Eve",date:"12-24",emoji:"🌟",cat:"Christian",msg:["Christmas Eve is here! 🌟 Wishing you a magical night."]},
   {name:"Christmas",date:"12-25",emoji:"🎄",cat:"Christian",msg:["Merry Christmas! 🎄 May Santa bring you joy and all your heart desires."]},
@@ -1885,6 +1956,30 @@ const articles=[
   {id:"newyear",name:"New Year's Day",emoji:"🎆",cat:"National",color:"#4d96ff",bg:"linear-gradient(135deg,#00030d,#000820)",words:"~850",read:"4 min",
   title:"New Year's Day — The History Behind the World's Oldest Celebration",
   content:`<h2>The World's Most Universal Festival</h2><p>New Year's Day — celebrated on 1 January in the Gregorian calendar — is the world's most universally observed holiday, marked by nearly every country on Earth. Yet the concept of a "New Year" is ancient, and its date has shifted dramatically across cultures and millennia.</p><h2>The Babylonian New Year</h2><p>The earliest recorded New Year celebration dates to ancient Babylon around 2000 BCE. The Babylonian New Year, called Akitu, was celebrated over 11 days at the spring equinox (late March). It involved religious rituals reaffirming the king's divine right to rule and the gods' victory over chaos.</p><h2>The Roman Calendar</h2><p>The Roman calendar originally began in March, making March 1 the New Year. In 46 BCE, Julius Caesar overhauled the Roman calendar — creating the Julian Calendar — and moved the New Year to 1 January, the date of the Roman god Janus (god of beginnings, doorways, and time, depicted with two faces looking forward and backward). The Gregorian calendar, introduced by Pope Gregory XIII in 1582 and now used worldwide, preserved this 1 January date.</p><div class="highlight-box"><strong>Did you know?</strong> India celebrates multiple New Years: the Gregorian 1 January, Ugadi (Telugu/Kannada New Year), Gudi Padwa (Marathi New Year), Vishu (Kerala), Puthandu (Tamil), Bohag Bihu (Assamese), and Losar (Tibetan).</div><h2>New Year's Traditions</h2><p>Fireworks and countdowns are the modern hallmark — Sydney, Dubai, London, New York, and Tokyo host world-famous displays. The tradition of making New Year's resolutions dates to the Babylonians, who made promises to their gods. "Auld Lang Syne" — the Scottish poem by Robert Burns set to a folk tune — has been sung at midnight since the 1800s. In India, the New Year is marked by national celebrations, television countdowns, parties, and the exchange of greetings across family WhatsApp groups at precisely midnight.</p>`},
+
+  {id:"eid-adha",name:"Eid al-Adha",emoji:"🌙",cat:"Islamic",color:"#34d399",bg:"linear-gradient(135deg,#001a10,#063b28)",words:"~650",read:"4 min",
+  title:"Eid al-Adha — The Festival of Sacrifice: History & Meaning",
+  content:`<h2>What is Eid al-Adha?</h2><p>Eid al-Adha (Arabic: عيد الأضحى), also known as Bakrid or the Festival of Sacrifice, is the second of the two major Islamic holidays celebrated worldwide. It falls on the 10th day of Dhu al-Hijjah, the twelfth and final month of the Islamic lunar calendar, coinciding with the culmination of the annual Hajj pilgrimage to Mecca.</p><h2>The Story of Ibrahim (AS)</h2><p>Eid al-Adha honours the unwavering devotion and obedience of Prophet Ibrahim (Abraham), who was tested by God with a command to sacrifice his beloved son Ismail (Ishmael). As Ibrahim prepared to carry out the command with complete faith, God replaced his son with a ram, sparing the boy and rewarding Ibrahim's trust and submission.</p><div class="highlight-box"><strong>Spirit of sharing:</strong> Traditionally, the meat of the sacrificial animal (<em>Qurbani</em>) is divided into three equal parts — one for the family, one for relatives and friends, and one for the poor and needy — ensuring everyone celebrates with dignity.</div><h2>Prayers and Traditions</h2><p>The morning begins with the congregational Eid prayer (<em>Salat al-Eid</em>), followed by greetings of "Eid Mubarak", visiting family, exchanging gifts, and sharing festive dishes such as biryani, kebabs, and sheer khurma. The celebration lasts three to four days across many countries.</p>`},
+
+  {id:"raksha",name:"Raksha Bandhan",emoji:"🪢",cat:"Hindu",color:"#f472b6",bg:"linear-gradient(135deg,#240018,#420028)",words:"~620",read:"3 min",
+  title:"Raksha Bandhan — Celebrating the Timeless Bond of Siblings",
+  content:`<h2>What is Raksha Bandhan?</h2><p>Raksha Bandhan (Sanskrit for "bond of protection") is a cherished Hindu festival celebrated on the full moon day (Shravana Purnima) in August. Sisters tie a sacred decorative thread (<em>rakhi</em>) around their brothers' wrists, apply a vermilion tilak, pray for their well-being, and receive gifts and a promise of lifelong support in return.</p><h2>Legends Behind Raksha Bandhan</h2><h3>Draupadi and Lord Krishna</h3><p>According to the Mahabharata, when Lord Krishna injured his finger while wielding the Sudarshana Chakra, Draupadi immediately tore a strip from her silk sari to bandage his wound. Moved by her care, Krishna vowed to protect her always — a promise he fulfilled famously during the royal court trial.</p><h3>Queen Karnavati and Humayun</h3><p>History also recalls Rani Karnavati of Chittor sending a rakhi to Mughal Emperor Humayun requesting aid against an invading army. Respecting the sacred bond of the thread, Humayun marched immediately to defend her kingdom.</p><div class="highlight-box"><strong>Modern meaning:</strong> Today, Raksha Bandhan is celebrated not only between brothers and sisters, but also between sisters, cousins, close friends, and even soldiers stationed at the borders.</div><h2>Traditions</h2><p>Homes fill with sweets like ladoo, barfi, and kaju katli as families gather to honour mutual respect, laughter, and lifelong care between siblings.</p>`},
+
+  {id:"sankranti",name:"Makar Sankranti",emoji:"🪁",cat:"Hindu",color:"#fb923c",bg:"linear-gradient(135deg,#240d00,#472000)",words:"~640",read:"4 min",
+  title:"Makar Sankranti — India's Harvest & Kite Festival",
+  content:`<h2>What is Makar Sankranti?</h2><p>Makar Sankranti is a major Hindu harvest festival celebrated across India each January (typically 14 January). Unlike most Hindu festivals calculated by the lunar calendar, Makar Sankranti follows the solar calendar — marking the sun's northward journey (<em>Uttarayan</em>) into the zodiac sign of Makara (Capricorn) and the gradual end of winter.</p><h2>Regional Names Across India</h2><ul><li><strong>Maharashtra:</strong> Celebrated with sesame-jaggery sweets and the warm phrase <em>"Tilgul ghya ani god god bola"</em> (Take tilgul and speak sweetly).</li><li><strong>Gujarat:</strong> Known as <strong>Uttarayan</strong>, when millions take to rooftops for colourful kite-flying competitions.</li><li><strong>Punjab:</strong> Preceded by <strong>Lohri</strong> bonfires, folk songs, and dancing.</li><li><strong>Tamil Nadu:</strong> Celebrated as the four-day harvest festival <strong>Pongal</strong>.</li><li><strong>Assam:</strong> Celebrated as <strong>Magh Bihu</strong> with community feasts.</li></ul><div class="highlight-box"><strong>Did you know?</strong> Makar Sankranti is one of the few Indian festivals whose date stays nearly fixed around 14 January every year because it is tied directly to the solar cycle.</div><h2>Spiritual Significance</h2><p>Devotees take holy dips in sacred rivers like the Ganga, Yamuna, and Godavari, offer prayers to the Sun God (Surya), donate food and clothes, and welcome brighter, longer days ahead.</p>`},
+
+  {id:"pongal",name:"Pongal",emoji:"🍚",cat:"Hindu",color:"#facc15",bg:"linear-gradient(135deg,#1a1200,#3d2a00)",words:"~600",read:"3 min",
+  title:"Pongal — Tamil Nadu's Four-Day Harvest Thanksgiving",
+  content:`<h2>What is Pongal?</h2><p>Pongal is a joyous four-day harvest festival celebrated primarily in Tamil Nadu and by Tamil communities worldwide every mid-January. Named after the traditional dish of newly harvested rice boiled with milk and jaggery until it overflows (<em>pongu</em> = "to boil over"), the festival symbolises abundance, gratitude to nature, and prosperity.</p><h2>The Four Days of Pongal</h2><h3>Day 1 — Bhogi Pongal</h3><p>Homes are cleaned and old, unwanted items are cleared out to welcome fresh beginnings. Vibrant rice-flour patterns (<em>kolam</em>) adorn every doorway.</p><h3>Day 2 — Thai Pongal (Main Day)</h3><p>Families cook sweet Pongal outdoors in decorated clay pots facing the morning sun, shouting <em>"Pongalo Pongal!"</em> as the pot overflows to honour the Sun God.</p><h3>Day 3 — Mattu Pongal</h3><p>Dedicated to cattle — cows and bulls who help farmers cultivate the land are bathed, adorned with flower garlands, bells, and painted horns, and fed festive treats.</p><h3>Day 4 — Kaanum Pongal</h3><p>Families gather outdoors, visit relatives, share meals, and strengthen community bonds.</p><div class="highlight-box"><strong>Meaning:</strong> Pongal expresses timeless gratitude to the sun, rain, soil, and farm animals that make every harvest possible.</div>`},
+
+  {id:"janmashtami",name:"Janmashtami",emoji:"🦚",cat:"Hindu",color:"#38bdf8",bg:"linear-gradient(135deg,#001224,#082b4d)",words:"~620",read:"3 min",
+  title:"Janmashtami — The Birth of Lord Krishna: Stories & Celebrations",
+  content:`<h2>What is Janmashtami?</h2><p>Krishna Janmashtami (also called Gokulashtami) celebrates the birth of Lord Krishna, the eighth incarnation of Lord Vishnu. Observed on the eighth day (Ashtami) of the waning moon in the Hindu month of Bhadrapada (August–September), it is marked by midnight prayers, devotional singing, fasting, and vibrant community celebrations across India.</p><h2>The Story of Krishna's Birth</h2><p>According to the Bhagavata Purana, Krishna was born at midnight in a prison cell in Mathura to Devaki and Vasudeva during the reign of the tyrannical King Kamsa. Miraculously, the prison guards fell asleep and the gates opened, allowing Vasudeva to carry the newborn across the storm-swollen Yamuna River to Gokul, where Krishna was lovingly raised by Nanda and Yashoda.</p><h2>Iconic Traditions</h2><ul><li><strong>Dahi Handi:</strong> In Maharashtra and Gujarat, teams (<em>govindas</em>) form tall human pyramids to break earthen pots filled with curd, butter, and sweets hung high in the streets, recalling young Krishna's playful love for butter.</li><li><strong>Mathura &amp; Vrindavan:</strong> Temples glow with lights and floral decorations, staging <em>Raslila</em> dance-dramas celebrating Krishna's life.</li><li><strong>Midnight Aarti:</strong> Devotees fast through the day and celebrate Krishna's birth at midnight by bathing and rocking his infant idol in a small cradle.</li></ul><div class="highlight-box"><strong>Timeless message:</strong> Krishna's teachings in the Bhagavad Gita inspire millions with wisdom on duty, compassion, courage, and inner peace.</div>`},
+
+  {id:"dussehra",name:"Dussehra",emoji:"🏹",cat:"Hindu",color:"#f97316",bg:"linear-gradient(135deg,#1f0800,#421500)",words:"~630",read:"4 min",
+  title:"Dussehra (Vijayadashami) — The Victory of Good Over Evil",
+  content:`<h2>What is Dussehra?</h2><p>Dussehra, also known as Vijayadashami ("tenth day of victory"), falls on the tenth day of the bright half of Ashwin (September–October), marking the grand finale of the nine-night Navratri festival. It is one of India's most widely celebrated festivals, honouring the triumph of righteousness (<em>dharma</em>) over evil and arrogance.</p><h2>Two Great Legends</h2><h3>Lord Rama's Victory Over Ravana</h3><p>Across North, West, and Central India, Dussehra commemorates Lord Rama defeating the ten-headed demon king Ravana in Lanka after Ravana abducted Sita. Theatrical <em>Ramlila</em> performances run for ten evenings, culminating in the burning of towering effigies of Ravana, Kumbhakarna, and Meghnada stuffed with fireworks.</p><h3>Goddess Durga's Victory Over Mahishasura</h3><p>In Eastern and Southern India, Vijayadashami celebrates Goddess Durga's victory over the buffalo demon Mahishasura after nine nights of fierce battle. In West Bengal, beautifully crafted Durga idols are carried in grand processions for immersion (<em>Sindoor Khela</em> and <em>Visarjan</em>).</p><div class="highlight-box"><strong>Regional custom:</strong> In Maharashtra, people exchange golden-green <em>apta</em> leaves as "gold" (<em>Sona</em>), wishing each other prosperity and goodwill. In Mysore, the illuminated palace hosts a world-famous royal procession.</div>`},
 ];
 
 /* ══ GREETING CARD TEMPLATES ══ */
@@ -1985,10 +2080,19 @@ function updateUI(){
   if(f){const lbl=festLabel(f.name);el.greeting.innerText=d.happyFest(f.emoji,lbl);el.badge.textContent=d.todayBadge(catLabel(f.cat));el.subGreeting.textContent=getRandMsg(f);triggerFestBg(f.name);triggerAnimation()}
   else{const next=getNextFestival();const lbl=next?festLabel(next.name):"";el.greeting.innerText=d.defaultGreeting;el.badge.textContent=d.nextBadge(lbl||"");el.subGreeting.textContent=next?d.comingUp(next.emoji,lbl):"";clearBgFx()}
 }
+function popNum(node,val){
+  if(!node||node.textContent===val)return;
+  node.textContent=val;
+  node.classList.remove("num-pop");
+  void node.offsetWidth;
+  node.classList.add("num-pop");
+}
 function updateCountdown(){
   const n=getNextFestival();if(!n)return;const diff=n.full-new Date();if(diff<=0)return;
-  el.days.textContent=pad(Math.floor(diff/86400000));el.hours.textContent=pad(Math.floor((diff/3600000)%24));
-  el.minutes.textContent=pad(Math.floor((diff/60000)%60));el.seconds.textContent=pad(Math.floor((diff/1000)%60));
+  popNum(el.days,pad(Math.floor(diff/86400000)));
+  popNum(el.hours,pad(Math.floor((diff/3600000)%24)));
+  popNum(el.minutes,pad(Math.floor((diff/60000)%60)));
+  popNum(el.seconds,pad(Math.floor((diff/1000)%60)));
   el.nextFestival.textContent=tr().countingDown(n.emoji,festLabel(n.name));
 }
 
@@ -2171,7 +2275,7 @@ document.getElementById("articleGrid").addEventListener("keydown",e=>{
 });
 function filterArticles(){renderArticles(document.getElementById("historySearch").value)}
 
-const ARTICLE_SLUGS={diwali:"diwali",holi:"holi",eid:"eid-al-fitr",christmas:"christmas",navratri:"navratri",ganesh:"ganesh-chaturthi",independence:"independence-day",newyear:"new-years-day"};
+const ARTICLE_SLUGS={diwali:"diwali",holi:"holi",eid:"eid-al-fitr",christmas:"christmas",navratri:"navratri",ganesh:"ganesh-chaturthi",independence:"independence-day",newyear:"new-years-day","eid-adha":"eid-al-adha",raksha:"raksha-bandhan",sankranti:"makar-sankranti",pongal:"pongal",janmashtami:"janmashtami",dussehra:"dussehra"};
 function renderModalArticle(a){
   const d=tr();
   document.getElementById("modalTitle").textContent=currentLang==="en"?a.title:`${festLabel(a.name)} — ${a.title}`;
@@ -2209,6 +2313,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 let activeCardFilter="All",studioAnim="sparkle",studioBg="sunset",studioTextColor="#ffffff";
 let studioRatio="4x3",studioFont="modern",studioBorder="simple",studioEmoji="";
 let studioPhotoStyle="original",studioPhotoMotion="zoom",studioStyledCanvas=null;
+let studioBrightness=100,studioTextPos="center",studioTextPill=false,studioChimeEnabled=false,chimeTimer=null;
 let studioOverlay=0.45,studioPhotoImg=null,studioPhotoUrl=null,studioAudioUrl=null,studioAudioName="";
 let studioRafId=null,studioParticles=[],studioStartTime=performance.now(),studioExporting=false;
 let studioAudioCtx=null,studioAudioSource=null,studioAudioDest=null;
@@ -2397,14 +2502,17 @@ function drawStudioFrame(nowMs){
   const fontFam=STUDIO_FONTS[studioFont]||STUDIO_FONTS.modern;
 
   c.clearRect(0,0,cw,ch);
-  // 1. Photo (with cached style + selected motion) or Gradient background
+  // 1. Photo (with cached style, brightness & selected motion) or Gradient background
   if(studioPhotoImg){
     const photoSrc=studioStyledCanvas||studioPhotoImg;
     let zoom=1,offX=0,offY=0;
     if(studioPhotoMotion==="zoom"){zoom=1+0.06*(0.5+0.5*Math.sin(t*0.65))}
     else if(studioPhotoMotion==="pan"){zoom=1.12;offX=Math.sin(t*0.55)*(cw*0.045)}
     else if(studioPhotoMotion==="float"){zoom=1.08;offX=Math.sin(t*0.5)*(cw*0.015);offY=Math.cos(t*0.65)*(ch*0.018)}
+    c.save();
+    if(studioBrightness!==100)c.filter=`brightness(${studioBrightness}%)`;
     drawCoverImage(c,photoSrc,cw,ch,zoom,offX,offY);
+    c.restore();
     c.fillStyle=`rgba(6,6,18,${studioOverlay})`;
     c.fillRect(0,0,cw,ch);
   }else{
@@ -2532,14 +2640,29 @@ function drawStudioFrame(nowMs){
   const lineH=fontSize*1.32;
   const blockH=lines.length*lineH;
   const emojiOffset=studioEmoji?54:0;
-  const startY=ch/2-blockH/2+(author?-18:0)+emojiOffset*0.35+floatY;
+  let startY=ch/2-blockH/2+(author?-18:0)+emojiOffset*0.35+floatY;
+  if(studioTextPos==="top")startY=Math.max(130,ch*0.18)+floatY;
+  else if(studioTextPos==="bottom")startY=ch-blockH-(author?115:80)+floatY;
+
+  if(studioTextPill){
+    const pillPadX=44,pillPadY=28;
+    const maxLineW=lines.reduce((m,ln)=>Math.max(m,c.measureText(ln).width),author?c.measureText(`— ${author}`).width:0);
+    const pw=Math.min(cw-76,Math.max(240,maxLineW+pillPadX*2));
+    const ph=blockH+(author?56:0)+pillPadY*2;
+    const px=(cw-pw)/2,py=startY-pillPadY;
+    c.save();c.fillStyle="rgba(6,6,18,0.58)";
+    c.strokeStyle="rgba(255,255,255,0.22)";c.lineWidth=2;
+    c.beginPath();
+    if(c.roundRect)c.roundRect(px,py,pw,ph,24);else c.rect(px,py,pw,ph);
+    c.fill();c.stroke();c.restore();
+  }
 
   if(studioEmoji){
     c.font="78px sans-serif";
     c.shadowColor="rgba(0,0,0,0.45)";c.shadowBlur=16;
-    c.fillText(studioEmoji,cw/2,Math.max(96,startY-76));
+    c.fillText(studioEmoji,cw/2,Math.max(72,startY-76));
     c.shadowBlur=0;
-  }else{
+  }else if(studioTextPos==="center"){
     c.fillStyle=studioTextColor;c.globalAlpha=0.3;
     c.font="700 84px Georgia,serif";
     c.fillText("“",cw/2,Math.max(88,startY-52));
@@ -2558,8 +2681,8 @@ function drawStudioFrame(nowMs){
   }
   c.restore();
 
-  // 5. Audio visualizer bars inside the card while audio plays
-  if(isPlaying||studioExporting&&studioAudioUrl){
+  // 5. Audio visualizer bars inside the card while audio or chime plays
+  if(isPlaying||studioChimeEnabled&&chimeTimer||studioExporting&&(studioAudioUrl||studioChimeEnabled)){
     const barCount=14,bw=8,gap=6,totalW=barCount*(bw+gap)-gap,sx=(cw-totalW)/2,by=ch-44;
     c.save();
     for(let i=0;i<barCount;i++){
@@ -2685,8 +2808,8 @@ document.getElementById("studioOverlay").addEventListener("input",e=>{
 document.getElementById("studioQuote").addEventListener("input",()=>drawStudioFrame(performance.now()));
 document.getElementById("studioAuthor").addEventListener("input",()=>drawStudioFrame(performance.now()));
 
-document.getElementById("studioPhotoInput").addEventListener("change",e=>{
-  const file=e.target.files&&e.target.files[0];if(!file)return;
+function loadStudioPhotoFile(file){
+  if(!file||!file.type||!file.type.startsWith("image/"))return;
   if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
   const url=URL.createObjectURL(file);studioPhotoUrl=url;
   const img=new Image();
@@ -2701,6 +2824,91 @@ document.getElementById("studioPhotoInput").addEventListener("change",e=>{
   };
   img.onerror=()=>{URL.revokeObjectURL(url);studioPhotoUrl=null;showToast(tr().toasts.videoFailed)};
   img.src=url;
+}
+document.getElementById("studioPhotoInput").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(file)loadStudioPhotoFile(file);
+});
+// Drag-and-drop photo directly onto the Studio card preview
+const studioStageEl=document.getElementById("studioStage");
+["dragenter","dragover"].forEach(ev=>studioStageEl.addEventListener(ev,e=>{e.preventDefault();studioStageEl.classList.add("drag-over")}));
+["dragleave","drop"].forEach(ev=>studioStageEl.addEventListener(ev,e=>{e.preventDefault();studioStageEl.classList.remove("drag-over")}));
+studioStageEl.addEventListener("drop",e=>{
+  const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(file)loadStudioPhotoFile(file);
+});
+// Brightness, Text Position, Dark Pill, Built-in Festive Chime, Reset
+document.getElementById("studioBrightness").addEventListener("input",e=>{
+  studioBrightness=Number(e.target.value)||100;drawStudioFrame(performance.now());
+});
+document.getElementById("studioTextPosBtns").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-tpos]");if(!btn)return;
+  studioTextPos=btn.dataset.tpos||"center";
+  document.querySelectorAll("#studioTextPosBtns .fx-btn").forEach(x=>x.classList.toggle("active",x===btn));
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioTextPillBtn").addEventListener("click",e=>{
+  studioTextPill=!studioTextPill;
+  e.currentTarget.classList.toggle("active",studioTextPill);
+  e.currentTarget.setAttribute("aria-pressed",studioTextPill?"true":"false");
+  drawStudioFrame(performance.now());
+});
+function stopFestiveChime(){if(chimeTimer){clearInterval(chimeTimer);chimeTimer=null}}
+function playFestiveChimeOnce(dest){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    const ctxAudio=studioAudioCtx||new AC();
+    if(!studioAudioCtx)studioAudioCtx=ctxAudio;
+    if(ctxAudio.state==="suspended")ctxAudio.resume();
+    const notes=[523.25,659.25,783.99,1046.5,783.99,659.25];
+    notes.forEach((freq,i)=>{
+      const osc=ctxAudio.createOscillator(),gain=ctxAudio.createGain();
+      osc.type="sine";osc.frequency.value=freq;
+      const start=ctxAudio.currentTime+i*0.32;
+      gain.gain.setValueAtTime(0.001,start);
+      gain.gain.exponentialRampToValueAtTime(0.11,start+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001,start+0.48);
+      osc.connect(gain);gain.connect(ctxAudio.destination);
+      if(dest)gain.connect(dest);
+      osc.start(start);osc.stop(start+0.52);
+    });
+  }catch(e){}
+}
+document.getElementById("studioChimeToggle").addEventListener("click",e=>{
+  studioChimeEnabled=!studioChimeEnabled;
+  e.currentTarget.classList.toggle("active",studioChimeEnabled);
+  e.currentTarget.setAttribute("aria-pressed",studioChimeEnabled?"true":"false");
+  if(studioChimeEnabled){playFestiveChimeOnce();chimeTimer=setInterval(()=>playFestiveChimeOnce(),2600)}
+  else stopFestiveChime();
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioResetBtn").addEventListener("click",()=>{
+  if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
+  studioPhotoUrl=null;studioPhotoImg=null;studioStyledCanvas=null;
+  document.getElementById("studioPhotoInput").value="";
+  document.getElementById("studioPhotoName").textContent="";
+  document.getElementById("studioRemovePhoto").style.display="none";
+  document.getElementById("studioPhotoFxBox").classList.remove("show");
+  studioPhotoStyle="original";studioPhotoMotion="zoom";
+  studioOverlay=0.45;studioBrightness=100;studioTextPos="center";studioTextPill=false;
+  studioBg="sunset";studioTextColor="#ffffff";studioEmoji="";studioFont="modern";studioBorder="simple";studioRatio="4x3";
+  studioChimeEnabled=false;stopFestiveChime();
+  document.getElementById("studioOverlay").value="45";
+  document.getElementById("studioBrightness").value="100";
+  document.getElementById("studioRatio").value="4x3";
+  document.getElementById("studioFont").value="modern";
+  document.getElementById("studioBorder").value="simple";
+  document.getElementById("studioQuote").value="";
+  document.getElementById("studioTextPillBtn").classList.remove("active");
+  document.getElementById("studioTextPillBtn").setAttribute("aria-pressed","false");
+  document.getElementById("studioChimeToggle").classList.remove("active");
+  document.getElementById("studioChimeToggle").setAttribute("aria-pressed","false");
+  document.querySelectorAll("#studioPhotoStyleBtns .fx-btn").forEach(b=>b.classList.toggle("active",b.dataset.pstyle==="original"));
+  document.querySelectorAll("#studioPhotoMotionBtns .fx-btn").forEach(b=>b.classList.toggle("active",b.dataset.pmotion==="zoom"));
+  document.querySelectorAll("#studioTextPosBtns .fx-btn").forEach(b=>b.classList.toggle("active",b.dataset.tpos==="center"));
+  document.querySelectorAll("#studioBgSwatches .bg-swatch").forEach(b=>b.classList.toggle("active",b.dataset.bg==="sunset"));
+  document.querySelectorAll("#studioColorSwatches .bg-swatch").forEach(b=>b.classList.toggle("active",b.dataset.tcolor==="#ffffff"));
+  document.querySelectorAll("#studioEmojiBtns .emoji-chip").forEach(b=>b.classList.toggle("active",b.dataset.emoji===""));
+  setStudioAnimation("sparkle",false);
 });
 document.getElementById("studioRemovePhoto").addEventListener("click",()=>{
   if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
@@ -2887,6 +3095,7 @@ function renderCards(){
     </div>`).join("");
   list.forEach((t,i)=>drawCard(i,t,name));
   updateStudioLangUI();
+  attachTilt();
 }
 document.getElementById("cardsFilter").addEventListener("click",e=>{
   const btn=e.target.closest("[data-card-cat]");if(btn){activeCardFilter=btn.dataset.cardCat;renderCards()}
@@ -3019,6 +3228,39 @@ async function fetchAndMerge(country="IN"){
 }
 document.getElementById("countrySelect").addEventListener("change",e=>fetchAndMerge(e.target.value));
 
+/* ══ INTERACTIVE 3D TILT & TAP SPARKLES ══ */
+function attachTilt(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.querySelectorAll(".countdown-grid .card,.greeting-card").forEach(card=>{
+    if(card.dataset.tiltBound)return;card.dataset.tiltBound="1";
+    card.classList.add("tilt-card");
+    card.addEventListener("pointermove",e=>{
+      const r=card.getBoundingClientRect();
+      const x=((e.clientX-r.left)/r.width-0.5)*10;
+      const y=((e.clientY-r.top)/r.height-0.5)*-10;
+      card.style.transform=`perspective(600px) rotateX(${y.toFixed(1)}deg) rotateY(${x.toFixed(1)}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave",()=>{card.style.transform=""});
+  });
+}
+function spawnTapSparks(x,y){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const icons=["✨","🎉","✦","💛","🌟"];
+  for(let i=0;i<6;i++){
+    const s=document.createElement("span");
+    s.className="tap-spark";s.textContent=icons[i%icons.length];
+    const a=(Math.PI*2/6)*i+Math.random()*0.4,dist=36+Math.random()*28;
+    s.style.left=x+"px";s.style.top=y+"px";
+    s.style.setProperty("--dx",`${Math.cos(a)*dist}px`);
+    s.style.setProperty("--dy",`${Math.sin(a)*dist}px`);
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),760);
+  }
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest(".share-main,.cp,.anim-btn,.fest-item,.gen-btn"))spawnTapSparks(e.clientX,e.clientY);
+});
+
 /* ══ INIT ══ */
 async function init(){
   initAds();
@@ -3026,6 +3268,7 @@ async function init(){
   if(VALID_LANGS.has(savedLang))currentLang=savedLang;
   readURLParams();
   applyLanguage(currentLang,false);
+  attachTilt();
   await fetchAndMerge("IN");
   setInterval(updateUI,60000);setInterval(updateCountdown,1000);
 }

@@ -1,0 +1,23 @@
+{
+  "name": "FestivCount — Festival History, Greetings & Cards",
+  "short_name": "FestivCount",
+  "description": "Live festival countdowns, 7 languages, Photo/Quote/Audio Card Studio, and festival history guides.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07070f",
+  "theme_color": "#ff5f57",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230e0e1e'/%3E%3Ctext x='96' y='130' font-size='108' text-anchor='middle'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230e0e1e'/%3E%3Ctext x='256' y='345' font-size='280' text-anchor='middle'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
