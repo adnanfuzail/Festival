@@ -692,7 +692,12 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
         <button class="studio-action-btn" type="button" id="studioDownloadPng" data-i18n="studioDownloadPng">⬇ Download PNG</button>
         <button class="studio-action-btn secondary" type="button" id="studioExportVideo" data-i18n="studioExportVideo">🎬 Export Video</button>
       </div>
-      <button class="mini-btn" type="button" id="studioReplayBtn" style="align-self:flex-start" data-i18n="studioReplay">▶ Replay Card Animation</button>
+      <div class="upload-row">
+        <button class="mini-btn" type="button" id="studioReplayBtn" data-i18n="studioReplay">▶ Replay Card Animation</button>
+        <button class="mini-btn" type="button" id="studioCopyCaptionBtn" data-i18n="studioCopyCaption">📋 Copy Caption</button>
+        <button class="mini-btn" type="button" id="studioStatusPresetBtn" data-i18n="studioStatusSize">📱 9:16 Status</button>
+      </div>
+      <div class="article-note" style="margin:0;font-size:0.74rem;line-height:1.5" data-i18n="studioShareTip">💡 To reach 100+ people safely: tap 9:16 Status, download PNG/Video, copy caption, and post once on WhatsApp Status, a Broadcast List, or a WhatsApp/Telegram Channel.</div>
       <p class="studio-note" data-i18n="studioNote">Everything runs privately inside your browser — photos &amp; audio are never uploaded to any server. Export Video records your animation + audio.</p>
     </div>
   </div>
@@ -822,6 +827,9 @@ const I18N={
     studioPlayAudio:"▶ Play",studioPauseAudio:"⏸ Pause",
     studioDownloadPng:"⬇ Download PNG",studioExportVideo:"🎬 Export Video",studioExporting:"⏳ Recording...",
     studioReplay:"▶ Replay Card Animation",
+    studioCopyCaption:"📋 Copy Caption",
+    studioStatusSize:"📱 9:16 Status",
+    studioShareTip:"💡 To reach 100+ people safely: tap 9:16 Status, download PNG/Video, copy caption, and post once on WhatsApp Status, a Broadcast List, or a WhatsApp/Telegram Channel.",
     studioNote:"Everything runs privately inside your browser — photos & audio are never uploaded to any server. Export Video records your animation + audio.",
     templatesTitle:"🎉 Ready-Made Festival Cards",
     activeAnimPrefix:"Active card effect:",
@@ -927,6 +935,9 @@ const I18N={
     studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ थांबा",
     studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 व्हिडिओ एक्सपोर्ट",studioExporting:"⏳ रेकॉर्डिंग...",
     studioReplay:"▶ अॅनिमेशन पुन्हा पहा",
+    studioCopyCaption:"📋 कॅप्शन कॉपी करा",
+    studioStatusSize:"📱 9:16 स्टेटस",
+    studioShareTip:"💡 १००+ लोकांपर्यंत सुरक्षित पोहोचण्यासाठी: 9:16 स्टेटस निवडा, PNG/व्हिडिओ डाउनलोड करा, कॅप्शन कॉपी करा आणि WhatsApp स्टेटस, ब्रॉडकास्ट किंवा चॅनेलवर एकदा पोस्ट करा.",
     studioNote:"सर्व काही तुमच्या ब्राउझरमध्येच खाजगीरीत्या होते — फोटो आणि ऑडिओ कोणत्याही सर्व्हरवर अपलोड होत नाहीत. व्हिडिओ एक्सपोर्टमध्ये अॅनिमेशन आणि ऑडिओ दोन्ही सेव्ह होतात.",
     templatesTitle:"🎉 तयार सण शुभेच्छा कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड अॅनिमेशन:",
@@ -1066,6 +1077,9 @@ const I18N={
     studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ पॉज़",
     studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 वीडियो एक्सपोर्ट",studioExporting:"⏳ रिकॉर्डिंग...",
     studioReplay:"▶ एनीमेशन दोबारा चलाएँ",
+    studioCopyCaption:"📋 कैप्शन कॉपी करें",
+    studioStatusSize:"📱 9:16 स्टेटस",
+    studioShareTip:"💡 100+ लोगों तक सुरक्षित रूप से पहुँचने के लिए: 9:16 स्टेटस चुनें, PNG/वीडियो डाउनलोड करें, कैप्शन कॉपी करें और WhatsApp स्टेटस, ब्रॉडकास्ट लिस्ट या चैनल पर एक बार पोस्ट करें।",
     studioNote:"सब कुछ आपके ब्राउज़र में ही सुरक्षित चलता है — फोटो और ऑडियो किसी सर्वर पर अपलोड नहीं होते। वीडियो एक्सपोर्ट में एनीमेशन और ऑडियो दोनों सेव होते हैं।",
     templatesTitle:"🎉 तैयार त्योहार कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड एनीमेशन:",
@@ -1205,6 +1219,9 @@ const I18N={
     studioPlayAudio:"▶ પ્લે",studioPauseAudio:"⏸ પોઝ",
     studioDownloadPng:"⬇ PNG ડાઉનલોડ",studioExportVideo:"🎬 વિડિયો એક્સપોર્ટ",studioExporting:"⏳ રેકોર્ડિંગ...",
     studioReplay:"▶ એનિમેશન ફરી જુઓ",
+    studioCopyCaption:"📋 કેપ્શન કોપી કરો",
+    studioStatusSize:"📱 9:16 સ્ટેટસ",
+    studioShareTip:"💡 100+ લોકો સુધી સુરક્ષિત રીતે પહોંચવા: 9:16 સ્ટેટસ પસંદ કરો, PNG/વિડિયો ડાઉનલોડ કરો, કેપ્શન કોપી કરો અને WhatsApp સ્ટેટસ અથવા ચેનલ પર એકવાર પોસ્ટ કરો.",
     studioNote:"બધું તમારા બ્રાઉઝરમાં જ ખાનગી રીતે ચાલે છે — ફોટો અને ઓડિયો કોઈ સર્વર પર અપલોડ થતા નથી.",
     templatesTitle:"🎉 તૈયાર તહેવાર કાર્ડ્સ",activeAnimPrefix:"સક્રિય કાર્ડ એનિમેશન:",
     studioDefaultQuote:"આ તહેવાર તમારા જીવનમાં પ્રકાશ, પ્રેમ અને અપાર ખુશીઓ લાવે. ✨",
@@ -1326,6 +1343,9 @@ const I18N={
     studioPlayAudio:"▶ இயக்கு",studioPauseAudio:"⏸ நிறுத்து",
     studioDownloadPng:"⬇ PNG பதிவிறக்கு",studioExportVideo:"🎬 வீடியோ சேமி",studioExporting:"⏳ பதிவு செய்கிறது...",
     studioReplay:"▶ மீண்டும் இயக்கு",
+    studioCopyCaption:"📋 வாசகம் நகலெடு",
+    studioStatusSize:"📱 9:16 ஸ்டேட்டஸ்",
+    studioShareTip:"💡 100+ பேரைப் பாதுகாப்பாக அடைய: 9:16 ஸ்டேட்டஸ் தேர்ந்தெடுத்து, PNG/வீடியோ பதிவிறக்கி, WhatsApp ஸ்டேட்டஸ் அல்லது சேனலில் ஒருமுறை பகிருங்கள்.",
     studioNote:"அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாக நடக்கும் — புகைப்படம் மற்றும் ஆடியோ எங்கும் பதிவேற்றப்படாது.",
     templatesTitle:"🎉 தயார் திருவிழா அட்டைகள்",activeAnimPrefix:"செயலில் உள்ள அனிமேஷன்:",
     studioDefaultQuote:"இந்த விழா உங்கள் வாழ்வில் ஒளியும் அன்பும் மகிழ்ச்சியும் கொண்டு வரட்டும். ✨",
@@ -1447,6 +1467,9 @@ const I18N={
     studioPlayAudio:"▶ প্লে",studioPauseAudio:"⏸ থামান",
     studioDownloadPng:"⬇ PNG ডাউনলোড",studioExportVideo:"🎬 ভিডিও এক্সপোর্ট",studioExporting:"⏳ রেকর্ডিং...",
     studioReplay:"▶ আবার চালান",
+    studioCopyCaption:"📋 ক্যাপশন কপি",
+    studioStatusSize:"📱 9:16 স্ট্যাটাস",
+    studioShareTip:"💡 ১০০+ মানুষের কাছে নিরাপদে পৌঁছাতে: 9:16 স্ট্যাটাস বেছে নিন, PNG/ভিডিও ডাউনলোড করুন, ক্যাপশন কপি করে WhatsApp স্ট্যাটাস বা চ্যানেলে একবার পোস্ট করুন।",
     studioNote:"সবকিছু আপনার ব্রাউজারেই নিরাপদে হয় — ফটো ও অডিও কোনো সার্ভারে আপলোড হয় না।",
     templatesTitle:"🎉 তৈরি উৎসব কার্ড",activeAnimPrefix:"সক্রিয় অ্যানিমেশন:",
     studioDefaultQuote:"এই উৎসব আপনার জীবনে আলো, ভালোবাসা ও অসীম আনন্দ নিয়ে আসুক। ✨",
@@ -1567,6 +1590,9 @@ const I18N={
     studioPlayAudio:"▶ پلے",studioPauseAudio:"⏸ روکیں",
     studioDownloadPng:"⬇ PNG ڈاؤن لوڈ",studioExportVideo:"🎬 ویڈیو ایکسپورٹ",studioExporting:"⏳ ریکارڈنگ...",
     studioReplay:"▶ دوبارہ چلائیں",
+    studioCopyCaption:"📋 کیپشن کاپی کریں",
+    studioStatusSize:"📱 9:16 اسٹیٹس",
+    studioShareTip:"💡 100+ لوگوں تک محفوظ طریقے سے پہنچنے کے لیے: 9:16 اسٹیٹس منتخب کریں، PNG/ویڈیو ڈاؤن لوڈ کریں، کیپشن کاپی کرکے WhatsApp اسٹیٹس یا چینل پر ایک بار پوسٹ کریں۔",
     studioNote:"سب کچھ آپ کے براؤزر میں ہی محفوظ رہتا ہے — تصویر اور آڈیو کسی سرور پر اپ لوڈ نہیں ہوتے۔",
     templatesTitle:"🎉 تیار تہوار کارڈز",activeAnimPrefix:"فعال اینیمیشن:",
     studioDefaultQuote:"یہ تہوار آپ کی زندگی میں روشنی، محبت اور بے شمار خوشیاں لے کر آئے۔ ✨",
@@ -2743,6 +2769,19 @@ document.getElementById("studioReplayBtn").addEventListener("click",()=>{
   const audioEl=document.getElementById("studioAudio");
   if(studioAudioUrl&&audioEl){audioEl.currentTime=0;audioEl.play().then(()=>{document.getElementById("studioEqBars").classList.add("playing");updateStudioLangUI()}).catch(()=>{})}
   startStudioLoop();
+});
+document.getElementById("studioCopyCaptionBtn").addEventListener("click",()=>{
+  const quote=(document.getElementById("studioQuote")?.value||"").trim()||tr().studioDefaultQuote;
+  const author=(document.getElementById("studioAuthor")?.value||"").trim()||getUser();
+  const baseUrl=window.location.href.split(/[?#]/)[0];
+  const caption=`${studioEmoji?studioEmoji+" ":""}${quote}${author?"\n\n— "+author:""}\n\n🌐 ${baseUrl}`;
+  copyText(caption,tr().toasts.copied);
+});
+document.getElementById("studioStatusPresetBtn").addEventListener("click",()=>{
+  const ratioSel=document.getElementById("studioRatio");
+  if(ratioSel){ratioSel.value="9x16";ratioSel.dispatchEvent(new Event("change"))}
+  document.getElementById("studioStage")?.scrollIntoView({behavior:"smooth",block:"center"});
+  showToast(tr().studioStatusSize);
 });
 
 document.getElementById("studioDownloadPng").addEventListener("click",()=>{
