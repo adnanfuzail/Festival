@@ -17,7 +17,7 @@
 <!-- AdSense: disabled while publisher ID is a placeholder. Set ADSENSE_CONFIG.enabled = true and replace client/slot IDs in script below once approved. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07070f;--bg2:#0e0e1e;--surface:rgba(255,255,255,0.05);--surface-solid:#141428;
@@ -33,7 +33,7 @@ body.ocean{--bg:#020c1b;--bg2:#0a1628;--surface-solid:#0c1e35;--surface:rgba(56,
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.6s,color 0.3s}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.6s,color 0.3s}
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #festBg{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 .page{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100vh}
@@ -362,12 +362,16 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 @media(max-width:860px){.content-grid{grid-template-columns:1fr;padding:28px 16px}.main-col{padding-right:0}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar-card,.ad-sidebar{flex:1;min-width:240px}}
 @media(max-width:540px){.top-bar{padding:12px 14px;flex-wrap:wrap;gap:8px}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.modal-content{padding:20px 18px 28px}.modal-title{font-size:1.5rem}}
 .article-note{font-size:0.8rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px}
-.lang-tabs{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-solid)}
-.lang-tab{padding:5px 10px;border:none;border-radius:8px;background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.lang-bar{display:flex;align-items:center;gap:8px;padding:8px 24px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.lang-bar::-webkit-scrollbar{display:none}
+.lang-bar-label{font-size:0.74rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.lang-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-solid);flex-shrink:0}
+.lang-tab{padding:5px 11px;border:none;border-radius:8px;background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
 .lang-tab:hover{color:var(--text)}
 .lang-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));color:#fff;box-shadow:0 2px 10px var(--glow)}
-.custom-select select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
-.nav-tab,.tpl-btn,.share-main,.share-buttons button,.tab,.fest-read-btn,.gc-dl,.gen-btn,.link-actions button,.history-search input,.name-row input,textarea#customMsg,.link-field input,.link-field select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
+.clock,.countdown-grid{direction:ltr}
+.custom-select select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif}
+.nav-tab,.tpl-btn,.share-main,.share-buttons button,.tab,.fest-read-btn,.gc-dl,.gen-btn,.link-actions button,.history-search input,.name-row input,textarea#customMsg,.link-field input,.link-field select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -397,16 +401,24 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 <header class="top-bar">
   <div class="brand">🎉 FestivCount</div>
   <div class="controls">
-    <div class="lang-tabs" id="langTabs" role="group" aria-label="Select language">
-      <button class="lang-tab active" type="button" data-lang="en" aria-pressed="true">English</button>
-      <button class="lang-tab" type="button" data-lang="mr" aria-pressed="false">मराठी</button>
-      <button class="lang-tab" type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
-    </div>
     <div class="custom-select"><select id="themeSelect" aria-label="Select theme"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
     <div class="custom-select"><select id="animationSelect" aria-label="Select animation mode"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
     <div class="custom-select"><select id="countrySelect" aria-label="Select country public holidays" title="Public holidays by country"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
   </div>
 </header>
+
+<div class="lang-bar">
+  <span class="lang-bar-label" data-i18n="langLabel">🌐 Language:</span>
+  <div class="lang-tabs" id="langTabs" role="group" aria-label="Select language">
+    <button class="lang-tab active" type="button" data-lang="en" aria-pressed="true">English</button>
+    <button class="lang-tab" type="button" data-lang="mr" aria-pressed="false">मराठी</button>
+    <button class="lang-tab" type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+    <button class="lang-tab" type="button" data-lang="gu" aria-pressed="false">ગુજરાતી</button>
+    <button class="lang-tab" type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    <button class="lang-tab" type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+    <button class="lang-tab" type="button" data-lang="ur" aria-pressed="false">اردو</button>
+  </div>
+</div>
 
 <nav class="main-nav" role="tablist" aria-label="Main sections">
   <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home" data-i18n="navHome">🏠 Home</button>
@@ -730,11 +742,12 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 </div><!-- /page -->
 
 <script>
-/* ══ LANGUAGE & TRANSLATIONS (EN / MR / HI) ══ */
-const VALID_LANGS=new Set(["en","mr","hi"]);
+/* ══ LANGUAGE & TRANSLATIONS (7 LANGUAGES) ══ */
+const VALID_LANGS=new Set(["en","mr","hi","gu","ta","bn","ur"]);
 const I18N={
   en:{
     pageTitle:"🎉 FestivCount — Festival History, Greetings & Cards",
+    langLabel:"🌐 Language:",
     navHome:"🏠 Home",navHistory:"📖 Festival History",navCards:"🎨 Greeting Cards",navLink:"🔗 Custom Link",
     adLabel:"Advertisement",
     days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",daysShort:"days",
@@ -835,6 +848,7 @@ const I18N={
   },
   mr:{
     pageTitle:"🎉 FestivCount — सणांचा इतिहास, शुभेच्छा आणि कार्ड्स",
+    langLabel:"🌐 भाषा:",
     navHome:"🏠 मुख्यपृष्ठ",navHistory:"📖 सणांचा इतिहास",navCards:"🎨 शुभेच्छा कार्ड्स",navLink:"🔗 कस्टम लिंक",
     adLabel:"जाहिरात",
     days:"दिवस",hours:"तास",minutes:"मिनिटे",seconds:"सेकंद",daysShort:"दिवस",
@@ -969,6 +983,7 @@ const I18N={
   },
   hi:{
     pageTitle:"🎉 FestivCount — त्योहारों का इतिहास, शुभकामनाएँ और कार्ड्स",
+    langLabel:"🌐 भाषा:",
     navHome:"🏠 होम",navHistory:"📖 त्योहार इतिहास",navCards:"🎨 ग्रीटिंग कार्ड्स",navLink:"🔗 कस्टम लिंक",
     adLabel:"विज्ञापन",
     days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",daysShort:"दिन",
@@ -1100,6 +1115,473 @@ const I18N={
       "Dussehra":["दशहरा की हार्दिक शुभकामनाएँ! 🏹 बुराई पर अच्छाई की जीत हमेशा हो।"],
       "Raksha Bandhan":["रक्षा बंधन की हार्दिक शुभकामनाएँ! 🪢"]
     }
+  },
+  gu:{
+    pageTitle:"🎉 FestivCount — તહેવારોનો ઇતિહાસ, શુભેચ્છાઓ અને કાર્ડ્સ",
+    langLabel:"🌐 ભાષા:",
+    navHome:"🏠 હોમ",navHistory:"📖 તહેવાર ઇતિહાસ",navCards:"🎨 ગ્રીટિંગ કાર્ડ્સ",navLink:"🔗 કસ્ટમ લિંક",
+    adLabel:"જાહેરાત",
+    days:"દિવસ",hours:"કલાક",minutes:"મિનિટ",seconds:"સેકન્ડ",daysShort:"દિવસ",
+    msgTitle:"📝 તમારો સંદેશ",tplFormal:"ઔપચારિક",tplFun:"મજેદાર 🎊",tplShort:"ટૂંકું",
+    namePlaceholder:"તમારું નામ — દરેક સંદેશમાં ઉમેરાશે",
+    msgPlaceholder:"તમારો તહેવારનો સંદેશ અહીં દેખાશે...",
+    shareBtn:"📤 શુભેચ્છા શેર કરો",copyBtn:"📋 કોપી",
+    allFestsTitle:"🗓 બધા તહેવારો અને ઉજવણીઓ",
+    catAll:"બધા",catNational:"🇮🇳 રાષ્ટ્રીય",catHindu:"🪔 હિંદુ",catIslamic:"🌙 ઇસ્લામિક",catChristian:"✝️ ખ્રિસ્તી",catSikh:"🙏 શીખ",catBuddhist:"☸️ બૌદ્ધ",catJain:"🕉️ જૈન",catEvent:"🌍 વિશેષ દિવસ",
+    catNames:{National:"રાષ્ટ્રીય",Hindu:"હિંદુ",Islamic:"ઇસ્લામિક",Christian:"ખ્રિસ્તી",Sikh:"શીખ",Buddhist:"બૌદ્ધ",Jain:"જૈન",Event:"વિશેષ દિવસ"},
+    todayTag:"આજે",readBtn:"વાંચો",emptyFests:"આ શ્રેણીમાં કોઈ તહેવાર મળ્યો નથી.",
+    historyTitle:"📖 તહેવારોનો ઇતિહાસ અને મહત્વ",searchPlaceholder:"તહેવારો શોધો...",
+    wordsLabel:"શબ્દો",readTimeLabel:"વાંચન",emptyArticles:(q)=>`"${q}" માટે કોઈ લેખ મળ્યો નથી.`,
+    articleLangNote:"ℹ️ સંપૂર્ણ વિગતવાર ઇતિહાસ લેખ હાલમાં અંગ્રેજીમાં ઉપલબ્ધ છે.",
+    cardsTitle:"🎨 ડાઉનલોડ કરવા યોગ્ય ગ્રીટિંગ કાર્ડ્સ",
+    cardsIntro:"દરેક તહેવાર માટે સુંદર ડિજિટલ ગ્રીટિંગ કાર્ડ્સ — તમારા નામ સાથે, મફતમાં ડાઉનલોડ અને શેર કરો.",
+    cardNamePlaceholder:"કાર્ડ પર તમારું નામ",downloadBtn:"⬇ ડાઉનલોડ",
+    cardGreeting:(name)=>`${name} ની હાર્દિક શુભેચ્છાઓ!`,
+    studioTitle:"✨ ફોટો, ક્વોટ્સ અને ઓડિયો કાર્ડ સ્ટુડિયો",
+    studioSub:"તમારો ફોટો અપલોડ કરો, સુંદર સંદેશ લખો, તમારો ઓડિયો ઉમેરો અને કોઈપણ એનિમેશન બટન પર ક્લિક કરીને લાઇવ લાગુ કરો.",
+    studioPhotoLabel:"📸 તમારો ફોટો (વૈકલ્પિક)",studioUploadPhoto:"📷 ફોટો અપલોડ કરો",studioRemove:"✕ દૂર કરો",
+    studioBgLabel:"🎨 બેકગ્રાઉન્ડ સ્ટાઇલ",studioDimLabel:"🌗 ફોટો ડિમ",
+    studioQuoteLabel:"✍️ તમારો ક્વોટ / શુભેચ્છા",studioQuotePlaceholder:"તમારો ક્વોટ અથવા તહેવારની શુભેચ્છા અહીં લખો...",
+    studioAuthorLabel:"👤 તમારું નામ",studioAuthorPlaceholder:"દા.ત. Adnan Fuzail",
+    studioTextColorLabel:"🖍 ટેક્સ્ટ રંગ",
+    studioAudioLabel:"🎵 તમારો ઓડિયો ઉમેરો (વૈકલ્પિક)",studioUploadAudio:"🎵 ઓડિયો અપલોડ કરો",
+    studioAnimLabel:"✨ કસ્ટમ એનિમેશન (કાર્ડ પર લાગુ કરવા ક્લિક કરો)",
+    animSparkle:"✨ સ્પાર્કલ",animConfetti:"🎊 કોન્ફેટી",animGlow:"🪔 ગ્લો",animSnow:"❄️ સ્નો",animHearts:"❤️ હાર્ટ્સ",animFireworks:"🔥 ફાયરવર્ક્સ",animPetals:"🌸 પાંદડીઓ",animBubbles:"🫧 બબલ્સ",animShooting:"🌠 તૂટતા તારા",animAurora:"🌈 ઓરોરા",animNone:"🚫 કંઈ નહીં",
+    studioSizeLabel:"📐 કાર્ડ સાઇઝ",studioFontLabel:"🔤 ફોન્ટ સ્ટાઇલ",studioBorderLabel:"🖼 ફ્રેમ",studioEmojiLabel:"🎭 કાર્ડ ઇમોજી",
+    presetFestival:"🎉 તહેવાર",presetBirthday:"🎂 જન્મદિવસ",presetLove:"❤️ પ્રેમ",presetThanks:"🙏 આભાર",presetBlessing:"✨ આશીર્વાદ",
+    ratioOpts:{"4x3":"🖼 લેન્ડસ્કેપ (4:3)","1x1":"⬜ સ્ક્વેર (1:1)","9x16":"📱 સ્ટોરી / સ્ટેટસ (9:16)"},
+    fontOpts:{modern:"મોડર્ન",serif:"ક્લાસિક",display:"બોલ્ડ ડિસ્પ્લે",playful:"પ્લેફુલ"},
+    borderOpts:{simple:"સિમ્પલ",double:"ડબલ ગોલ્ડ",neon:"નિયોન ગ્લો",none:"કંઈ નહીં"},
+    quotePresets:{
+      festival:"આ આનંદમય તહેવાર નિમિત્તે તમને અને તમારા પરિવારને હાર્દિક શુભેચ્છાઓ! 🎉✨",
+      birthday:"જન્મદિવસની ખૂબ ખૂબ શુભેચ્છાઓ! તમારું આવનારું વર્ષ ખુશીઓ અને સફળતાથી ભરેલું રહે. 🎂🎈",
+      love:"તમને હંમેશા અઢળક પ્રેમ, સ્મિત અને ખુશીઓ મળતી રહે! ❤️✨",
+      thanks:"તમારા પ્રેમ, સાથ અને સુંદર યાદો માટે દિલથી આભાર! 🙏💛",
+      blessing:"તમને અને તમારા પરિવારને હંમેશા સુખ, શાંતિ અને ઉત્તમ સ્વાસ્થ્ય મળે. ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 ${name} ના નામે શુભેચ્છા તૈયાર છે!`,
+    studioPlayAudio:"▶ પ્લે",studioPauseAudio:"⏸ પોઝ",
+    studioDownloadPng:"⬇ PNG ડાઉનલોડ",studioExportVideo:"🎬 વિડિયો એક્સપોર્ટ",studioExporting:"⏳ રેકોર્ડિંગ...",
+    studioReplay:"▶ એનિમેશન ફરી જુઓ",
+    studioNote:"બધું તમારા બ્રાઉઝરમાં જ ખાનગી રીતે ચાલે છે — ફોટો અને ઓડિયો કોઈ સર્વર પર અપલોડ થતા નથી.",
+    templatesTitle:"🎉 તૈયાર તહેવાર કાર્ડ્સ",activeAnimPrefix:"સક્રિય કાર્ડ એનિમેશન:",
+    studioDefaultQuote:"આ તહેવાર તમારા જીવનમાં પ્રકાશ, પ્રેમ અને અપાર ખુશીઓ લાવે. ✨",
+    linkTitle:"🔗 કસ્ટમ તહેવાર લિંક જનરેટર",
+    linkIntroHtml:`મિત્રો અને પરિવાર માટે તમારા નામથી ખાસ શુભેચ્છા લિંક બનાવો. તેઓ ખોલશે ત્યારે <em>તમારો</em> સંદેશ દેખાશે.`,
+    statLinks:"બનાવેલી લિંક",statFests:"તહેવારો",statShares:"કુલ શેર",
+    linkNameLabel:"👤 તમારું નામ",linkNamePlaceholder:"દા.ત. પ્રિયા શર્મા",
+    linkMsgLabel:"💬 મિત્ર માટે સંદેશ",linkMsgPlaceholder:"દા.ત. દિવાળીની હાર્દિક શુભેચ્છાઓ!",
+    linkFestLabel:"🎉 તહેવાર",linkThemeLabel:"🎨 લિંક થીમ",
+    genBtn:"✨ મારી લિંક બનાવો",linkResultLabel:"🔗 તમારી ખાસ લિંક",
+    calLegend:"તહેવારનો દિવસ",comingSoon:"⏳ જલ્દી આવી રહ્યું છે",
+    months:["જાન્યુઆરી","ફેબ્રુઆરી","માર્ચ","એપ્રિલ","મે","જૂન","જુલાઈ","ઓગસ્ટ","સપ્ટેમ્બર","ઓક્ટોબર","નવેમ્બર","ડિસેમ્બર"],
+    monthsShort:["જાન્યુ","ફેબ્રુ","માર્ચ","એપ્રિ","મે","જૂન","જુલા","ઓગ","સપ્ટે","ઓક્ટો","નવે","ડિસે"],
+    weekdays:["ર","સો","મં","બુ","ગુ","શુ","શ"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; દરેક તહેવારની ઉજવણી &nbsp;·&nbsp; Adnan Fuzail દ્વારા ❤️ થી બનાવ્યું",
+    footAbout:"અમારા વિશે",footContact:"સંપર્ક",footPrivacy:"ગોપનીયતા નીતિ",footTerms:"નિયમો",footDisclaimer:"અસ્વીકરણ",
+    openFullArticle:"પૂરો લેખ વાંચો ↗",
+    themeOpts:{dark:"🌙 ડાર્ક",vibrant:"🔮 વાઇબ્રન્ટ",minimal:"☀️ મિનિમલ",golden:"✨ ગોલ્ડન",ocean:"🌊 ઓશન"},
+    linkThemeOpts:{dark:"🌙 ડાર્ક ગ્લો",golden:"✨ ગોલ્ડન",vibrant:"🔮 વાઇબ્રન્ટ",ocean:"🌊 ઓશન",minimal:"☀️ મિનિમલ"},
+    animOpts:{subtle:"✦ સૌમ્ય",balanced:"◉ સંતુલિત",festive:"🎉 ઉત્સવી"},
+    countryOpts:{IN:"🇮🇳 ભારત",US:"🇺🇸 અમેરિકા",GB:"🇬🇧 યુકે",AU:"🇦🇺 ઓસ્ટ્રેલિયા"},
+    defaultGreeting:"✨ તમારો દિવસ શુભ રહે!",
+    todayBadge:(cat)=>`🎉 ${cat} — આજે!`,
+    nextBadge:(name)=>`🗓 આગામી: ${name} જલ્દી`,
+    comingUp:(emoji,name)=>`${emoji} ${name} જલ્દી આવી રહ્યું છે!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} ની કાઉન્ટડાઉન`,
+    happyFest:(emoji,name)=>`${emoji} ${name} ની હાર્દિક શુભેચ્છાઓ!`,
+    personalBadge:(from)=>`💌 ${from} તરફથી ખાસ શુભેચ્છા`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} તરફથી:\n${name} ની શુભેચ્છાઓ!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ પ્રીવ્યૂ:</strong><br><br>${emoji} <strong>${name}</strong> તમને શુભેચ્છા મોકલે છે:<br><em>"${preview}"</em></p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} માત્ર ${d} દિવસ દૂર છે! ઉજવણી માટે તૈયાર થઈ જાઓ! 🎉\n\nબધાને ${name} ની શુભેચ્છાઓ! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`પ્રિય મિત્રો અને પરિવારજનો,\n\n${name} ના શુભ અવસરે તમને અને તમારા પરિવારને હાર્દિક શુભેચ્છાઓ. આ તહેવાર તમારા જીવનમાં સુખ, શાંતિ અને સમૃદ્ધિ લાવે.\n\nસપ્રેમ શુભેચ્છા ${emoji}`,
+      fun:(name,emoji)=>`અરે વાહ! ${name} આવી ગયું!! ${emoji}🎊🥳 ચાલો ધૂમધામથી ઉજવીએ!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} ${name} ની હાર્દિક શુભેચ્છાઓ! આજનો દિવસ આનંદમય રહે! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} લોડ થયું`,copied:"✅ સંદેશ કોપી થયો!",linkCopied:"✅ લિંક કોપી થઈ!",copyFailed:"⚠️ કોપી નિષ્ફળ",
+      cardDownloaded:"✅ કાર્ડ ડાઉનલોડ થયું!",enterName:"⚠️ કૃપા કરીને તમારું નામ લખો",linkReady:"✅ તમારી ખાસ લિંક તૈયાર છે!",
+      sharedFrom:(from)=>`🎉 ${from} એ તમને શુભેચ્છા મોકલી છે!`,alsoToday:(list)=>`🎉 આજે આ પણ છે: ${list}`,
+      langChanged:"🇮🇳 ભાષા ગુજરાતીમાં બદલાઈ!",
+      animApplied:(label)=>`${label} એનિમેશન લાગુ થયું!`,photoLoaded:"✅ ફોટો કાર્ડ પર ઉમેરાયો!",
+      audioLoaded:"🎵 ઓડિયો જોડાયો! સાંભળવા પ્લે દબાવો.",videoReady:"✅ એનિમેટેડ વિડિયો ડાઉનલોડ થયો!",
+      videoUnsupported:"⚠️ આ બ્રાઉઝરમાં વિડિયો એક્સપોર્ટ ઉપલબ્ધ નથી.",videoFailed:"⚠️ વિડિયો એક્સપોર્ટ થઈ શક્યો નથી."
+    },
+    locale:"gu-IN",
+    festNames:{
+      "New Year's Day":"નવું વર્ષ","Guru Gobind Singh Jayanti":"ગુરુ ગોબિંદ સિંહ જયંતિ","Lohri":"લોહરી",
+      "Makar Sankranti":"મકર સંક્રાંતિ","Pongal":"પોંગલ","Republic Day":"પ્રજાસત્તાક દિન",
+      "Basant Panchami":"વસંત પંચમી","Valentine's Day":"વેલેન્ટાઇન ડે","Maha Shivratri":"મહાશિવરાત્રી",
+      "International Women's Day":"આંતરરાષ્ટ્રીય મહિલા દિવસ","Holi":"હોળી","Eid al-Fitr":"ઈદ-ઉલ-ફિત્ર",
+      "Ram Navami":"રામ નવમી","Mahavir Jayanti":"મહાવીર જયંતિ","Baisakhi":"બૈસાખી",
+      "Good Friday":"ગુડ ફ્રાઇડે","Easter":"ઈસ્ટર","Earth Day":"પૃથ્વી દિવસ","Labour Day":"મજૂર દિવસ",
+      "Buddha Purnima":"બુદ્ધ પૂર્ણિમા","Mothers Day":"માતૃ દિવસ","Eid al-Adha":"ઈદ-ઉલ-અઝહા",
+      "Fathers Day":"પિતૃ દિવસ","Rath Yatra":"રથયાત્રા","Independence Day":"સ્વાતંત્ર્ય દિન",
+      "Raksha Bandhan":"રક્ષાબંધન","Janmashtami":"જન્માષ્ટમી","Ganesh Chaturthi":"ગણેશ ચતુર્થી",
+      "Teachers Day":"શિક્ષક દિવસ","Navratri":"નવરાત્રી","Gandhi Jayanti":"ગાંધી જયંતિ",
+      "Dussehra":"દશેરા","Dhanteras":"ધનતેરસ","Diwali":"દિવાળી","Halloween":"હેલોવીન",
+      "Guru Nanak Jayanti":"ગુરુ નાનક જયંતિ","Children's Day":"બાળ દિવસ","Christmas Eve":"ક્રિસમસ ઈવ",
+      "Christmas":"ક્રિસમસ","New Year's Eve":"નવા વર્ષની પૂર્વસંધ્યા"
+    },
+    cardNames:{"Diwali":"દિવાળી","Holi":"હોળી","Christmas":"ક્રિસમસ","Eid":"ઈદ","New Year":"નવું વર્ષ","Navratri":"નવરાત્રી","Republic Day":"પ્રજાસત્તાક દિન","Valentine":"વેલેન્ટાઇન"},
+    festMsgs:{
+      "Diwali":["દિવાળીની હાર્દિક શુભેચ્છાઓ! 🪔 તમારા ઘરમાં પ્રકાશ, સુખ અને સમૃદ્ધિ આવે."],
+      "Holi":["રંગબેરંગી અને આનંદમય હોળીની શુભેચ્છાઓ! 🌈"],
+      "Navratri":["નવરાત્રીની હાર્દિક શુભેચ્છાઓ! 🪔 જય માતાજી!"],
+      "Eid al-Fitr":["ઈદ મુબારક! 🌙"],
+      "Christmas":["મેરી ક્રિસમસ! 🎄"]
+    }
+  },
+  ta:{
+    pageTitle:"🎉 FestivCount — திருவிழா வரலாறு, வாழ்த்துக்கள் & கார்டுகள்",
+    langLabel:"🌐 மொழி:",
+    navHome:"🏠 முகப்பு",navHistory:"📖 திருவிழா வரலாறு",navCards:"🎨 வாழ்த்து அட்டைகள்",navLink:"🔗 தனிப்பயன் இணைப்பு",
+    adLabel:"விளம்பரம்",
+    days:"நாட்கள்",hours:"மணி",minutes:"நிமிடம்",seconds:"வினாடி",daysShort:"நாள்",
+    msgTitle:"📝 உங்கள் வாழ்த்து",tplFormal:"மரியாதை",tplFun:"மகிழ்ச்சி 🎊",tplShort:"சுருக்கம்",
+    namePlaceholder:"உங்கள் பெயர் — ஒவ்வொரு செய்தியிலும் சேரும்",
+    msgPlaceholder:"உங்கள் திருவிழா வாழ்த்து இங்கே தோன்றும்...",
+    shareBtn:"📤 வாழ்த்து பகிர்",copyBtn:"📋 நகலெடு",
+    allFestsTitle:"🗓 அனைத்து திருவிழாக்கள்",
+    catAll:"அனைத்தும்",catNational:"🇮🇳 தேசியம்",catHindu:"🪔 இந்து",catIslamic:"🌙 இஸ்லாம்",catChristian:"✝️ கிறிஸ்தவம்",catSikh:"🙏 சீக்கியம்",catBuddhist:"☸️ பௌத்தம்",catJain:"🕉️ சமணம்",catEvent:"🌍 நிகழ்வுகள்",
+    catNames:{National:"தேசியம்",Hindu:"இந்து",Islamic:"இஸ்லாம்",Christian:"கிறிஸ்தவம்",Sikh:"சீக்கியம்",Buddhist:"பௌத்தம்",Jain:"சமணம்",Event:"நிகழ்வுகள்"},
+    todayTag:"இன்று",readBtn:"படி",emptyFests:"இந்தப் பிரிவில் திருவிழா எதுவும் இல்லை.",
+    historyTitle:"📖 திருவிழா வரலாறு மற்றும் சிறப்பு",searchPlaceholder:"திருவிழாவைத் தேடு...",
+    wordsLabel:"சொற்கள்",readTimeLabel:"வாசிப்பு",emptyArticles:(q)=>`"${q}" தொடர்பான கட்டுரை இல்லை.`,
+    articleLangNote:"ℹ️ முழு விரிவான வரலாற்றுக் கட்டுரை தற்போது ஆங்கிலத்தில் உள்ளது.",
+    cardsTitle:"🎨 பதிவிறக்கம் செய்யக்கூடிய வாழ்த்து அட்டைகள்",
+    cardsIntro:"ஒவ்வொரு திருவிழாவிற்கும் அழகான டிஜிட்டல் வாழ்த்து அட்டைகள் — உங்கள் பெயருடன் இலவசமாகப் பதிவிறக்கலாம்.",
+    cardNamePlaceholder:"அட்டையில் உங்கள் பெயர்",downloadBtn:"⬇ பதிவிறக்கு",
+    cardGreeting:(name)=>`இனிய ${name} நல்வாழ்த்துக்கள்!`,
+    studioTitle:"✨ புகைப்படம், மேற்கோள் & ஆடியோ அட்டை ஸ்டுடியோ",
+    studioSub:"உங்கள் புகைப்படத்தைச் சேர்த்து, வாழ்த்து எழுதி, ஆடியோ இணைத்து, அனிமேஷன் பட்டன்களைக் கிளிக் செய்யுங்கள்.",
+    studioPhotoLabel:"📸 உங்கள் புகைப்படம் (விருப்பம்)",studioUploadPhoto:"📷 புகைப்படம் சேர்",studioRemove:"✕ நீக்கு",
+    studioBgLabel:"🎨 பின்னணி நிறம்",studioDimLabel:"🌗 மங்கலாக்கல்",
+    studioQuoteLabel:"✍️ உங்கள் வாழ்த்து / மேற்கோள்",studioQuotePlaceholder:"உங்கள் வாழ்த்துச் செய்தியை இங்கே எழுதுங்கள்...",
+    studioAuthorLabel:"👤 உங்கள் பெயர்",studioAuthorPlaceholder:"எ.கா. Adnan Fuzail",
+    studioTextColorLabel:"🖍 எழுத்து நிறம்",
+    studioAudioLabel:"🎵 உங்கள் ஆடியோ (விருப்பம்)",studioUploadAudio:"🎵 ஆடியோ சேர்",
+    studioAnimLabel:"✨ தனிப்பயன் அனிமேஷன் (கிளிக் செய்க)",
+    animSparkle:"✨ மின்னல்",animConfetti:"🎊 கொண்டாட்டம்",animGlow:"🪔 ஒளி",animSnow:"❄️ பனி",animHearts:"❤️ இதயங்கள்",animFireworks:"🔥 பட்டாசு",animPetals:"🌸 இதழ்கள்",animBubbles:"🫧 குமிழிகள்",animShooting:"🌠 விண்மீன்",animAurora:"🌈 அரோரா",animNone:"🚫 இல்லை",
+    studioSizeLabel:"📐 அளவு",studioFontLabel:"🔤 எழுத்துரு",studioBorderLabel:"🖼 சட்டகம்",studioEmojiLabel:"🎭 எமோஜி முத்திரை",
+    presetFestival:"🎉 திருவிழா",presetBirthday:"🎂 பிறந்தநாள்",presetLove:"❤️ அன்பு",presetThanks:"🙏 நன்றி",presetBlessing:"✨ ஆசிர்வாதம்",
+    ratioOpts:{"4x3":"🖼 அகலம் (4:3)","1x1":"⬜ சதுரம் (1:1)","9x16":"📱 ஸ்டோரி (9:16)"},
+    fontOpts:{modern:"நவீனம்",serif:"கிளாசிக்",display:"தடித்தது",playful:"இனிமையானது"},
+    borderOpts:{simple:"எளிமை",double:"தங்க இரட்டை",neon:"நியான் ஒளி",none:"இல்லை"},
+    quotePresets:{
+      festival:"இந்த இனிய திருவிழாவில் உங்களுக்கும் உங்கள் குடும்பத்திற்கும் மனமார்ந்த வாழ்த்துக்கள்! 🎉✨",
+      birthday:"இனிய பிறந்தநாள் நல்வாழ்த்துக்கள்! உங்கள் வாழ்க்கை மகிழ்ச்சியும் வெற்றியும் நிறைந்திருக்கட்டும். 🎂🎈",
+      love:"உங்களுக்கு எப்போதும் அன்பும் புன்னகையும் மகிழ்ச்சியும் நிலைத்திருக்கட்டும்! ❤️✨",
+      thanks:"உங்கள் அன்புக்கும் ஆதரவுக்கும் மனமார்ந்த நன்றி! 🙏💛",
+      blessing:"உங்களுக்கும் உங்கள் குடும்பத்திற்கும் அமைதி, ஆரோக்கியம், வளம் கிடைக்கட்டும். ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 ${name} பெயரில் வாழ்த்து தயார்!`,
+    studioPlayAudio:"▶ இயக்கு",studioPauseAudio:"⏸ நிறுத்து",
+    studioDownloadPng:"⬇ PNG பதிவிறக்கு",studioExportVideo:"🎬 வீடியோ சேமி",studioExporting:"⏳ பதிவு செய்கிறது...",
+    studioReplay:"▶ மீண்டும் இயக்கு",
+    studioNote:"அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாக நடக்கும் — புகைப்படம் மற்றும் ஆடியோ எங்கும் பதிவேற்றப்படாது.",
+    templatesTitle:"🎉 தயார் திருவிழா அட்டைகள்",activeAnimPrefix:"செயலில் உள்ள அனிமேஷன்:",
+    studioDefaultQuote:"இந்த விழா உங்கள் வாழ்வில் ஒளியும் அன்பும் மகிழ்ச்சியும் கொண்டு வரட்டும். ✨",
+    linkTitle:"🔗 தனிப்பயன் இணைப்பு உருவாக்கி",
+    linkIntroHtml:`நண்பர்கள் மற்றும் குடும்பத்தினருக்கு <em>உங்கள்</em> பெயரில் தனிப்பயன் வாழ்த்து இணைப்பை உருவாக்கிப் பகிருங்கள்.`,
+    statLinks:"உருவாக்கியவை",statFests:"திருவிழாக்கள்",statShares:"பகிர்வுகள்",
+    linkNameLabel:"👤 உங்கள் பெயர்",linkNamePlaceholder:"எ.கா. பிரியா",
+    linkMsgLabel:"💬 நண்பருக்கான செய்தி",linkMsgPlaceholder:"எ.கா. இனிய தீபாவளி வாழ்த்துக்கள்!",
+    linkFestLabel:"🎉 திருவிழா",linkThemeLabel:"🎨 தீம்",
+    genBtn:"✨ இணைப்பு உருவாக்கு",linkResultLabel:"🔗 உங்கள் தனிப்பயன் இணைப்பு",
+    calLegend:"திருவிழா நாள்",comingSoon:"⏳ விரைவில் வருகிறது",
+    months:["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],
+    monthsShort:["ஜன","பிப்","மார்","ஏப்","மே","ஜூன்","ஜூலை","ஆக","செப்","அக்","நவ","டிச"],
+    weekdays:["ஞா","தி","செ","பு","வி","வெ","ச"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; ஒவ்வொரு திருவிழாவின் கொண்டாட்டம் &nbsp;·&nbsp; Adnan Fuzail ❤️ உடன் உருவாக்கியது",
+    footAbout:"எங்களைப் பற்றி",footContact:"தொடர்பு",footPrivacy:"தனியுரிமைக் கொள்கை",footTerms:"விதிமுறைகள்",footDisclaimer:"பொறுப்புத்துறப்பு",
+    openFullArticle:"முழுக் கட்டுரையைப் படி ↗",
+    themeOpts:{dark:"🌙 டார்க்",vibrant:"🔮 வைப்ரண்ட்",minimal:"☀️ மினிமல்",golden:"✨ கோல்டன்",ocean:"🌊 ஓஷன்"},
+    linkThemeOpts:{dark:"🌙 டார்க் க்ளோ",golden:"✨ கோல்டன்",vibrant:"🔮 வைப்ரண்ட்",ocean:"🌊 ஓஷன்",minimal:"☀️ மினிமல்"},
+    animOpts:{subtle:"✦ மென்மை",balanced:"◉ சமநிலை",festive:"🎉 கொண்டாட்டம்"},
+    countryOpts:{IN:"🇮🇳 இந்தியா",US:"🇺🇸 அமெரிக்கா",GB:"🇬🇧 யுகே",AU:"🇦🇺 ஆஸ்திரேலியா"},
+    defaultGreeting:"✨ இனிய நாளாக அமையட்டும்!",
+    todayBadge:(cat)=>`🎉 ${cat} — இன்று!`,
+    nextBadge:(name)=>`🗓 அடுத்து: ${name}`,
+    comingUp:(emoji,name)=>`${emoji} ${name} விரைவில் வருகிறது!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} கவுண்ட்டவுன்`,
+    happyFest:(emoji,name)=>`${emoji} இனிய ${name} வாழ்த்துக்கள்!`,
+    personalBadge:(from)=>`💌 ${from} அனுப்பிய சிறப்பு வாழ்த்து`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} வாழ்த்துகிறார்:\nஇனிய ${name}!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ முன்னோட்டம்:</strong><br><br>${emoji} <strong>${name}</strong> வாழ்த்துகிறார்:<br><em>"${preview}"</em></p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} இன்னும் ${d} நாட்களில் வருகிறது! 🎉\n\nஅனைவருக்கும் இனிய ${name} வாழ்த்துக்கள்! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`அன்பான நண்பர்கள் மற்றும் குடும்பத்தினருக்கு,\n\n${name} திருநாளில் உங்களுக்கும் உங்கள் குடும்பத்தாருக்கும் என் மனமார்ந்த வாழ்த்துக்கள். ${emoji}`,
+      fun:(name,emoji)=>`வந்தது ${name}!! ${emoji}🎊🥳 ஒன்றாகக் கொண்டாடுவோம்!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} இனிய ${name} வாழ்த்துக்கள்! மகிழ்ச்சியான நாள்! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} ஏற்றப்பட்டது`,copied:"✅ செய்தி நகலெடுக்கப்பட்டது!",linkCopied:"✅ இணைப்பு நகலெடுக்கப்பட்டது!",copyFailed:"⚠️ நகலெடுக்க இயலவில்லை",
+      cardDownloaded:"✅ அட்டை பதிவிறக்கப்பட்டது!",enterName:"⚠️ உங்கள் பெயரை உள்ளிடவும்",linkReady:"✅ உங்கள் இணைப்பு தயார்!",
+      sharedFrom:(from)=>`🎉 ${from} வாழ்த்து அனுப்பியுள்ளார்!`,alsoToday:(list)=>`🎉 இன்றும்: ${list}`,
+      langChanged:"🇮🇳 மொழி தமிழாக மாற்றப்பட்டது!",
+      animApplied:(label)=>`${label} அனிமேஷன் செயல்படுத்தப்பட்டது!`,photoLoaded:"✅ புகைப்படம் சேர்க்கப்பட்டது!",
+      audioLoaded:"🎵 ஆடியோ இணைக்கப்பட்டது!",videoReady:"✅ வீடியோ பதிவிறக்கப்பட்டது!",
+      videoUnsupported:"⚠️ இந்த உலாவியில் வீடியோ சேமிப்பு இல்லை.",videoFailed:"⚠️ வீடியோ சேமிக்க இயலவில்லை."
+    },
+    locale:"ta-IN",
+    festNames:{
+      "New Year's Day":"புத்தாண்டு","Guru Gobind Singh Jayanti":"குரு கோபிந்த் சிங் ஜெயந்தி","Lohri":"லோஹ்ரி",
+      "Makar Sankranti":"மகர சங்கராந்தி","Pongal":"பொங்கல்","Republic Day":"குடியரசு தினம்",
+      "Basant Panchami":"வசந்த பஞ்சமி","Valentine's Day":"காதலர் தினம்","Maha Shivratri":"மகா சிவராத்திரி",
+      "International Women's Day":"மகளிர் தினம்","Holi":"ஹோலி","Eid al-Fitr":"ஈத்-உல்-பித்ர்",
+      "Ram Navami":"ராம நவமி","Mahavir Jayanti":"மகாவீர் ஜெயந்தி","Baisakhi":"பைசாகி",
+      "Good Friday":"புனித வெள்ளி","Easter":"ஈஸ்டர்","Earth Day":"பூமி தினம்","Labour Day":"தொழிலாளர் தினம்",
+      "Buddha Purnima":"புத்த பூர்ணிமா","Mothers Day":"அன்னையர் தினம்","Eid al-Adha":"ஈத்-உல்-அதா",
+      "Fathers Day":"தந்தையர் தினம்","Rath Yatra":"ரத யாத்திரை","Independence Day":"சுதந்திர தினம்",
+      "Raksha Bandhan":"ரக்ஷா பந்தன்","Janmashtami":"ஜென்மாஷ்டமி","Ganesh Chaturthi":"விநாயகர் சதுர்த்தி",
+      "Teachers Day":"ஆசிரியர் தினம்","Navratri":"நவராத்திரி","Gandhi Jayanti":"காந்தி ஜெயந்தி",
+      "Dussehra":"தசரா","Dhanteras":"தந்தேரஸ்","Diwali":"தீபாவளி","Halloween":"ஹாலோவீன்",
+      "Guru Nanak Jayanti":"குரு நானக் ஜெயந்தி","Children's Day":"குழந்தைகள் தினம்","Christmas Eve":"கிறிஸ்துமஸ் ஈவ்",
+      "Christmas":"கிறிஸ்துமஸ்","New Year's Eve":"புத்தாண்டு முந்தைய இரவு"
+    },
+    cardNames:{"Diwali":"தீபாவளி","Holi":"ஹோலி","Christmas":"கிறிஸ்துமஸ்","Eid":"ஈத்","New Year":"புத்தாண்டு","Navratri":"நவராத்திரி","Republic Day":"குடியரசு தினம்","Valentine":"காதலர் தினம்"},
+    festMsgs:{
+      "Diwali":["இனிய தீபாவளி நல்வாழ்த்துக்கள்! 🪔"],
+      "Pongal":["இனிய பொங்கல் நல்வாழ்த்துக்கள்! 🍚"],
+      "Holi":["இனிய ஹோலி நல்வாழ்த்துக்கள்! 🌈"],
+      "Eid al-Fitr":["ஈத் முபாரக்! 🌙"],
+      "Christmas":["மேரி கிறிஸ்துமஸ்! 🎄"]
+    }
+  },
+  bn:{
+    pageTitle:"🎉 FestivCount — উৎসবের ইতিহাস, শুভেচ্ছা ও কার্ড",
+    langLabel:"🌐 ভাষা:",
+    navHome:"🏠 হোম",navHistory:"📖 উৎসবের ইতিহাস",navCards:"🎨 শুভেচ্ছা কার্ড",navLink:"🔗 কাস্টম লিঙ্ক",
+    adLabel:"বিজ্ঞাপন",
+    days:"দিন",hours:"ঘণ্টা",minutes:"মিনিট",seconds:"সেকেন্ড",daysShort:"দিন",
+    msgTitle:"📝 আপনার শুভেচ্ছা বার্তা",tplFormal:"আনুষ্ঠানিক",tplFun:"মজার 🎊",tplShort:"সংক্ষিপ্ত",
+    namePlaceholder:"আপনার নাম — প্রতিটি বার্তায় যুক্ত হবে",
+    msgPlaceholder:"আপনার উৎসবের বার্তা এখানে দেখা যাবে...",
+    shareBtn:"📤 শুভেচ্ছা শেয়ার করুন",copyBtn:"📋 কপি",
+    allFestsTitle:"🗓 সব উৎসব ও দিবস",
+    catAll:"সব",catNational:"🇮🇳 জাতীয়",catHindu:"🪔 হিন্দু",catIslamic:"🌙 ইসলামিক",catChristian:"✝️ খ্রিস্টান",catSikh:"🙏 শিখ",catBuddhist:"☸️ বৌদ্ধ",catJain:"🕉️ জৈন",catEvent:"🌍 বিশেষ দিন",
+    catNames:{National:"জাতীয়",Hindu:"হিন্দু",Islamic:"ইসলামিক",Christian:"খ্রিস্টান",Sikh:"শিখ",Buddhist:"বৌদ্ধ",Jain:"জৈন",Event:"বিশেষ দিন"},
+    todayTag:"আজ",readBtn:"পড়ুন",emptyFests:"এই বিভাগে কোনো উৎসব পাওয়া যায়নি।",
+    historyTitle:"📖 উৎসবের ইতিহাস ও তাৎপর্য",searchPlaceholder:"উৎসব খুঁজুন...",
+    wordsLabel:"শব্দ",readTimeLabel:"পাঠ",emptyArticles:(q)=>`"${q}" এর জন্য কোনো লেখা পাওয়া যায়নি।`,
+    articleLangNote:"ℹ️ সম্পূর্ণ বিস্তারিত ইতিহাসের লেখাটি বর্তমানে ইংরেজিতে রয়েছে।",
+    cardsTitle:"🎨 ডাউনলোডযোগ্য শুভেচ্ছা কার্ড",
+    cardsIntro:"প্রতিটি উৎসবের জন্য সুন্দর ডিজিটাল কার্ড — আপনার নামসহ বিনামূল্যে ডাউনলোড ও শেয়ার করুন।",
+    cardNamePlaceholder:"কার্ডে আপনার নাম",downloadBtn:"⬇ ডাউনলোড",
+    cardGreeting:(name)=>`শুভ ${name}!`,
+    studioTitle:"✨ ফটো, কোট ও অডিও কার্ড স্টুডিও",
+    studioSub:"আপনার ফটো আপলোড করুন, কোট লিখুন, নিজের অডিও যোগ করুন এবং যেকোনো অ্যানিমেশন বাটনে ক্লিক করে লাইভ প্রয়োগ করুন।",
+    studioPhotoLabel:"📸 আপনার ফটো (ঐচ্ছিক)",studioUploadPhoto:"📷 ফটো আপলোড",studioRemove:"✕ সরান",
+    studioBgLabel:"🎨 ব্যাকগ্রাউন্ড স্টাইল",studioDimLabel:"🌗 ফটো ডিম",
+    studioQuoteLabel:"✍️ আপনার কোট / শুভেচ্ছা",studioQuotePlaceholder:"আপনার কোট বা উৎসবের শুভেচ্ছা এখানে লিখুন...",
+    studioAuthorLabel:"👤 আপনার নাম",studioAuthorPlaceholder:"যেমন Adnan Fuzail",
+    studioTextColorLabel:"🖍 লেখার রঙ",
+    studioAudioLabel:"🎵 আপনার অডিও যোগ করুন (ঐচ্ছিক)",studioUploadAudio:"🎵 অডিও আপলোড",
+    studioAnimLabel:"✨ কাস্টম অ্যানিমেশন (ক্লিক করে প্রয়োগ করুন)",
+    animSparkle:"✨ ঝলক",animConfetti:"🎊 কনফেটি",animGlow:"🪔 আলো",animSnow:"❄️ তুষার",animHearts:"❤️ হার্টস",animFireworks:"🔥 আতশবাজি",animPetals:"🌸 পাপড়ি",animBubbles:"🫧 বুদবুদ",animShooting:"🌠 উল্কা তারা",animAurora:"🌈 অরোরা",animNone:"🚫 কিছু না",
+    studioSizeLabel:"📐 কার্ডের আকার",studioFontLabel:"🔤 ফন্ট স্টাইল",studioBorderLabel:"🖼 ফ্রেম",studioEmojiLabel:"🎭 ইমোজি স্ট্যাম্প",
+    presetFestival:"🎉 উৎসব",presetBirthday:"🎂 জন্মদিন",presetLove:"❤️ ভালোবাসা",presetThanks:"🙏 ধন্যবাদ",presetBlessing:"✨ আশীর্বাদ",
+    ratioOpts:{"4x3":"🖼 ল্যান্ডস্কেপ (4:3)","1x1":"⬜ স্কোয়ার (1:1)","9x16":"📱 স্টোরি (9:16)"},
+    fontOpts:{modern:"মডার্ন",serif:"ক্লাসিক",display:"বোল্ড ডিসপ্লে",playful:"প্লেফুল"},
+    borderOpts:{simple:"সিম্পল",double:"ডাবল গোল্ড",neon:"নিয়ন গ্লো",none:"কিছু না"},
+    quotePresets:{
+      festival:"এই আনন্দঘন উৎসবে আপনাকে ও আপনার পরিবারকে জানাই আন্তরিক শুভেচ্ছা! 🎉✨",
+      birthday:"শুভ জন্মদিন! আগামী বছরটি আনন্দ, সুস্বাস্থ্য ও সাফল্যে ভরে উঠুক। 🎂🎈",
+      love:"আপনার জীবনে সর্বদা ভালোবাসা, হাসি ও সুখ অটুট থাকুক! ❤️✨",
+      thanks:"আপনার ভালোবাসা, পাশে থাকা ও সুন্দর স্মৃতির জন্য আন্তরিক ধন্যবাদ! 🙏💛",
+      blessing:"আপনি ও আপনার পরিবার সর্বদা সুখ, শান্তি ও সুস্থ থাকুন। ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 ${name} এর নামে শুভেচ্ছা তৈরি!`,
+    studioPlayAudio:"▶ প্লে",studioPauseAudio:"⏸ থামান",
+    studioDownloadPng:"⬇ PNG ডাউনলোড",studioExportVideo:"🎬 ভিডিও এক্সপোর্ট",studioExporting:"⏳ রেকর্ডিং...",
+    studioReplay:"▶ আবার চালান",
+    studioNote:"সবকিছু আপনার ব্রাউজারেই নিরাপদে হয় — ফটো ও অডিও কোনো সার্ভারে আপলোড হয় না।",
+    templatesTitle:"🎉 তৈরি উৎসব কার্ড",activeAnimPrefix:"সক্রিয় অ্যানিমেশন:",
+    studioDefaultQuote:"এই উৎসব আপনার জীবনে আলো, ভালোবাসা ও অসীম আনন্দ নিয়ে আসুক। ✨",
+    linkTitle:"🔗 কাস্টম উৎসব লিঙ্ক জেনারেটর",
+    linkIntroHtml:`বন্ধু ও পরিবারের জন্য <em>আপনার</em> নামে ব্যক্তিগত শুভেচ্ছা লিঙ্ক তৈরি করুন এবং শেয়ার করুন।`,
+    statLinks:"তৈরি লিঙ্ক",statFests:"উৎসব",statShares:"মোট শেয়ার",
+    linkNameLabel:"👤 আপনার নাম",linkNamePlaceholder:"যেমন প্রিয়া শর্মা",
+    linkMsgLabel:"💬 বন্ধুর জন্য বার্তা",linkMsgPlaceholder:"যেমন শুভ দীপাবলি!",
+    linkFestLabel:"🎉 উৎসব",linkThemeLabel:"🎨 লিঙ্ক থিম",
+    genBtn:"✨ আমার লিঙ্ক তৈরি করুন",linkResultLabel:"🔗 আপনার ব্যক্তিগত লিঙ্ক",
+    calLegend:"উৎসবের দিন",comingSoon:"⏳ শীঘ্রই আসছে",
+    months:["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],
+    monthsShort:["জানু","ফেব্রু","মার্চ","এপ্রি","মে","জুন","জুলাই","আগ","সেপ্টে","অক্টো","নভে","ডিসে"],
+    weekdays:["র","সো","ম","বু","বৃ","শু","শ"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; প্রতিটি উৎসবের আনন্দ &nbsp;·&nbsp; Adnan Fuzail দ্বারা ❤️ দিয়ে তৈরি",
+    footAbout:"আমাদের সম্পর্কে",footContact:"যোগাযোগ",footPrivacy:"গোপনীয়তা নীতি",footTerms:"শর্তাবলী",footDisclaimer:"অস্বীকৃতি",
+    openFullArticle:"সম্পূর্ণ লেখা পড়ুন ↗",
+    themeOpts:{dark:"🌙 ডার্ক",vibrant:"🔮 ভাইব্র্যান্ট",minimal:"☀️ মিনিমাল",golden:"✨ গোল্ডেন",ocean:"🌊 ওশান"},
+    linkThemeOpts:{dark:"🌙 ডার্ক গ্লো",golden:"✨ গোল্ডেন",vibrant:"🔮 ভাইব্র্যান্ট",ocean:"🌊 ওশান",minimal:"☀️ মিনিমাল"},
+    animOpts:{subtle:"✦ মৃদু",balanced:"◉ ভারসাম্য",festive:"🎉 উৎসবমুখর"},
+    countryOpts:{IN:"🇮🇳 ভারত",US:"🇺🇸 আমেরিকা",GB:"🇬🇧 যুক্তরাজ্য",AU:"🇦🇺 অস্ট্রেলিয়া"},
+    defaultGreeting:"✨ আপনার দিনটি শুভ হোক!",
+    todayBadge:(cat)=>`🎉 ${cat} — আজ!`,
+    nextBadge:(name)=>`🗓 পরবর্তী: ${name}`,
+    comingUp:(emoji,name)=>`${emoji} ${name} শীঘ্রই আসছে!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} এর কাউন্টডাউন`,
+    happyFest:(emoji,name)=>`${emoji} শুভ ${name}!`,
+    personalBadge:(from)=>`💌 ${from} এর পক্ষ থেকে শুভেচ্ছা`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} জানাচ্ছেন:\nশুভ ${name}!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ প্রিভিউ:</strong><br><br>${emoji} <strong>${name}</strong> শুভেচ্ছা জানাচ্ছেন:<br><em>"${preview}"</em></p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} আর মাত্র ${d} দিন বাকি! 🎉\n\nসবাইকে শুভ ${name}! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`প্রিয় বন্ধু ও পরিবার,\n\n${name} এর শুভ উপলক্ষে আপনাদের জানাই আন্তরিক শুভেচ্ছা। এই উৎসব সবার জীবনে আনন্দ ও শান্তি নিয়ে আসুক। ${emoji}`,
+      fun:(name,emoji)=>`চলে এসেছে ${name}!! ${emoji}🎊🥳 চলো সবাই মিলে আনন্দ করি!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} শুভ ${name}! দিনটি আনন্দময় হোক! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} লোড হয়েছে`,copied:"✅ বার্তা কপি হয়েছে!",linkCopied:"✅ লিঙ্ক কপি হয়েছে!",copyFailed:"⚠️ কপি করা যায়নি",
+      cardDownloaded:"✅ কার্ড ডাউনলোড হয়েছে!",enterName:"⚠️ অনুগ্রহ করে আপনার নাম লিখুন",linkReady:"✅ আপনার লিঙ্ক তৈরি!",
+      sharedFrom:(from)=>`🎉 ${from} আপনাকে শুভেচ্ছা পাঠিয়েছেন!`,alsoToday:(list)=>`🎉 আজ আরও: ${list}`,
+      langChanged:"🇮🇳 ভাষা বাংলায় পরিবর্তিত হয়েছে!",
+      animApplied:(label)=>`${label} অ্যানিমেশন প্রয়োগ হয়েছে!`,photoLoaded:"✅ ফটো যোগ হয়েছে!",
+      audioLoaded:"🎵 অডিও যুক্ত হয়েছে!",videoReady:"✅ ভিডিও ডাউনলোড হয়েছে!",
+      videoUnsupported:"⚠️ এই ব্রাউজারে ভিডিও এক্সপোর্ট সমর্থিত নয়।",videoFailed:"⚠️ ভিডিও এক্সপোর্ট করা যায়নি।"
+    },
+    locale:"bn-IN",
+    festNames:{
+      "New Year's Day":"নববর্ষ","Guru Gobind Singh Jayanti":"গুরু গোবিন্দ সিং জয়ন্তী","Lohri":"লোহরি",
+      "Makar Sankranti":"মকর সংক্রান্তি","Pongal":"পোঙ্গল","Republic Day":"প্রজাতন্ত্র দিবস",
+      "Basant Panchami":"বসন্ত পঞ্চমী","Valentine's Day":"ভ্যালেন্টাইনস ডে","Maha Shivratri":"মহাশিবরাত্রি",
+      "International Women's Day":"আন্তর্জাতিক নারী দিবস","Holi":"দোল / হোলি","Eid al-Fitr":"ঈদ-উল-ফিতর",
+      "Ram Navami":"রাম নবমী","Mahavir Jayanti":"মহাবীর জয়ন্তী","Baisakhi":"বৈশাখী",
+      "Good Friday":"গুড ফ্রাইডে","Easter":"ইস্টার","Earth Day":"পৃথিবী দিবস","Labour Day":"শ্রমিক দিবস",
+      "Buddha Purnima":"বুদ্ধ পূর্ণিমা","Mothers Day":"মাতৃ দিবস","Eid al-Adha":"ঈদ-উল-আযহা",
+      "Fathers Day":"পিতৃ দিবস","Rath Yatra":"রথযাত্রা","Independence Day":"স্বাধীনতা দিবস",
+      "Raksha Bandhan":"রাখি বন্ধন","Janmashtami":"জন্মাষ্টমী","Ganesh Chaturthi":"গণেশ চতুর্থী",
+      "Teachers Day":"শিক্ষক দিবস","Navratri":"নবরাত্রি / দুর্গাপূজা","Gandhi Jayanti":"গান্ধী জয়ন্তী",
+      "Dussehra":"দশেরা / বিজয়া দশমী","Dhanteras":"ধনতেরাস","Diwali":"দীপাবলি","Halloween":"হ্যালোউইন",
+      "Guru Nanak Jayanti":"গুরু নানক জয়ন্তী","Children's Day":"শিশু দিবস","Christmas Eve":"বড়দিনের আগের রাত",
+      "Christmas":"বড়দিন","New Year's Eve":"বর্ষশেষের রাত"
+    },
+    cardNames:{"Diwali":"দীপাবলি","Holi":"হোলি","Christmas":"বড়দিন","Eid":"ঈদ","New Year":"নববর্ষ","Navratri":"নবরাত্রি","Republic Day":"প্রজাতন্ত্র দিবস","Valentine":"ভ্যালেন্টাইন"},
+    festMsgs:{
+      "Diwali":["শুভ দীপাবলি! 🪔 আলোর উৎসব সবার জীবনে আনন্দ আনুক।"],
+      "Holi":["শুভ দোল ও হোলি! 🌈"],
+      "Eid al-Fitr":["ঈদ মোবারক! 🌙"],
+      "Christmas":["শুভ বড়দিন! 🎄"]
+    }
+  },
+  ur:{
+    pageTitle:"🎉 FestivCount — تہواروں کی تاریخ، مبارکباد اور کارڈز",
+    langLabel:"🌐 زبان:",
+    navHome:"🏠 ہوم",navHistory:"📖 تہواروں کی تاریخ",navCards:"🎨 گریٹنگ کارڈز",navLink:"🔗 کسٹم لنک",
+    adLabel:"اشتہار",
+    days:"دن",hours:"گھنٹے",minutes:"منٹ",seconds:"سیکنڈ",daysShort:"دن",
+    msgTitle:"📝 آپ کا پیغام",tplFormal:"باوقار",tplFun:"پُرجوش 🎊",tplShort:"مختصر",
+    namePlaceholder:"آپ کا نام — ہر پیغام میں شامل ہوگا",
+    msgPlaceholder:"آپ کا تہوار کا پیغام یہاں نظر آئے گا...",
+    shareBtn:"📤 مبارکباد شیئر کریں",copyBtn:"📋 کاپی کریں",
+    allFestsTitle:"🗓 تمام تہوار اور مواقع",
+    catAll:"سب",catNational:"🇮🇳 قومی",catHindu:"🪔 ہندو",catIslamic:"🌙 اسلامی",catChristian:"✝️ عیسائی",catSikh:"🙏 سکھ",catBuddhist:"☸️ بدھ",catJain:"🕉️ جین",catEvent:"🌍 خاص دن",
+    catNames:{National:"قومی",Hindu:"ہندو",Islamic:"اسلامی",Christian:"عیسائی",Sikh:"سکھ",Buddhist:"بدھ",Jain:"جین",Event:"خاص دن"},
+    todayTag:"آج",readBtn:"پڑھیں",emptyFests:"اس زمرے میں کوئی تہوار نہیں ملا۔",
+    historyTitle:"📖 تہواروں کی تاریخ اور اہمیت",searchPlaceholder:"تہوار تلاش کریں...",
+    wordsLabel:"الفاظ",readTimeLabel:"مطالعہ",emptyArticles:(q)=>`"${q}" کے لیے کوئی مضمون نہیں ملا۔`,
+    articleLangNote:"ℹ️ مکمل تفصیلی تاریخ کا مضمون فی الحال انگریزی میں دستیاب ہے۔",
+    cardsTitle:"🎨 ڈاؤن لوڈ کے قابل گریٹنگ کارڈز",
+    cardsIntro:"ہر تہوار کے لیے خوبصورت ڈیجیٹل کارڈز — اپنے نام کے ساتھ مفت ڈاؤن لوڈ اور شیئر کریں۔",
+    cardNamePlaceholder:"کارڈ پر آپ کا نام",downloadBtn:"⬇ ڈاؤن لوڈ",
+    cardGreeting:(name)=>`${name} مبارک!`,
+    studioTitle:"✨ فوٹو، کوٹ اور آڈیو کارڈ اسٹوڈیو",
+    studioSub:"اپنی تصویر لگائیں، خوبصورت پیغام لکھیں، اپنا آڈیو شامل کریں اور کسی بھی اینیمیشن بٹن پر کلک کریں۔",
+    studioPhotoLabel:"📸 آپ کی تصویر (اختیاری)",studioUploadPhoto:"📷 تصویر لگائیں",studioRemove:"✕ ہٹائیں",
+    studioBgLabel:"🎨 پس منظر",studioDimLabel:"🌗 تصویر مدھم",
+    studioQuoteLabel:"✍️ آپ کا کوٹ / مبارکباد",studioQuotePlaceholder:"اپنا کوٹ یا تہوار کی مبارکباد یہاں لکھیں...",
+    studioAuthorLabel:"👤 آپ کا نام",studioAuthorPlaceholder:"مثلاً Adnan Fuzail",
+    studioTextColorLabel:"🖍 تحریر کا رنگ",
+    studioAudioLabel:"🎵 اپنا آڈیو شامل کریں (اختیاری)",studioUploadAudio:"🎵 آڈیو لگائیں",
+    studioAnimLabel:"✨ کسٹم اینیمیشن (کارڈ پر لگانے کے لیے کلک کریں)",
+    animSparkle:"✨ چمک",animConfetti:"🎊 کنفیٹی",animGlow:"🪔 روشنی",animSnow:"❄️ برف باری",animHearts:"❤️ دل",animFireworks:"🔥 آتشبازی",animPetals:"🌸 پتیاں",animBubbles:"🫧 بلبلے",animShooting:"🌠 ٹوٹتے تارے",animAurora:"🌈 ارورا",animNone:"🚫 کوئی نہیں",
+    studioSizeLabel:"📐 کارڈ سائز",studioFontLabel:"🔤 فونٹ",studioBorderLabel:"🖼 فریم",studioEmojiLabel:"🎭 ایموجی",
+    presetFestival:"🎉 تہوار",presetBirthday:"🎂 سالگرہ",presetLove:"❤️ محبت",presetThanks:"🙏 شکریہ",presetBlessing:"✨ دعا",
+    ratioOpts:{"4x3":"🖼 لینڈ اسکیپ (4:3)","1x1":"⬜ مربع (1:1)","9x16":"📱 اسٹوری (9:16)"},
+    fontOpts:{modern:"ماڈرن",serif:"کلاسک",display:"بولڈ",playful:"خوشگوار"},
+    borderOpts:{simple:"سادہ",double:"ڈبل گولڈ",neon:"نیون گلو",none:"کوئی نہیں"},
+    quotePresets:{
+      festival:"اس پُرمسرت تہوار کے موقع پر آپ اور آپ کے اہلِ خانہ کو دلی مبارکباد! 🎉✨",
+      birthday:"سالگرہ مبارک! آنے والا سال خوشیوں، صحت اور کامیابیوں سے بھرا ہو۔ 🎂🎈",
+      love:"آپ کی زندگی میں ہمیشہ محبت، سکون اور خوشیاں رہیں! ❤️✨",
+      thanks:"آپ کی محبت، ساتھ اور حسین یادوں کا دل سے شکریہ! 🙏💛",
+      blessing:"اللہ آپ اور آپ کے گھرانے کو ہمیشہ خوش، صحت مند اور آباد رکھے۔ ✨🌙"
+    },
+    personalizedFor:(name)=>`💌 ${name} کے نام سے پیغام تیار ہے!`,
+    studioPlayAudio:"▶ پلے",studioPauseAudio:"⏸ روکیں",
+    studioDownloadPng:"⬇ PNG ڈاؤن لوڈ",studioExportVideo:"🎬 ویڈیو ایکسپورٹ",studioExporting:"⏳ ریکارڈنگ...",
+    studioReplay:"▶ دوبارہ چلائیں",
+    studioNote:"سب کچھ آپ کے براؤزر میں ہی محفوظ رہتا ہے — تصویر اور آڈیو کسی سرور پر اپ لوڈ نہیں ہوتے۔",
+    templatesTitle:"🎉 تیار تہوار کارڈز",activeAnimPrefix:"فعال اینیمیشن:",
+    studioDefaultQuote:"یہ تہوار آپ کی زندگی میں روشنی، محبت اور بے شمار خوشیاں لے کر آئے۔ ✨",
+    linkTitle:"🔗 کسٹم لنک جنریٹر",
+    linkIntroHtml:`دوستوں اور اہلِ خانہ کے لیے <em>اپنے</em> نام سے خاص مبارکباد لنک بنائیں اور شیئر کریں۔`,
+    statLinks:"بنائے گئے لنک",statFests:"تہوار",statShares:"کل شیئرز",
+    linkNameLabel:"👤 آپ کا نام",linkNamePlaceholder:"مثلاً عدنان",
+    linkMsgLabel:"💬 دوست کے لیے پیغام",linkMsgPlaceholder:"مثلاً عید مبارک!",
+    linkFestLabel:"🎉 تہوار",linkThemeLabel:"🎨 تھیم",
+    genBtn:"✨ میرا لنک بنائیں",linkResultLabel:"🔗 آپ کا خاص لنک",
+    calLegend:"تہوار کا دن",comingSoon:"⏳ جلد آ رہا ہے",
+    months:["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"],
+    monthsShort:["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"],
+    weekdays:["ات","پ","من","بد","جم","جمعہ","ہ"],
+    footer:"🎉 FestivCount &nbsp;·&nbsp; ہر تہوار کی خوشی &nbsp;·&nbsp; Adnan Fuzail کی طرف سے ❤️ کے ساتھ",
+    footAbout:"ہمارے بارے میں",footContact:"رابطہ",footPrivacy:"پرائیویسی پالیسی",footTerms:"شرائط",footDisclaimer:"وضاحت",
+    openFullArticle:"مکمل مضمون پڑھیں ↗",
+    themeOpts:{dark:"🌙 ڈارک",vibrant:"🔮 وائبرنٹ",minimal:"☀️ منیمل",golden:"✨ گولڈن",ocean:"🌊 اوشن"},
+    linkThemeOpts:{dark:"🌙 ڈارک گلو",golden:"✨ گولڈن",vibrant:"🔮 وائبرنٹ",ocean:"🌊 اوشن",minimal:"☀️ منیمل"},
+    animOpts:{subtle:"✦ نرم",balanced:"◉ متوازن",festive:"🎉 پُرجوش"},
+    countryOpts:{IN:"🇮🇳 بھارت",US:"🇺🇸 امریکہ",GB:"🇬🇧 برطانیہ",AU:"🇦🇺 آسٹریلیا"},
+    defaultGreeting:"✨ آپ کا دن خوشگوار گزرے!",
+    todayBadge:(cat)=>`🎉 ${cat} — آج!`,
+    nextBadge:(name)=>`🗓 اگلا: ${name}`,
+    comingUp:(emoji,name)=>`${emoji} ${name} جلد آ رہا ہے!`,
+    countingDown:(emoji,name)=>`🗓 ${emoji} ${name} کا کاؤنٹ ڈاؤن`,
+    happyFest:(emoji,name)=>`${emoji} ${name} مبارک!`,
+    personalBadge:(from)=>`💌 ${from} کی جانب سے خاص پیغام`,
+    personalHero:(emoji,from,name)=>`${emoji} ${from} کی طرف سے:\n${name} مبارک!`,
+    previewHtml:(emoji,name,preview)=>`<p><strong>✉️ پیش نظارہ:</strong><br><br>${emoji} <strong>${name}</strong> مبارکباد بھیج رہے ہیں:<br><em>"${preview}"</em></p>`,
+    autoUpcoming:(emoji,name,d)=>`${emoji} ${name} میں صرف ${d} دن باقی ہیں! 🎉\n\nسب کو ${name} مبارک! ✨`,
+    tpls:{
+      formal:(name,emoji)=>`محترم دوستوں اور اہلِ خانہ،\n\n${name} کے مبارک موقع پر آپ سب کو دلی مبارکباد۔ دعا ہے کہ یہ دن خوشیاں اور سکون لے کر آئے۔ ${emoji}`,
+      fun:(name,emoji)=>`آ گیا ${name}!! ${emoji}🎊🥳 چلو خوشیاں منائیں!! 🎉🎈`,
+      short:(name,emoji)=>`${emoji} ${name} مبارک! خوش رہیں! ✨`
+    },
+    toasts:{
+      loaded:(emoji,name)=>`✅ ${emoji} ${name} لوڈ ہوگیا`,copied:"✅ پیغام کاپی ہوگیا!",linkCopied:"✅ لنک کاپی ہوگیا!",copyFailed:"⚠️ کاپی نہیں ہوسکا",
+      cardDownloaded:"✅ کارڈ ڈاؤن لوڈ ہوگیا!",enterName:"⚠️ براہ کرم اپنا نام لکھیں",linkReady:"✅ آپ کا لنک تیار ہے!",
+      sharedFrom:(from)=>`🎉 ${from} نے مبارکباد بھیجی ہے!`,alsoToday:(list)=>`🎉 آج یہ بھی ہے: ${list}`,
+      langChanged:"🇮🇳 زبان اردو میں تبدیل ہوگئی!",
+      animApplied:(label)=>`${label} اینیمیشن لگ گئی!`,photoLoaded:"✅ تصویر شامل ہوگئی!",
+      audioLoaded:"🎵 آڈیو شامل ہوگیا!",videoReady:"✅ ویڈیو ڈاؤن لوڈ ہوگئی!",
+      videoUnsupported:"⚠️ اس براؤزر میں ویڈیو ایکسپورٹ دستیاب نہیں۔",videoFailed:"⚠️ ویڈیو ایکسپورٹ نہیں ہوسکی۔"
+    },
+    locale:"ur-PK",
+    festNames:{
+      "New Year's Day":"نیا سال","Guru Gobind Singh Jayanti":"گرو گوبند سنگھ جینتی","Lohri":"لوہری",
+      "Makar Sankranti":"مکر سنکرانتی","Pongal":"پونگل","Republic Day":"یومِ جمہوریہ",
+      "Basant Panchami":"بسنت پنچمی","Valentine's Day":"ویلنٹائن ڈے","Maha Shivratri":"مہا شیوراتری",
+      "International Women's Day":"عالمی یومِ خواتین","Holi":"ہولی","Eid al-Fitr":"عید الفطر",
+      "Ram Navami":"رام نومی","Mahavir Jayanti":"مہاویر جینتی","Baisakhi":"بیساکھی",
+      "Good Friday":"گڈ فرائیڈے","Easter":"ایسٹر","Earth Day":"یومِ زمین","Labour Day":"یومِ مزدور",
+      "Buddha Purnima":"بدھ پورنیما","Mothers Day":"یومِ مادر","Eid al-Adha":"عید الاضحیٰ",
+      "Fathers Day":"یومِ پدر","Rath Yatra":"رتھ یاترا","Independence Day":"یومِ آزادی",
+      "Raksha Bandhan":"رکشا بندھن","Janmashtami":"جنم اشٹمی","Ganesh Chaturthi":"گنیش چترتھی",
+      "Teachers Day":"یومِ اساتذہ","Navratri":"نوراتری","Gandhi Jayanti":"گاندھی جینتی",
+      "Dussehra":"دسہرہ","Dhanteras":"دھن تیرس","Diwali":"دیوالی","Halloween":"ہیلووین",
+      "Guru Nanak Jayanti":"گرو نانک جینتی","Children's Day":"یومِ اطفال","Christmas Eve":"کرسمس ایو",
+      "Christmas":"کرسمس","New Year's Eve":"نئے سال کی شام"
+    },
+    cardNames:{"Diwali":"دیوالی","Holi":"ہولی","Christmas":"کرسمس","Eid":"عید","New Year":"نیا سال","Navratri":"نوراتری","Republic Day":"یومِ جمہوریہ","Valentine":"ویلنٹائن"},
+    festMsgs:{
+      "Diwali":["دیوالی مبارک! 🪔 خوشیوں اور روشنیوں کا یہ تہوار مبارک ہو۔"],
+      "Holi":["ہولی کی خوشیاں مبارک! 🌈"],
+      "Eid al-Fitr":["عید مبارک! 🌙 اللہ آپ کو خوشیاں اور برکتیں عطا فرمائے۔"],
+      "Eid al-Adha":["عید الاضحیٰ مبارک! 🌙"],
+      "Christmas":["میری کرسمس! 🎄"]
+    }
   }
 };
 let currentLang="en",openArticleId=null;
@@ -1111,6 +1593,7 @@ function applyLanguage(lang,notify=false){
   currentLang=VALID_LANGS.has(lang)?lang:"en";
   storageSet("lang",currentLang);
   document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==="ur"?"rtl":"ltr";
   const d=tr();
   document.title=d.pageTitle;
   document.querySelectorAll(".lang-tab").forEach(btn=>{
@@ -1647,10 +2130,10 @@ let studioAudioCtx=null,studioAudioSource=null,studioAudioDest=null;
 
 const STUDIO_SIZES={"4x3":[960,720],"1x1":[900,900],"9x16":[720,1280]};
 const STUDIO_FONTS={
-  modern:"'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif",
-  serif:"Georgia,'Noto Sans Devanagari',serif",
-  display:"'Syne','Noto Sans Devanagari',sans-serif",
-  playful:"'Trebuchet MS','Noto Sans Devanagari',sans-serif"
+  modern:"'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif",
+  serif:"Georgia,'Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',serif",
+  display:"'Syne','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif",
+  playful:"'Trebuchet MS','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif"
 };
 const STUDIO_BGS={
   sunset:["#2b0a3d","#ff5f57","#ff9d00"],
@@ -2214,10 +2697,10 @@ function drawCard(idx,tpl,name){
   // Emoji
   c.font="72px sans-serif";c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=30;c.fillText(tpl.emoji,cw/2,ch/2-20);c.shadowBlur=0;
   // Festival name
-  c.font="bold 28px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle=tpl.accent;c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=15;
+  c.font="bold 28px 'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif";c.fillStyle=tpl.accent;c.textAlign="center";c.shadowColor=tpl.accent;c.shadowBlur=15;
   c.fillText(tr().cardGreeting(cardLabel(tpl.name)),cw/2,ch/2+55,cw-40);c.shadowBlur=0;
   // User name
-  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle="rgba(255,255,255,0.8)";c.fillText(`— ${name}`,cw/2,ch/2+88,cw-48)}
+  if(name&&name!=="Your Name"){c.font="16px 'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif";c.fillStyle="rgba(255,255,255,0.8)";c.fillText(`— ${name}`,cw/2,ch/2+88,cw-48)}
   // Border
   c.strokeStyle=tpl.accent;c.lineWidth=3;c.strokeRect(8,8,cw-16,ch-16);
 }
