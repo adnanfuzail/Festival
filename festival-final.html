@@ -69,7 +69,8 @@ body.ads-enabled .ad-top,body.ads-enabled .ad-mid,body.ads-enabled .ad-sidebar,b
 
 /* PAGE SECTIONS */
 .section-page{display:none}
-.section-page.active{display:block}
+.section-page.active{display:block;animation:pageReveal 0.42s cubic-bezier(0.22,1,0.36,1) both}
+@keyframes pageReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 /* HERO */
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;animation:fadeUp 0.7s ease both}
@@ -181,6 +182,76 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 .gc-name{font-size:0.8rem;font-weight:600}
 .gc-dl{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:0.72rem;font-weight:700;cursor:pointer;transition:opacity 0.2s;font-family:'Plus Jakarta Sans',sans-serif}
 .gc-dl:hover{opacity:0.85}
+
+/* ══════════════════════ PHOTO + AUDIO CARD STUDIO ══════════════════════ */
+.studio-card{background:var(--surface);border:1.5px solid var(--border);border-radius:22px;padding:22px;margin-bottom:28px;backdrop-filter:var(--blur);box-shadow:0 20px 50px rgba(0,0,0,0.22);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;align-items:start}
+.studio-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:4px;background:linear-gradient(135deg,var(--text),var(--accent-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.studio-sub{font-size:0.8rem;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.studio-controls{display:flex;flex-direction:column;gap:12px}
+.studio-label{display:block;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.upload-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.file-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1.5px dashed var(--accent);background:var(--glow);color:var(--text);font-size:0.78rem;font-weight:600;cursor:pointer;transition:transform 0.15s,background 0.2s}
+.file-btn:hover{transform:translateY(-1px);background:rgba(255,255,255,0.1)}
+.file-btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mini-btn{padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.file-chip{font-size:0.72rem;color:var(--accent-b);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-textarea{width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:rgba(0,0,0,0.18);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.86rem;line-height:1.5;resize:vertical;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
+.studio-textarea:focus,.studio-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.studio-input{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);background:rgba(0,0,0,0.18);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.84rem;outline:none}
+.studio-inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.studio-inline>div{flex:1;min-width:120px}
+.studio-range{width:100%;accent-color:var(--accent);cursor:pointer}
+.swatch-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.bg-swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:transform 0.15s,border-color 0.15s}
+.bg-swatch:hover,.bg-swatch.active{transform:scale(1.16);border-color:#fff;box-shadow:0 0 10px var(--glow)}
+.anim-btns{display:flex;gap:6px;flex-wrap:wrap}
+.anim-btn{padding:6px 11px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.74rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.anim-btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+.anim-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));border-color:transparent;color:#fff;box-shadow:0 4px 16px var(--glow)}
+.studio-preview-col{display:flex;flex-direction:column;gap:12px}
+.studio-stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:#0b0b18;box-shadow:0 16px 40px rgba(0,0,0,0.38);aspect-ratio:4/3;transition:border-color 0.3s,box-shadow 0.3s}
+.studio-stage.anim-glow,.greeting-card.anim-glow{animation:cardGlowPulse 2.2s ease-in-out infinite}
+.studio-stage.anim-sparkle,.greeting-card.anim-sparkle{border-color:rgba(245,197,24,0.65);box-shadow:0 12px 36px rgba(245,197,24,0.22)}
+.studio-stage.anim-confetti,.greeting-card.anim-confetti{border-color:rgba(255,95,87,0.65)}
+.studio-stage.anim-hearts,.greeting-card.anim-hearts{border-color:rgba(255,105,180,0.65);box-shadow:0 12px 36px rgba(255,20,147,0.2)}
+.studio-stage.anim-snow,.greeting-card.anim-snow{border-color:rgba(125,211,252,0.65);box-shadow:0 12px 36px rgba(56,189,248,0.2)}
+.studio-stage.anim-fireworks,.greeting-card.anim-fireworks{border-color:rgba(251,146,60,0.75);box-shadow:0 12px 36px rgba(251,146,60,0.24)}
+.studio-stage.reveal{animation:cardReveal 0.65s cubic-bezier(0.22,1.2,0.36,1) both}
+.studio-canvas{display:block;width:100%;height:100%}
+.audio-bar{display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border)}
+.audio-bar.show{display:flex}
+.audio-play-btn{padding:6px 12px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--accent),var(--accent-b));color:#fff;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.audio-name{flex:1;min-width:0;font-size:0.75rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
+.eq-bars span{width:3px;height:4px;border-radius:2px;background:var(--accent);transition:height 0.15s}
+.eq-bars.playing span:nth-child(1){animation:eqBeat 0.55s ease-in-out infinite}
+.eq-bars.playing span:nth-child(2){animation:eqBeat 0.42s 0.1s ease-in-out infinite}
+.eq-bars.playing span:nth-child(3){animation:eqBeat 0.6s 0.2s ease-in-out infinite}
+.eq-bars.playing span:nth-child(4){animation:eqBeat 0.48s 0.05s ease-in-out infinite}
+.studio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-action-btn{padding:11px 12px;border-radius:12px;border:none;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;transition:transform 0.15s,opacity 0.2s;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-b));box-shadow:0 6px 20px var(--glow)}
+.studio-action-btn.secondary{background:var(--surface-solid);border:1.5px solid var(--border);color:var(--text);box-shadow:none}
+.studio-action-btn:hover{opacity:0.92;transform:translateY(-2px)}
+.studio-action-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none}
+.export-progress{display:none;height:6px;border-radius:6px;background:var(--surface-solid);overflow:hidden;border:1px solid var(--border)}
+.export-progress.show{display:block}
+.export-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-b));transition:width 0.1s linear}
+.studio-note{font-size:0.7rem;color:var(--muted);line-height:1.45}
+.templates-divider{margin:6px 0 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-anim-badge{font-size:0.7rem;color:var(--accent-b);font-weight:600}
+.greeting-card{transition:transform 0.28s cubic-bezier(0.22,1,0.36,1),box-shadow 0.28s,border-color 0.28s}
+.greeting-card.card-pulse{animation:cardReveal 0.55s cubic-bezier(0.22,1.2,0.36,1) both}
+.greeting-card-fx{position:relative}
+.gc-fx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:14px 14px 0 0}
+.gc-fx-item{position:absolute;font-size:1rem;animation:gcFloat linear infinite;opacity:0.9}
+@keyframes cardGlowPulse{0%,100%{box-shadow:0 8px 28px rgba(245,197,24,0.2);border-color:rgba(245,197,24,0.5)}50%{box-shadow:0 12px 44px rgba(255,140,66,0.5);border-color:rgba(255,200,70,0.95)}}
+@keyframes cardReveal{0%{transform:scale(0.92);opacity:0.65}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes eqBeat{0%,100%{height:4px}50%{height:16px}}
+@keyframes gcFloat{0%{transform:translateY(115%) rotate(0deg);opacity:0}15%{opacity:0.95}85%{opacity:0.95}100%{transform:translateY(-25%) rotate(220deg);opacity:0}}
+@media(max-width:900px){.studio-card{grid-template-columns:1fr;padding:18px}}
+@media(max-width:540px){.studio-actions{grid-template-columns:1fr}}
 
 /* ══════════════════════ CUSTOM LINK TOOL ══════════════════════ */
 .link-tool{max-width:600px;margin:0 auto}
@@ -402,6 +473,115 @@ textarea#customMsg:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--g
 <div id="tab-cards" class="section-page">
   <div class="section-title" data-i18n="cardsTitle">🎨 Downloadable Greeting Cards</div>
   <p class="cards-intro" data-i18n="cardsIntro">Original digital greeting cards for every festival — generated in your browser, personalised with your name, free to download and share.</p>
+
+  <!-- ── Custom Photo + Quote + Audio Studio ── -->
+  <div class="studio-card" id="cardStudio">
+    <div class="studio-controls">
+      <div>
+        <div class="studio-title" data-i18n="studioTitle">✨ Photo, Quote &amp; Audio Card Studio</div>
+        <p class="studio-sub" data-i18n="studioSub">Upload your own photo, write a quote, attach your own audio, and tap any animation button to apply it live on the card.</p>
+      </div>
+
+      <div>
+        <span class="studio-label" data-i18n="studioPhotoLabel">📸 Your Photo (optional)</span>
+        <div class="upload-row">
+          <label class="file-btn">
+            <span data-i18n="studioUploadPhoto">📷 Upload Photo</span>
+            <input type="file" id="studioPhotoInput" accept="image/*"/>
+          </label>
+          <button class="mini-btn" type="button" id="studioRemovePhoto" style="display:none" data-i18n="studioRemove">✕ Remove</button>
+          <span class="file-chip" id="studioPhotoName"></span>
+        </div>
+      </div>
+
+      <div class="studio-inline">
+        <div>
+          <span class="studio-label" data-i18n="studioBgLabel">🎨 Background Style</span>
+          <div class="swatch-row" id="studioBgSwatches">
+            <button type="button" class="bg-swatch active" data-bg="sunset" aria-label="Sunset gradient" style="background:linear-gradient(135deg,#2b0a3d,#ff5f57)"></button>
+            <button type="button" class="bg-swatch" data-bg="gold" aria-label="Golden gradient" style="background:linear-gradient(135deg,#1a1200,#f5c518)"></button>
+            <button type="button" class="bg-swatch" data-bg="royal" aria-label="Royal gradient" style="background:linear-gradient(135deg,#140033,#bf5fff)"></button>
+            <button type="button" class="bg-swatch" data-bg="ocean" aria-label="Ocean gradient" style="background:linear-gradient(135deg,#021526,#38bdf8)"></button>
+            <button type="button" class="bg-swatch" data-bg="emerald" aria-label="Emerald gradient" style="background:linear-gradient(135deg,#001a10,#34d399)"></button>
+          </div>
+        </div>
+        <div>
+          <label class="studio-label" for="studioOverlay" data-i18n="studioDimLabel">🌗 Photo Dim</label>
+          <input class="studio-range" type="range" id="studioOverlay" min="0" max="85" value="45"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="studio-label" for="studioQuote" data-i18n="studioQuoteLabel">✍️ Your Quote / Wish</label>
+        <textarea class="studio-textarea" id="studioQuote" data-i18n-placeholder="studioQuotePlaceholder" placeholder="Write your quote or festival wish here..." maxlength="220"></textarea>
+      </div>
+
+      <div class="studio-inline">
+        <div>
+          <label class="studio-label" for="studioAuthor" data-i18n="studioAuthorLabel">👤 Your Name</label>
+          <input class="studio-input" type="text" id="studioAuthor" data-i18n-placeholder="studioAuthorPlaceholder" placeholder="e.g. Adnan Fuzail" maxlength="40"/>
+        </div>
+        <div>
+          <span class="studio-label" data-i18n="studioTextColorLabel">🖍 Text Color</span>
+          <div class="swatch-row" id="studioColorSwatches">
+            <button type="button" class="bg-swatch active" data-tcolor="#ffffff" aria-label="White text" style="background:#ffffff"></button>
+            <button type="button" class="bg-swatch" data-tcolor="#ffe066" aria-label="Gold text" style="background:#ffe066"></button>
+            <button type="button" class="bg-swatch" data-tcolor="#ff9ebb" aria-label="Pink text" style="background:#ff9ebb"></button>
+            <button type="button" class="bg-swatch" data-tcolor="#7dd3fc" aria-label="Sky text" style="background:#7dd3fc"></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="studio-label" data-i18n="studioAudioLabel">🎵 Add Your Audio (optional)</span>
+        <div class="upload-row">
+          <label class="file-btn">
+            <span data-i18n="studioUploadAudio">🎵 Upload Audio</span>
+            <input type="file" id="studioAudioInput" accept="audio/*"/>
+          </label>
+          <button class="mini-btn" type="button" id="studioRemoveAudio" style="display:none" data-i18n="studioRemove">✕ Remove</button>
+          <span class="file-chip" id="studioAudioName"></span>
+        </div>
+        <audio id="studioAudio" preload="metadata" style="display:none"></audio>
+      </div>
+
+      <div>
+        <span class="studio-label" data-i18n="studioAnimLabel">✨ Custom Animation (Click to Apply on Card)</span>
+        <div class="anim-btns" id="studioAnimBtns">
+          <button type="button" class="anim-btn active" data-anim="sparkle" data-i18n="animSparkle">✨ Sparkle</button>
+          <button type="button" class="anim-btn" data-anim="confetti" data-i18n="animConfetti">🎊 Confetti</button>
+          <button type="button" class="anim-btn" data-anim="glow" data-i18n="animGlow">🪔 Glow</button>
+          <button type="button" class="anim-btn" data-anim="snow" data-i18n="animSnow">❄️ Snow</button>
+          <button type="button" class="anim-btn" data-anim="hearts" data-i18n="animHearts">❤️ Hearts</button>
+          <button type="button" class="anim-btn" data-anim="fireworks" data-i18n="animFireworks">🔥 Fireworks</button>
+          <button type="button" class="anim-btn" data-anim="none" data-i18n="animNone">🚫 None</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-preview-col">
+      <div class="studio-stage anim-sparkle" id="studioStage">
+        <canvas class="studio-canvas" id="studioCanvas" width="960" height="720"></canvas>
+      </div>
+      <div class="audio-bar" id="studioAudioBar">
+        <button class="audio-play-btn" type="button" id="studioAudioPlayBtn" data-i18n="studioPlayAudio">▶ Play</button>
+        <div class="eq-bars" id="studioEqBars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="audio-name" id="studioAudioBarName"></span>
+      </div>
+      <div class="export-progress" id="studioExportProgress"><div class="export-progress-fill" id="studioExportFill"></div></div>
+      <div class="studio-actions">
+        <button class="studio-action-btn" type="button" id="studioDownloadPng" data-i18n="studioDownloadPng">⬇ Download PNG</button>
+        <button class="studio-action-btn secondary" type="button" id="studioExportVideo" data-i18n="studioExportVideo">🎬 Export Video</button>
+      </div>
+      <button class="mini-btn" type="button" id="studioReplayBtn" style="align-self:flex-start" data-i18n="studioReplay">▶ Replay Card Animation</button>
+      <p class="studio-note" data-i18n="studioNote">Everything runs privately inside your browser — photos &amp; audio are never uploaded to any server. Export Video records your animation + audio.</p>
+    </div>
+  </div>
+
+  <div class="templates-divider">
+    <div class="section-title" style="margin-bottom:0" data-i18n="templatesTitle">🎉 Ready-Made Festival Cards</div>
+    <span class="card-anim-badge" id="cardAnimBadge"></span>
+  </div>
   <div class="name-row" style="margin-bottom:16px;max-width:360px"><span class="name-icon">👤</span><input type="text" id="cardName" data-i18n-placeholder="cardNamePlaceholder" placeholder="Your name on the card" maxlength="30" oninput="renderCards()"/></div>
   <div class="cards-filter" id="cardsFilter"></div>
   <div class="card-grid" id="cardGrid"></div>
@@ -496,6 +676,23 @@ const I18N={
     cardsIntro:"Original digital greeting cards for every festival — generated in your browser, personalised with your name, free to download and share.",
     cardNamePlaceholder:"Your name on the card",downloadBtn:"⬇ Download",
     cardGreeting:(name)=>`Happy ${name}!`,
+    studioTitle:"✨ Photo, Quote & Audio Card Studio",
+    studioSub:"Upload your own photo, write a quote, attach your own audio, and tap any animation button to apply it live on the card.",
+    studioPhotoLabel:"📸 Your Photo (optional)",studioUploadPhoto:"📷 Upload Photo",studioRemove:"✕ Remove",
+    studioBgLabel:"🎨 Background Style",studioDimLabel:"🌗 Photo Dim",
+    studioQuoteLabel:"✍️ Your Quote / Wish",studioQuotePlaceholder:"Write your quote or festival wish here...",
+    studioAuthorLabel:"👤 Your Name",studioAuthorPlaceholder:"e.g. Adnan Fuzail",
+    studioTextColorLabel:"🖍 Text Color",
+    studioAudioLabel:"🎵 Add Your Audio (optional)",studioUploadAudio:"🎵 Upload Audio",
+    studioAnimLabel:"✨ Custom Animation (Click to Apply on Card)",
+    animSparkle:"✨ Sparkle",animConfetti:"🎊 Confetti",animGlow:"🪔 Glow",animSnow:"❄️ Snow",animHearts:"❤️ Hearts",animFireworks:"🔥 Fireworks",animNone:"🚫 None",
+    studioPlayAudio:"▶ Play",studioPauseAudio:"⏸ Pause",
+    studioDownloadPng:"⬇ Download PNG",studioExportVideo:"🎬 Export Video",studioExporting:"⏳ Recording...",
+    studioReplay:"▶ Replay Card Animation",
+    studioNote:"Everything runs privately inside your browser — photos & audio are never uploaded to any server. Export Video records your animation + audio.",
+    templatesTitle:"🎉 Ready-Made Festival Cards",
+    activeAnimPrefix:"Active card effect:",
+    studioDefaultQuote:"May this celebration bring light, love, and endless happiness into your life. ✨",
     linkTitle:"🔗 Custom Festival Link Generator",
     linkIntroHtml:`Generate a personalised greeting link to send to friends &amp; family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.`,
     statLinks:"Links Created",statFests:"Festivals",statShares:"Times Shared",
@@ -536,7 +733,13 @@ const I18N={
       linkReady:"✅ Your personalised link is ready!",
       sharedFrom:(from)=>`🎉 ${from} sent you a greeting!`,
       alsoToday:(list)=>`🎉 Also today: ${list}`,
-      langChanged:"🇬🇧 Language switched to English"
+      langChanged:"🇬🇧 Language switched to English",
+      animApplied:(label)=>`${label} animation applied!`,
+      photoLoaded:"✅ Photo added to card!",
+      audioLoaded:"🎵 Audio attached! Tap Play to preview.",
+      videoReady:"✅ Animated video downloaded!",
+      videoUnsupported:"⚠️ Video export isn't supported in this browser — try Chrome or Edge.",
+      videoFailed:"⚠️ Could not export video. Try PNG download instead."
     },
     locale:"en-IN"
   },
@@ -560,6 +763,23 @@ const I18N={
     cardsIntro:"प्रत्येक सणासाठी सुंदर डिजिटल शुभेच्छा कार्ड्स — तुमच्या नावासह, डाउनलोड आणि शेअर करण्यासाठी मोफत.",
     cardNamePlaceholder:"कार्डवर तुमचे नाव",downloadBtn:"⬇ डाउनलोड",
     cardGreeting:(name)=>`${name} च्या हार्दिक शुभेच्छा!`,
+    studioTitle:"✨ फोटो, कोट्स आणि ऑडिओ कार्ड स्टुडिओ",
+    studioSub:"तुमचा फोटो अपलोड करा, सुंदर संदेश लिहा, तुमच्याकडचा ऑडिओ जोडा आणि कोणत्याही अॅनिमेशन बटणावर क्लिक करून कार्डवर थेट लागू करा.",
+    studioPhotoLabel:"📸 तुमचा फोटो (ऐच्छिक)",studioUploadPhoto:"📷 फोटो अपलोड करा",studioRemove:"✕ काढा",
+    studioBgLabel:"🎨 पार्श्वभूमी रंग",studioDimLabel:"🌗 फोटो गडदपणा",
+    studioQuoteLabel:"✍️ तुमचा संदेश / कोट्स",studioQuotePlaceholder:"तुमचा कोट्स किंवा सणाच्या शुभेच्छा इथे लिहा...",
+    studioAuthorLabel:"👤 तुमचे नाव",studioAuthorPlaceholder:"उदा. Adnan Fuzail",
+    studioTextColorLabel:"🖍 मजकूर रंग",
+    studioAudioLabel:"🎵 तुमचा ऑडिओ जोडा (ऐच्छिक)",studioUploadAudio:"🎵 ऑडिओ अपलोड करा",
+    studioAnimLabel:"✨ कस्टम अॅनिमेशन (कार्डवर लागू करण्यासाठी क्लिक करा)",
+    animSparkle:"✨ चमक",animConfetti:"🎊 कॉन्फेटी",animGlow:"🪔 प्रकाश",animSnow:"❄️ बर्फवृष्टी",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फटाके",animNone:"🚫 नाही",
+    studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ थांबा",
+    studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 व्हिडिओ एक्सपोर्ट",studioExporting:"⏳ रेकॉर्डिंग...",
+    studioReplay:"▶ अॅनिमेशन पुन्हा पहा",
+    studioNote:"सर्व काही तुमच्या ब्राउझरमध्येच खाजगीरीत्या होते — फोटो आणि ऑडिओ कोणत्याही सर्व्हरवर अपलोड होत नाहीत. व्हिडिओ एक्सपोर्टमध्ये अॅनिमेशन आणि ऑडिओ दोन्ही सेव्ह होतात.",
+    templatesTitle:"🎉 तयार सण शुभेच्छा कार्ड्स",
+    activeAnimPrefix:"सक्रिय कार्ड अॅनिमेशन:",
+    studioDefaultQuote:"हा सण तुमच्या आयुष्यात आनंद, सुख, शांती आणि प्रेम घेऊन येवो. ✨",
     linkTitle:"🔗 कस्टम सण लिंक जनरेटर",
     linkIntroHtml:`मित्र आणि कुटुंबासाठी तुमच्या नावाने खास शुभेच्छा लिंक तयार करा. ते लिंक उघडल्यावर त्यांना <em>तुमचा</em> संदेश दिसेल. WhatsApp, Instagram किंवा ईमेलवर शेअर करा.`,
     statLinks:"तयार केलेल्या लिंक्स",statFests:"सण",statShares:"एकूण शेअर्स",
@@ -600,7 +820,13 @@ const I18N={
       linkReady:"✅ तुमची खास लिंक तयार आहे!",
       sharedFrom:(from)=>`🎉 ${from} यांनी तुम्हाला शुभेच्छा पाठवल्या आहेत!`,
       alsoToday:(list)=>`🎉 आज हेही आहे: ${list}`,
-      langChanged:"🇮🇳 भाषा मराठीमध्ये बदलली!"
+      langChanged:"🇮🇳 भाषा मराठीमध्ये बदलली!",
+      animApplied:(label)=>`${label} अॅनिमेशन लागू झाले!`,
+      photoLoaded:"✅ फोटो कार्डवर जोडला!",
+      audioLoaded:"🎵 ऑडिओ जोडला! ऐकण्यासाठी प्ले दाबा.",
+      videoReady:"✅ अॅनिमेटेड व्हिडिओ डाउनलोड झाला!",
+      videoUnsupported:"⚠️ या ब्राउझरमध्ये व्हिडिओ एक्सपोर्ट उपलब्ध नाही — Chrome किंवा Edge वापरा.",
+      videoFailed:"⚠️ व्हिडिओ एक्सपोर्ट करता आला नाही. PNG डाउनलोड करून पहा."
     },
     locale:"mr-IN",
     festNames:{
@@ -658,6 +884,23 @@ const I18N={
     cardsIntro:"हर त्योहार के लिए सुंदर डिजिटल ग्रीटिंग कार्ड्स — आपके नाम के साथ, डाउनलोड और शेयर करने के लिए बिल्कुल मुफ़्त।",
     cardNamePlaceholder:"कार्ड पर आपका नाम",downloadBtn:"⬇ डाउनलोड",
     cardGreeting:(name)=>`${name} की हार्दिक शुभकामनाएँ!`,
+    studioTitle:"✨ फोटो, कोट्स और ऑडियो कार्ड स्टूडियो",
+    studioSub:"अपनी फोटो अपलोड करें, प्यारा कोट्स लिखें, अपना ऑडियो जोड़ें और किसी भी एनीमेशन बटन पर क्लिक करके कार्ड पर लाइव लागू करें।",
+    studioPhotoLabel:"📸 आपकी फोटो (वैकल्पिक)",studioUploadPhoto:"📷 फोटो अपलोड करें",studioRemove:"✕ हटाएँ",
+    studioBgLabel:"🎨 बैकग्राउंड स्टाइल",studioDimLabel:"🌗 फोटो डिम",
+    studioQuoteLabel:"✍️ आपका कोट्स / संदेश",studioQuotePlaceholder:"अपना कोट्स या त्योहार की शुभकामना यहाँ लिखें...",
+    studioAuthorLabel:"👤 आपका नाम",studioAuthorPlaceholder:"जैसे Adnan Fuzail",
+    studioTextColorLabel:"🖍 टेक्स्ट रंग",
+    studioAudioLabel:"🎵 अपना ऑडियो जोड़ें (वैकल्पिक)",studioUploadAudio:"🎵 ऑडियो अपलोड करें",
+    studioAnimLabel:"✨ कस्टम एनीमेशन (कार्ड पर लगाने के लिए क्लिक करें)",
+    animSparkle:"✨ स्पार्कल",animConfetti:"🎊 कॉन्फ़ेटी",animGlow:"🪔 ग्लो",animSnow:"❄️ स्नो",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फ़ायरवर्क्स",animNone:"🚫 कोई नहीं",
+    studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ पॉज़",
+    studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 वीडियो एक्सपोर्ट",studioExporting:"⏳ रिकॉर्डिंग...",
+    studioReplay:"▶ एनीमेशन दोबारा चलाएँ",
+    studioNote:"सब कुछ आपके ब्राउज़र में ही सुरक्षित चलता है — फोटो और ऑडियो किसी सर्वर पर अपलोड नहीं होते। वीडियो एक्सपोर्ट में एनीमेशन और ऑडियो दोनों सेव होते हैं।",
+    templatesTitle:"🎉 तैयार त्योहार कार्ड्स",
+    activeAnimPrefix:"सक्रिय कार्ड एनीमेशन:",
+    studioDefaultQuote:"यह त्योहार आपके जीवन में खुशियाँ, प्रेम और सुख-समृद्धि लेकर आए। ✨",
     linkTitle:"🔗 कस्टम त्योहार लिंक जनरेटर",
     linkIntroHtml:`दोस्तों और परिवार को भेजने के लिए अपने नाम से खास शुभकामना लिंक बनाएँ। जब वे इसे खोलेंगे तो उन्हें <em>आपका</em> संदेश दिखेगा। WhatsApp, Instagram या ईमेल पर शेयर करें।`,
     statLinks:"बनाए गए लिंक",statFests:"त्योहार",statShares:"कुल शेयर",
@@ -698,7 +941,13 @@ const I18N={
       linkReady:"✅ आपका खास लिंक तैयार है!",
       sharedFrom:(from)=>`🎉 ${from} ने आपको शुभकामनाएँ भेजी हैं!`,
       alsoToday:(list)=>`🎉 आज यह भी है: ${list}`,
-      langChanged:"🇮🇳 भाषा हिंदी में बदल गई!"
+      langChanged:"🇮🇳 भाषा हिंदी में बदल गई!",
+      animApplied:(label)=>`${label} एनीमेशन लागू हुआ!`,
+      photoLoaded:"✅ फोटो कार्ड पर जुड़ गई!",
+      audioLoaded:"🎵 ऑडियो जुड़ गया! सुनने के लिए प्ले दबाएँ।",
+      videoReady:"✅ एनीमेटेड वीडियो डाउनलोड हो गया!",
+      videoUnsupported:"⚠️ इस ब्राउज़र में वीडियो एक्सपोर्ट उपलब्ध नहीं है — Chrome या Edge आज़माएँ।",
+      videoFailed:"⚠️ वीडियो एक्सपोर्ट नहीं हो सका। PNG डाउनलोड करें।"
     },
     locale:"hi-IN",
     festNames:{
@@ -780,6 +1029,7 @@ function applyLanguage(lang,notify=false){
   populateLinkFest();
   renderArticles(document.getElementById("historySearch").value);
   renderCards();
+  updateStudioLangUI();
   updateLinkStats();
   if(openArticleId&&document.getElementById("articleModal").classList.contains("open")){
     const a=articles.find(x=>x.id===openArticleId);
@@ -1031,7 +1281,7 @@ document.querySelectorAll(".nav-tab").forEach(btn=>{
     document.querySelectorAll(".section-page").forEach(p=>p.classList.remove("active"));
     document.getElementById("tab-"+tab).classList.add("active");
     if(tab==="history")renderArticles(document.getElementById("historySearch").value);
-    if(tab==="cards")renderCards();
+    if(tab==="cards"){renderCards();startStudioLoop()}else{stopStudioLoop()}
     if(tab==="link")updateLinkStats();
   });
 });
@@ -1250,8 +1500,431 @@ function closeModal(){
 document.getElementById("articleModal").addEventListener("click",e=>{if(e.target===document.getElementById("articleModal"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-/* ══ GREETING CARDS ══ */
-let activeCardFilter="All";
+/* ══ GREETING CARDS + PHOTO/QUOTE/AUDIO ANIMATED STUDIO ══ */
+let activeCardFilter="All",studioAnim="sparkle",studioBg="sunset",studioTextColor="#ffffff";
+let studioOverlay=0.45,studioPhotoImg=null,studioPhotoUrl=null,studioAudioUrl=null,studioAudioName="";
+let studioRafId=null,studioParticles=[],studioStartTime=performance.now(),studioExporting=false;
+let studioAudioCtx=null,studioAudioSource=null,studioAudioDest=null;
+
+const STUDIO_BGS={
+  sunset:["#2b0a3d","#ff5f57","#ff9d00"],
+  gold:["#120c00","#4d3300","#f5c518"],
+  royal:["#0e0028","#3b0764","#bf5fff"],
+  ocean:["#021526","#0c4a6e","#38bdf8"],
+  emerald:["#001a10","#065f46","#34d399"]
+};
+const ANIM_KEY_MAP={sparkle:"animSparkle",confetti:"animConfetti",glow:"animGlow",snow:"animSnow",hearts:"animHearts",fireworks:"animFireworks",none:"animNone"};
+const CARD_FX_EMOJI={sparkle:["✨","✦","⭐"],confetti:["🎊","🎉","●"],glow:["🪔","✨","🌟"],snow:["❄","❅","✦"],hearts:["❤️","💖","💕"],fireworks:["🎆","✨","💥"],none:[]};
+
+function initStudioParticles(mode){
+  const list=[];
+  const count=mode==="fireworks"?48:mode==="confetti"?45:mode==="snow"?38:mode==="hearts"?22:mode==="sparkle"?34:mode==="glow"?14:0;
+  for(let i=0;i<count;i++){
+    if(mode==="fireworks"){
+      const burst=i%3,angle=(Math.floor(i/3)/(count/3))*Math.PI*2;
+      list.push({burst,angle,speed:Math.random()*2.4+1.1,color:["#ff5f57","#ffd93d","#38bdf8","#c084fc","#34d399","#ff9ebb"][i%6],r:Math.random()*4+2.5});
+    }else{
+      list.push({
+        x:Math.random()*960,y:Math.random()*720,
+        vx:(Math.random()-0.5)*(mode==="snow"?0.7:1.2),
+        vy:mode==="hearts"?-(Math.random()*1.4+0.7):mode==="confetti"?(Math.random()*2.4+1.4):mode==="snow"?(Math.random()*1.3+0.5):mode==="glow"?-(Math.random()*0.4+0.2):(Math.random()-0.5)*0.4,
+        size:Math.random()*14+10,
+        phase:Math.random()*Math.PI*2,
+        rot:Math.random()*Math.PI*2,
+        vrot:(Math.random()-0.5)*0.08,
+        color:["#ff5f57","#ffd93d","#38bdf8","#c084fc","#34d399","#ff69b4","#f5c518"][i%7]
+      });
+    }
+  }
+  studioParticles=list;
+}
+
+function drawCoverImage(c,img,cw,ch,zoom=1){
+  const ir=img.width/img.height,cr=cw/ch;
+  let dw=cw,dh=ch;
+  if(ir>cr){dh=ch*zoom;dw=dh*ir}else{dw=cw*zoom;dh=dw/ir}
+  c.drawImage(img,(cw-dw)/2,(ch-dh)/2,dw,dh);
+}
+
+function wrapLines(c,text,maxWidth){
+  const paras=String(text||"").split(/\r?\n/);
+  const lines=[];
+  paras.forEach(p=>{
+    const words=p.split(/\s+/).filter(Boolean);
+    if(!words.length){lines.push("");return}
+    let line=words[0];
+    for(let i=1;i<words.length;i++){
+      const test=line+" "+words[i];
+      if(c.measureText(test).width>maxWidth){lines.push(line);line=words[i]}
+      else line=test;
+    }
+    lines.push(line);
+  });
+  return lines;
+}
+
+function drawStudioFrame(nowMs){
+  const canvas=document.getElementById("studioCanvas");if(!canvas)return;
+  const c=canvas.getContext("2d");const cw=960,ch=720;
+  const t=(nowMs-studioStartTime)/1000;
+  const audioEl=document.getElementById("studioAudio");
+  const isPlaying=audioEl&&!audioEl.paused&&!audioEl.ended;
+  const activeAnim=studioAnim;
+  const pal=STUDIO_BGS[studioBg]||STUDIO_BGS.sunset;
+
+  c.clearRect(0,0,cw,ch);
+  // 1. Photo or Gradient background with smooth Ken Burns zoom when animated
+  if(studioPhotoImg){
+    const zoom=activeAnim==="none"?1:1+0.035*(0.5+0.5*Math.sin(t*0.65));
+    drawCoverImage(c,studioPhotoImg,cw,ch,zoom);
+    c.fillStyle=`rgba(6,6,18,${studioOverlay})`;
+    c.fillRect(0,0,cw,ch);
+  }else{
+    const g=c.createLinearGradient(0,0,cw,ch);
+    g.addColorStop(0,pal[0]);g.addColorStop(0.55,pal[1]);g.addColorStop(1,pal[2]);
+    c.fillStyle=g;c.fillRect(0,0,cw,ch);
+    const rg=c.createRadialGradient(cw/2+Math.sin(t*0.5)*40,ch/2+Math.cos(t*0.4)*25,30,cw/2,ch/2,440);
+    rg.addColorStop(0,"rgba(255,255,255,0.16)");rg.addColorStop(1,"transparent");
+    c.fillStyle=rg;c.fillRect(0,0,cw,ch);
+  }
+
+  // 2. Soft vignette + glowing frame border
+  const vig=c.createRadialGradient(cw/2,ch/2,ch*0.25,cw/2,ch/2,cw*0.72);
+  vig.addColorStop(0,"transparent");vig.addColorStop(1,"rgba(0,0,0,0.48)");
+  c.fillStyle=vig;c.fillRect(0,0,cw,ch);
+
+  // 3. Particle animations
+  if(activeAnim==="sparkle"){
+    studioParticles.forEach(p=>{
+      const tw=0.25+0.75*(0.5+0.5*Math.sin(t*3.2+p.phase));
+      c.save();c.translate(p.x,p.y+Math.sin(t+p.phase)*6);c.globalAlpha=tw;
+      c.fillStyle=p.phase>3?"#ffffff":"#ffe066";
+      const r=p.size*0.55*(0.7+0.3*tw);
+      c.beginPath();c.moveTo(0,-r);c.lineTo(r*0.28,-r*0.28);c.lineTo(r,0);c.lineTo(r*0.28,r*0.28);c.lineTo(0,r);c.lineTo(-r*0.28,r*0.28);c.lineTo(-r,0);c.lineTo(-r*0.28,-r*0.28);c.closePath();c.fill();
+      c.restore();
+    });
+  }else if(activeAnim==="confetti"){
+    studioParticles.forEach(p=>{
+      p.y+=p.vy*2.2;p.x+=Math.sin(t*2+p.phase)*1.4;p.rot+=p.vrot;
+      if(p.y>ch+24){p.y=-24;p.x=Math.random()*cw}
+      c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.color;
+      c.fillRect(-p.size*0.4,-p.size*0.2,p.size*0.8,p.size*0.4);c.restore();
+    });
+  }else if(activeAnim==="snow"){
+    studioParticles.forEach(p=>{
+      p.y+=p.vy*1.8;p.x+=Math.sin(t*1.2+p.phase)*1.1;
+      if(p.y>ch+20){p.y=-20;p.x=Math.random()*cw}
+      c.save();c.globalAlpha=0.78;c.fillStyle="#ffffff";
+      c.beginPath();c.arc(p.x,p.y,p.size*0.26,0,Math.PI*2);c.fill();c.restore();
+    });
+  }else if(activeAnim==="hearts"){
+    studioParticles.forEach(p=>{
+      p.y+=p.vy*1.8;p.x+=Math.sin(t*1.8+p.phase)*1.5;
+      if(p.y<-30){p.y=ch+30;p.x=Math.random()*cw}
+      c.save();c.font=`${Math.round(p.size+10)}px sans-serif`;c.textAlign="center";c.globalAlpha=0.88;
+      c.fillText("❤️",p.x,p.y);c.restore();
+    });
+  }else if(activeAnim==="glow"){
+    const pulse=0.5+0.5*Math.sin(t*2.6);
+    const aura=c.createRadialGradient(cw/2,ch/2,80,cw/2,ch/2,440);
+    aura.addColorStop(0,`rgba(255,195,55,${0.12+pulse*0.18})`);aura.addColorStop(1,"transparent");
+    c.fillStyle=aura;c.fillRect(0,0,cw,ch);
+    studioParticles.forEach((p,idx)=>{
+      p.y+=p.vy*1.2;if(p.y<-40){p.y=ch+40;p.x=Math.random()*cw}
+      c.save();c.font=`${idx%2?26:34}px sans-serif`;c.textAlign="center";c.globalAlpha=0.65+0.3*pulse;
+      c.fillText(idx%2?"✨":"🪔",p.x+Math.sin(t+p.phase)*10,p.y);c.restore();
+    });
+  }else if(activeAnim==="fireworks"){
+    const centers=[[cw*0.24,ch*0.26],[cw*0.76,ch*0.28],[cw*0.5,ch*0.18]];
+    studioParticles.forEach(p=>{
+      const localT=(t*0.75+p.burst*0.33)%1;
+      const dist=localT*165*p.speed*0.45;
+      const cx=centers[p.burst][0],cy=centers[p.burst][1];
+      const px=cx+Math.cos(p.angle)*dist,py=cy+Math.sin(p.angle)*dist+localT*localT*42;
+      c.save();c.globalAlpha=Math.max(0,1-localT);c.fillStyle=p.color;
+      c.shadowColor=p.color;c.shadowBlur=14;
+      c.beginPath();c.arc(px,py,p.r,0,Math.PI*2);c.fill();c.restore();
+    });
+  }
+
+  // 4. Quote & Author text (subtle float when animated)
+  const quoteInput=(document.getElementById("studioQuote")?.value||"").trim();
+  const quoteText=quoteInput||tr().studioDefaultQuote;
+  const author=(document.getElementById("studioAuthor")?.value||"").trim();
+  const floatY=activeAnim==="none"?0:Math.sin(t*1.6)*4;
+  const fontSize=quoteText.length>150?32:quoteText.length>95?38:quoteText.length>50?44:52;
+
+  c.save();
+  c.textAlign="center";c.textBaseline="middle";
+  c.font=`700 ${fontSize}px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif`;
+  const lines=wrapLines(c,quoteText,cw-160).slice(0,6);
+  const lineH=fontSize*1.32;
+  const blockH=lines.length*lineH;
+  const startY=ch/2-blockH/2+(author?-18:0)+floatY;
+
+  // Decorative quote mark
+  c.fillStyle=studioTextColor;c.globalAlpha=0.3;
+  c.font="700 84px Georgia,serif";
+  c.fillText("“",cw/2,Math.max(88,startY-52));
+  c.globalAlpha=1;
+
+  c.font=`700 ${fontSize}px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif`;
+  c.shadowColor="rgba(0,0,0,0.72)";c.shadowBlur=18;c.shadowOffsetY=3;
+  c.fillStyle=studioTextColor;
+  lines.forEach((ln,i)=>c.fillText(ln,cw/2,startY+i*lineH+lineH/2));
+
+  if(author){
+    c.font="600 28px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";
+    c.fillStyle="rgba(255,255,255,0.9)";
+    c.fillText(`— ${author}`,cw/2,startY+blockH+44,cw-140);
+  }
+  c.restore();
+
+  // 5. Audio visualizer bars inside the card while audio plays
+  if(isPlaying||studioExporting&&studioAudioUrl){
+    const barCount=14,bw=8,gap=6,totalW=barCount*(bw+gap)-gap,sx=(cw-totalW)/2,by=ch-44;
+    c.save();
+    for(let i=0;i<barCount;i++){
+      const bh=8+Math.abs(Math.sin(t*7.5+i*0.65))*22;
+      c.fillStyle=studioTextColor;c.globalAlpha=0.72;
+      c.fillRect(sx+i*(bw+gap),by-bh,bw,bh);
+    }
+    c.restore();
+  }
+
+  // 6. Border + subtle brand mark
+  c.save();
+  c.strokeStyle=activeAnim==="glow"?"rgba(255,200,70,0.85)":"rgba(255,255,255,0.32)";
+  c.lineWidth=6;c.strokeRect(20,20,cw-40,ch-40);
+  c.font="600 18px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.55)";
+  c.textAlign="right";c.fillText("FestivCount",cw-36,ch-32);
+  c.restore();
+}
+
+function studioLoop(now){
+  const tabCards=document.getElementById("tab-cards");
+  if(!studioExporting&&(!tabCards||!tabCards.classList.contains("active"))){studioRafId=null;return}
+  drawStudioFrame(now);
+  studioRafId=requestAnimationFrame(studioLoop);
+}
+function startStudioLoop(){
+  if(studioRafId!==null)return;
+  if(!studioParticles.length)initStudioParticles(studioAnim);
+  studioRafId=requestAnimationFrame(studioLoop);
+}
+function stopStudioLoop(){
+  if(studioRafId!==null){cancelAnimationFrame(studioRafId);studioRafId=null}
+}
+
+function updateStudioLangUI(){
+  const d=tr();
+  const playBtn=document.getElementById("studioAudioPlayBtn");
+  const audioEl=document.getElementById("studioAudio");
+  if(playBtn&&audioEl)playBtn.textContent=audioEl.paused?d.studioPlayAudio:d.studioPauseAudio;
+  const badge=document.getElementById("cardAnimBadge");
+  if(badge){
+    const label=d[ANIM_KEY_MAP[studioAnim]]||studioAnim;
+    badge.textContent=`${d.activeAnimPrefix} ${label}`;
+  }
+}
+
+function setStudioAnimation(mode,notify=true){
+  studioAnim=ANIM_KEY_MAP[mode]?mode:"sparkle";
+  initStudioParticles(studioAnim);
+  studioStartTime=performance.now();
+  document.querySelectorAll("#studioAnimBtns .anim-btn").forEach(b=>b.classList.toggle("active",b.dataset.anim===studioAnim));
+  const stage=document.getElementById("studioStage");
+  if(stage){
+    stage.className=`studio-stage anim-${studioAnim}`;
+    void stage.offsetWidth;
+    stage.classList.add("reveal");
+  }
+  updateStudioLangUI();
+  renderCards();
+  drawStudioFrame(performance.now());
+  startStudioLoop();
+  if(notify)showToast(tr().toasts.animApplied(tr()[ANIM_KEY_MAP[studioAnim]]||studioAnim));
+}
+
+// Wire up Studio controls
+document.getElementById("studioAnimBtns").addEventListener("click",e=>{
+  const btn=e.target.closest(".anim-btn");if(!btn||!btn.dataset.anim)return;
+  setStudioAnimation(btn.dataset.anim,true);
+});
+document.getElementById("studioBgSwatches").addEventListener("click",e=>{
+  const sw=e.target.closest("[data-bg]");if(!sw)return;
+  studioBg=sw.dataset.bg;
+  document.querySelectorAll("#studioBgSwatches .bg-swatch").forEach(x=>x.classList.toggle("active",x===sw));
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioColorSwatches").addEventListener("click",e=>{
+  const sw=e.target.closest("[data-tcolor]");if(!sw)return;
+  studioTextColor=sw.dataset.tcolor;
+  document.querySelectorAll("#studioColorSwatches .bg-swatch").forEach(x=>x.classList.toggle("active",x===sw));
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioOverlay").addEventListener("input",e=>{
+  studioOverlay=Number(e.target.value)/100;drawStudioFrame(performance.now());
+});
+document.getElementById("studioQuote").addEventListener("input",()=>drawStudioFrame(performance.now()));
+document.getElementById("studioAuthor").addEventListener("input",()=>drawStudioFrame(performance.now()));
+
+document.getElementById("studioPhotoInput").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
+  const url=URL.createObjectURL(file);studioPhotoUrl=url;
+  const img=new Image();
+  img.onload=()=>{
+    studioPhotoImg=img;
+    document.getElementById("studioPhotoName").textContent=file.name;
+    document.getElementById("studioRemovePhoto").style.display="inline-block";
+    drawStudioFrame(performance.now());
+    showToast(tr().toasts.photoLoaded);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);studioPhotoUrl=null;showToast(tr().toasts.videoFailed)};
+  img.src=url;
+});
+document.getElementById("studioRemovePhoto").addEventListener("click",()=>{
+  if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
+  studioPhotoUrl=null;studioPhotoImg=null;
+  document.getElementById("studioPhotoInput").value="";
+  document.getElementById("studioPhotoName").textContent="";
+  document.getElementById("studioRemovePhoto").style.display="none";
+  drawStudioFrame(performance.now());
+});
+
+document.getElementById("studioAudioInput").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(studioAudioUrl)URL.revokeObjectURL(studioAudioUrl);
+  studioAudioUrl=URL.createObjectURL(file);studioAudioName=file.name;
+  const audioEl=document.getElementById("studioAudio");
+  audioEl.src=studioAudioUrl;audioEl.load();
+  document.getElementById("studioAudioName").textContent=file.name;
+  document.getElementById("studioAudioBarName").textContent=file.name;
+  document.getElementById("studioRemoveAudio").style.display="inline-block";
+  document.getElementById("studioAudioBar").classList.add("show");
+  updateStudioLangUI();
+  showToast(tr().toasts.audioLoaded);
+});
+document.getElementById("studioRemoveAudio").addEventListener("click",()=>{
+  const audioEl=document.getElementById("studioAudio");
+  audioEl.pause();audioEl.removeAttribute("src");audioEl.load();
+  if(studioAudioUrl)URL.revokeObjectURL(studioAudioUrl);
+  studioAudioUrl=null;studioAudioName="";
+  document.getElementById("studioAudioInput").value="";
+  document.getElementById("studioAudioName").textContent="";
+  document.getElementById("studioRemoveAudio").style.display="none";
+  document.getElementById("studioAudioBar").classList.remove("show");
+  document.getElementById("studioEqBars").classList.remove("playing");
+  updateStudioLangUI();
+});
+document.getElementById("studioAudioPlayBtn").addEventListener("click",()=>{
+  const audioEl=document.getElementById("studioAudio");if(!studioAudioUrl)return;
+  if(audioEl.paused){
+    audioEl.play().then(()=>{document.getElementById("studioEqBars").classList.add("playing");updateStudioLangUI()}).catch(()=>{});
+  }else{
+    audioEl.pause();document.getElementById("studioEqBars").classList.remove("playing");updateStudioLangUI();
+  }
+});
+document.getElementById("studioAudio").addEventListener("ended",()=>{
+  document.getElementById("studioEqBars").classList.remove("playing");updateStudioLangUI();
+});
+document.getElementById("studioReplayBtn").addEventListener("click",()=>{
+  const stage=document.getElementById("studioStage");
+  studioStartTime=performance.now();
+  if(stage){stage.classList.remove("reveal");void stage.offsetWidth;stage.classList.add("reveal")}
+  const audioEl=document.getElementById("studioAudio");
+  if(studioAudioUrl&&audioEl){audioEl.currentTime=0;audioEl.play().then(()=>{document.getElementById("studioEqBars").classList.add("playing");updateStudioLangUI()}).catch(()=>{})}
+  startStudioLoop();
+});
+
+document.getElementById("studioDownloadPng").addEventListener("click",()=>{
+  const canvas=document.getElementById("studioCanvas");if(!canvas)return;
+  drawStudioFrame(performance.now());
+  const a=document.createElement("a");
+  a.download="FestivCount-custom-card.png";
+  a.href=canvas.toDataURL("image/png");
+  a.click();showToast(tr().toasts.cardDownloaded);trackShare();
+});
+
+document.getElementById("studioExportVideo").addEventListener("click",async()=>{
+  if(studioExporting)return;
+  const canvas=document.getElementById("studioCanvas");
+  const btn=document.getElementById("studioExportVideo");
+  const prog=document.getElementById("studioExportProgress");
+  const fill=document.getElementById("studioExportFill");
+  if(!canvas||typeof canvas.captureStream!=="function"||typeof MediaRecorder==="undefined"){
+    showToast(tr().toasts.videoUnsupported);return;
+  }
+  const mimeCandidates=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+  const mimeType=mimeCandidates.find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
+  try{
+    studioExporting=true;btn.disabled=true;btn.textContent=tr().studioExporting;
+    prog.classList.add("show");fill.style.width="0%";
+    const videoStream=canvas.captureStream(30);
+    const audioEl=document.getElementById("studioAudio");
+    const tracks=[...videoStream.getVideoTracks()];
+    let durationMs=6000;
+    if(studioAudioUrl&&audioEl){
+      if(audioEl.duration&&isFinite(audioEl.duration))durationMs=Math.min(15000,Math.max(4000,Math.round(audioEl.duration*1000)));
+      try{
+        if(!studioAudioCtx){
+          const AC=window.AudioContext||window.webkitAudioContext;
+          studioAudioCtx=new AC();
+          studioAudioSource=studioAudioCtx.createMediaElementSource(audioEl);
+          studioAudioDest=studioAudioCtx.createMediaStreamDestination();
+          studioAudioSource.connect(studioAudioDest);
+          studioAudioSource.connect(studioAudioCtx.destination);
+        }
+        if(studioAudioCtx.state==="suspended")await studioAudioCtx.resume();
+        tracks.push(...studioAudioDest.stream.getAudioTracks());
+        audioEl.currentTime=0;await audioEl.play();
+        document.getElementById("studioEqBars").classList.add("playing");updateStudioLangUI();
+      }catch(ae){}
+    }
+    const stream=new MediaStream(tracks);
+    const recorder=mimeType?new MediaRecorder(stream,{mimeType}):new MediaRecorder(stream);
+    const chunks=[];
+    recorder.ondataavailable=ev=>{if(ev.data&&ev.data.size>0)chunks.push(ev.data)};
+    const done=new Promise(res=>{recorder.onstop=res});
+    studioStartTime=performance.now();
+    startStudioLoop();
+    recorder.start();
+    const recStart=Date.now();
+    const progTimer=setInterval(()=>{
+      const pct=Math.min(100,Math.round(((Date.now()-recStart)/durationMs)*100));
+      fill.style.width=pct+"%";
+    },100);
+    await new Promise(r=>setTimeout(r,durationMs));
+    clearInterval(progTimer);
+    recorder.stop();
+    await done;
+    if(studioAudioUrl&&audioEl){audioEl.pause();document.getElementById("studioEqBars").classList.remove("playing");updateStudioLangUI()}
+    const ext=recorder.mimeType&&recorder.mimeType.includes("mp4")?"mp4":"webm";
+    const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=`FestivCount-animated-card.${ext}`;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    showToast(tr().toasts.videoReady);trackShare();
+  }catch(e){
+    showToast(tr().toasts.videoFailed);
+  }finally{
+    studioExporting=false;btn.disabled=false;btn.textContent=tr().studioExportVideo;
+    prog.classList.remove("show");fill.style.width="0%";
+  }
+});
+
+function buildCardFxHtml(mode){
+  const emojis=CARD_FX_EMOJI[mode]||[];
+  if(!emojis.length)return"";
+  let out="";
+  for(let i=0;i<8;i++){
+    const left=8+((i*13)%84),delay=(i*0.42).toFixed(2),dur=(2.6+(i%3)*0.7).toFixed(2);
+    out+=`<span class="gc-fx-item" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s">${emojis[i%emojis.length]}</span>`;
+  }
+  return`<div class="gc-fx-layer" aria-hidden="true">${out}</div>`;
+}
+
 function renderCards(){
   const d=tr();
   const filterEl=document.getElementById("cardsFilter");
@@ -1259,12 +1932,15 @@ function renderCards(){
   filterEl.innerHTML=cats.map(c=>`<button class="tab ${c===activeCardFilter?"active":""}" type="button" data-card-cat="${escapeHtml(c)}">${escapeHtml(c==="All"?d.catAll:cardLabel(c))}</button>`).join("");
   const name=document.getElementById("cardName").value.trim()||"Your Name";
   const list=activeCardFilter==="All"?cardTemplates:cardTemplates.filter(c=>c.name===activeCardFilter);
+  const animCls=studioAnim&&studioAnim!=="none"?`anim-${studioAnim} card-pulse`:"";
   document.getElementById("cardGrid").innerHTML=list.map((t,i)=>`
-    <div class="greeting-card" style="border-color:${escapeHtml(t.accent)}">
+    <div class="greeting-card greeting-card-fx ${animCls}" style="border-color:${escapeHtml(t.accent)}">
       <canvas class="gc-canvas" id="gc-${i}" width="480" height="360"></canvas>
+      ${buildCardFxHtml(studioAnim)}
       <div class="gc-footer"><span class="gc-name">${escapeHtml(cardLabel(t.name))}</span><button class="gc-dl" type="button" data-card-idx="${i}" data-card-name="${escapeHtml(t.name)}">${escapeHtml(d.downloadBtn)}</button></div>
     </div>`).join("");
   list.forEach((t,i)=>drawCard(i,t,name));
+  updateStudioLangUI();
 }
 document.getElementById("cardsFilter").addEventListener("click",e=>{
   const btn=e.target.closest("[data-card-cat]");if(btn){activeCardFilter=btn.dataset.cardCat;renderCards()}
