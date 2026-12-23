@@ -211,13 +211,29 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 .anim-btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
 .anim-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));border-color:transparent;color:#fff;box-shadow:0 4px 16px var(--glow)}
 .studio-preview-col{display:flex;flex-direction:column;gap:12px}
-.studio-stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:#0b0b18;box-shadow:0 16px 40px rgba(0,0,0,0.38);aspect-ratio:4/3;transition:border-color 0.3s,box-shadow 0.3s}
+.studio-stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:#0b0b18;box-shadow:0 16px 40px rgba(0,0,0,0.38);aspect-ratio:4/3;max-height:520px;margin:0 auto;width:100%;transition:border-color 0.3s,box-shadow 0.3s}
+.studio-stage.ratio-1x1{aspect-ratio:1/1;max-width:460px}
+.studio-stage.ratio-9x16{aspect-ratio:9/16;max-width:300px}
 .studio-stage.anim-glow,.greeting-card.anim-glow{animation:cardGlowPulse 2.2s ease-in-out infinite}
 .studio-stage.anim-sparkle,.greeting-card.anim-sparkle{border-color:rgba(245,197,24,0.65);box-shadow:0 12px 36px rgba(245,197,24,0.22)}
 .studio-stage.anim-confetti,.greeting-card.anim-confetti{border-color:rgba(255,95,87,0.65)}
 .studio-stage.anim-hearts,.greeting-card.anim-hearts{border-color:rgba(255,105,180,0.65);box-shadow:0 12px 36px rgba(255,20,147,0.2)}
 .studio-stage.anim-snow,.greeting-card.anim-snow{border-color:rgba(125,211,252,0.65);box-shadow:0 12px 36px rgba(56,189,248,0.2)}
 .studio-stage.anim-fireworks,.greeting-card.anim-fireworks{border-color:rgba(251,146,60,0.75);box-shadow:0 12px 36px rgba(251,146,60,0.24)}
+.studio-stage.anim-petals,.greeting-card.anim-petals{border-color:rgba(244,114,182,0.7);box-shadow:0 12px 36px rgba(244,114,182,0.22)}
+.studio-stage.anim-bubbles,.greeting-card.anim-bubbles{border-color:rgba(56,189,248,0.7);box-shadow:0 12px 36px rgba(125,211,252,0.24)}
+.studio-stage.anim-shooting,.greeting-card.anim-shooting{border-color:rgba(192,132,252,0.75);box-shadow:0 12px 36px rgba(192,132,252,0.26)}
+.studio-stage.anim-aurora,.greeting-card.anim-aurora{border-color:rgba(52,211,153,0.75);box-shadow:0 12px 38px rgba(52,211,153,0.25)}
+.studio-select{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--select-text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.78rem;outline:none;cursor:pointer}
+.studio-select:focus{border-color:var(--accent)}
+.preset-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.preset-chip{padding:4px 9px;border-radius:50px;border:1px solid var(--border);background:var(--surface-solid);color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.preset-chip:hover{border-color:var(--accent);color:var(--accent)}
+.emoji-row{display:flex;gap:5px;flex-wrap:wrap}
+.emoji-chip{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text);font-size:0.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s}
+.emoji-chip:hover,.emoji-chip.active{border-color:var(--accent);background:var(--glow);transform:scale(1.08)}
+.greeting-live-banner{display:none;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--glow);color:var(--text);font-size:0.84rem;line-height:1.45}
+.greeting-live-banner.show{display:block;animation:pageReveal 0.3s ease both}
 .studio-stage.reveal{animation:cardReveal 0.65s cubic-bezier(0.22,1.2,0.36,1) both}
 .studio-canvas{display:block;width:100%;height:100%}
 .audio-bar{display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border)}
@@ -430,6 +446,7 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
       </div>
     </div>
     <div class="name-row"><span class="name-icon">👤</span><input type="text" id="userName" data-i18n-placeholder="namePlaceholder" placeholder="Your name — personalises every message" maxlength="40"/></div>
+    <div class="greeting-live-banner" id="greetingLiveBanner" aria-live="polite"></div>
     <textarea id="customMsg" data-i18n-placeholder="msgPlaceholder" placeholder="Your festival message will appear here..."></textarea>
     <div class="char-count" id="charCount">0 / 280</div>
     <button class="share-main" type="button" data-i18n="shareBtn" onclick="shareMessage()">📤 Share Greeting</button>
@@ -503,6 +520,8 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
             <button type="button" class="bg-swatch" data-bg="royal" aria-label="Royal gradient" style="background:linear-gradient(135deg,#140033,#bf5fff)"></button>
             <button type="button" class="bg-swatch" data-bg="ocean" aria-label="Ocean gradient" style="background:linear-gradient(135deg,#021526,#38bdf8)"></button>
             <button type="button" class="bg-swatch" data-bg="emerald" aria-label="Emerald gradient" style="background:linear-gradient(135deg,#001a10,#34d399)"></button>
+            <button type="button" class="bg-swatch" data-bg="rose" aria-label="Rose gradient" style="background:linear-gradient(135deg,#2d001e,#f472b6)"></button>
+            <button type="button" class="bg-swatch" data-bg="festive" aria-label="Festive saffron gradient" style="background:linear-gradient(135deg,#2a0800,#fb923c)"></button>
           </div>
         </div>
         <div>
@@ -514,6 +533,13 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
       <div>
         <label class="studio-label" for="studioQuote" data-i18n="studioQuoteLabel">✍️ Your Quote / Wish</label>
         <textarea class="studio-textarea" id="studioQuote" data-i18n-placeholder="studioQuotePlaceholder" placeholder="Write your quote or festival wish here..." maxlength="220"></textarea>
+        <div class="preset-row" id="studioQuotePresets">
+          <button type="button" class="preset-chip" data-preset="festival" data-i18n="presetFestival">🎉 Festival</button>
+          <button type="button" class="preset-chip" data-preset="birthday" data-i18n="presetBirthday">🎂 Birthday</button>
+          <button type="button" class="preset-chip" data-preset="love" data-i18n="presetLove">❤️ Love</button>
+          <button type="button" class="preset-chip" data-preset="thanks" data-i18n="presetThanks">🙏 Thank You</button>
+          <button type="button" class="preset-chip" data-preset="blessing" data-i18n="presetBlessing">✨ Blessing</button>
+        </div>
       </div>
 
       <div class="studio-inline">
@@ -528,7 +554,54 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
             <button type="button" class="bg-swatch" data-tcolor="#ffe066" aria-label="Gold text" style="background:#ffe066"></button>
             <button type="button" class="bg-swatch" data-tcolor="#ff9ebb" aria-label="Pink text" style="background:#ff9ebb"></button>
             <button type="button" class="bg-swatch" data-tcolor="#7dd3fc" aria-label="Sky text" style="background:#7dd3fc"></button>
+            <button type="button" class="bg-swatch" data-tcolor="#6ee7b7" aria-label="Mint text" style="background:#6ee7b7"></button>
+            <button type="button" class="bg-swatch" data-tcolor="#fdba74" aria-label="Saffron text" style="background:#fdba74"></button>
           </div>
+        </div>
+      </div>
+
+      <div class="studio-inline">
+        <div>
+          <label class="studio-label" for="studioRatio" data-i18n="studioSizeLabel">📐 Card Size</label>
+          <select class="studio-select" id="studioRatio">
+            <option value="4x3">🖼 Landscape (4:3)</option>
+            <option value="1x1">⬜ Square (1:1)</option>
+            <option value="9x16">📱 Story / Status (9:16)</option>
+          </select>
+        </div>
+        <div>
+          <label class="studio-label" for="studioFont" data-i18n="studioFontLabel">🔤 Font Style</label>
+          <select class="studio-select" id="studioFont">
+            <option value="modern">Modern</option>
+            <option value="serif">Classic Serif</option>
+            <option value="display">Display Bold</option>
+            <option value="playful">Playful</option>
+          </select>
+        </div>
+        <div>
+          <label class="studio-label" for="studioBorder" data-i18n="studioBorderLabel">🖼 Frame</label>
+          <select class="studio-select" id="studioBorder">
+            <option value="simple">Simple</option>
+            <option value="double">Double Gold</option>
+            <option value="neon">Neon Glow</option>
+            <option value="none">None</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <span class="studio-label" data-i18n="studioEmojiLabel">🎭 Card Emoji Stamp</span>
+        <div class="emoji-row" id="studioEmojiBtns">
+          <button type="button" class="emoji-chip active" data-emoji="" aria-label="No emoji">✕</button>
+          <button type="button" class="emoji-chip" data-emoji="🪔">🪔</button>
+          <button type="button" class="emoji-chip" data-emoji="🎉">🎉</button>
+          <button type="button" class="emoji-chip" data-emoji="🌈">🌈</button>
+          <button type="button" class="emoji-chip" data-emoji="🌙">🌙</button>
+          <button type="button" class="emoji-chip" data-emoji="🎄">🎄</button>
+          <button type="button" class="emoji-chip" data-emoji="❤️">❤️</button>
+          <button type="button" class="emoji-chip" data-emoji="🎂">🎂</button>
+          <button type="button" class="emoji-chip" data-emoji="🙏">🙏</button>
+          <button type="button" class="emoji-chip" data-emoji="✨">✨</button>
         </div>
       </div>
 
@@ -554,6 +627,10 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
           <button type="button" class="anim-btn" data-anim="snow" data-i18n="animSnow">❄️ Snow</button>
           <button type="button" class="anim-btn" data-anim="hearts" data-i18n="animHearts">❤️ Hearts</button>
           <button type="button" class="anim-btn" data-anim="fireworks" data-i18n="animFireworks">🔥 Fireworks</button>
+          <button type="button" class="anim-btn" data-anim="petals" data-i18n="animPetals">🌸 Petals</button>
+          <button type="button" class="anim-btn" data-anim="bubbles" data-i18n="animBubbles">🫧 Bubbles</button>
+          <button type="button" class="anim-btn" data-anim="shooting" data-i18n="animShooting">🌠 Shooting Stars</button>
+          <button type="button" class="anim-btn" data-anim="aurora" data-i18n="animAurora">🌈 Aurora</button>
           <button type="button" class="anim-btn" data-anim="none" data-i18n="animNone">🚫 None</button>
         </div>
       </div>
@@ -685,7 +762,20 @@ const I18N={
     studioTextColorLabel:"🖍 Text Color",
     studioAudioLabel:"🎵 Add Your Audio (optional)",studioUploadAudio:"🎵 Upload Audio",
     studioAnimLabel:"✨ Custom Animation (Click to Apply on Card)",
-    animSparkle:"✨ Sparkle",animConfetti:"🎊 Confetti",animGlow:"🪔 Glow",animSnow:"❄️ Snow",animHearts:"❤️ Hearts",animFireworks:"🔥 Fireworks",animNone:"🚫 None",
+    animSparkle:"✨ Sparkle",animConfetti:"🎊 Confetti",animGlow:"🪔 Glow",animSnow:"❄️ Snow",animHearts:"❤️ Hearts",animFireworks:"🔥 Fireworks",animPetals:"🌸 Petals",animBubbles:"🫧 Bubbles",animShooting:"🌠 Shooting Stars",animAurora:"🌈 Aurora",animNone:"🚫 None",
+    studioSizeLabel:"📐 Card Size",studioFontLabel:"🔤 Font Style",studioBorderLabel:"🖼 Frame",studioEmojiLabel:"🎭 Card Emoji Stamp",
+    presetFestival:"🎉 Festival",presetBirthday:"🎂 Birthday",presetLove:"❤️ Love",presetThanks:"🙏 Thank You",presetBlessing:"✨ Blessing",
+    ratioOpts:{"4x3":"🖼 Landscape (4:3)","1x1":"⬜ Square (1:1)","9x16":"📱 Story / Status (9:16)"},
+    fontOpts:{modern:"Modern",serif:"Classic Serif",display:"Display Bold",playful:"Playful"},
+    borderOpts:{simple:"Simple",double:"Double Gold",neon:"Neon Glow",none:"None"},
+    quotePresets:{
+      festival:"Wishing you joy, peace, and prosperity on this joyous festival! May every moment shine bright. 🎉✨",
+      birthday:"Happy Birthday! May your year ahead be filled with laughter, good health, and dreams coming true. 🎂🎈",
+      love:"Sending you endless love, warmth, and smiles today and always. You mean the world! ❤️✨",
+      thanks:"Thank you so much for your kindness, support, and wonderful memories. Forever grateful! 🙏💛",
+      blessing:"May blessings of happiness, success, and good health always surround you and your family. ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 Personalised greeting ready from ${name}!`,
     studioPlayAudio:"▶ Play",studioPauseAudio:"⏸ Pause",
     studioDownloadPng:"⬇ Download PNG",studioExportVideo:"🎬 Export Video",studioExporting:"⏳ Recording...",
     studioReplay:"▶ Replay Card Animation",
@@ -772,7 +862,20 @@ const I18N={
     studioTextColorLabel:"🖍 मजकूर रंग",
     studioAudioLabel:"🎵 तुमचा ऑडिओ जोडा (ऐच्छिक)",studioUploadAudio:"🎵 ऑडिओ अपलोड करा",
     studioAnimLabel:"✨ कस्टम अॅनिमेशन (कार्डवर लागू करण्यासाठी क्लिक करा)",
-    animSparkle:"✨ चमक",animConfetti:"🎊 कॉन्फेटी",animGlow:"🪔 प्रकाश",animSnow:"❄️ बर्फवृष्टी",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फटाके",animNone:"🚫 नाही",
+    animSparkle:"✨ चमक",animConfetti:"🎊 कॉन्फेटी",animGlow:"🪔 प्रकाश",animSnow:"❄️ बर्फवृष्टी",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फटाके",animPetals:"🌸 पाकळ्या",animBubbles:"🫧 बुडबुडे",animShooting:"🌠 उल्का तारे",animAurora:"🌈 अरोरा",animNone:"🚫 नाही",
+    studioSizeLabel:"📐 कार्ड आकार",studioFontLabel:"🔤 फॉन्ट स्टाइल",studioBorderLabel:"🖼 फ्रेम",studioEmojiLabel:"🎭 कार्ड इमोजी",
+    presetFestival:"🎉 सण",presetBirthday:"🎂 वाढदिवस",presetLove:"❤️ प्रेम",presetThanks:"🙏 धन्यवाद",presetBlessing:"✨ आशीर्वाद",
+    ratioOpts:{"4x3":"🖼 लँडस्केप (4:3)","1x1":"⬜ चौरस (1:1)","9x16":"📱 स्टोरी / स्टेटस (9:16)"},
+    fontOpts:{modern:"आधुनिक",serif:"क्लासिक",display:"ठळक डिस्प्ले",playful:"खेळकर"},
+    borderOpts:{simple:"साधी",double:"डबल गोल्ड",neon:"निऑन ग्लो",none:"नाही"},
+    quotePresets:{
+      festival:"या आनंदी सणाच्या तुम्हाला आणि तुमच्या परिवाराला मनःपूर्वक शुभेच्छा! प्रत्येक क्षण उजळून निघो. 🎉✨",
+      birthday:"वाढदिवसाच्या हार्दिक शुभेच्छा! हे वर्ष आनंद, आरोग्य आणि यशाचे जावो. 🎂🎈",
+      love:"तुम्हाला सदैव प्रेम, आनंद आणि हास्य लाभो हीच सदिच्छा! ❤️✨",
+      thanks:"तुमच्या प्रेम, साथ आणि सुंदर आठवणींसाठी मनापासून धन्यवाद! 🙏💛",
+      blessing:"तुम्हाला आणि तुमच्या परिवाराला सुख, शांती आणि उत्तम आरोग्य सदैव लाभो. ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 ${name} यांच्या नावाने संदेश तयार आहे!`,
     studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ थांबा",
     studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 व्हिडिओ एक्सपोर्ट",studioExporting:"⏳ रेकॉर्डिंग...",
     studioReplay:"▶ अॅनिमेशन पुन्हा पहा",
@@ -893,7 +996,20 @@ const I18N={
     studioTextColorLabel:"🖍 टेक्स्ट रंग",
     studioAudioLabel:"🎵 अपना ऑडियो जोड़ें (वैकल्पिक)",studioUploadAudio:"🎵 ऑडियो अपलोड करें",
     studioAnimLabel:"✨ कस्टम एनीमेशन (कार्ड पर लगाने के लिए क्लिक करें)",
-    animSparkle:"✨ स्पार्कल",animConfetti:"🎊 कॉन्फ़ेटी",animGlow:"🪔 ग्लो",animSnow:"❄️ स्नो",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फ़ायरवर्क्स",animNone:"🚫 कोई नहीं",
+    animSparkle:"✨ स्पार्कल",animConfetti:"🎊 कॉन्फ़ेटी",animGlow:"🪔 ग्लो",animSnow:"❄️ स्नो",animHearts:"❤️ हार्ट्स",animFireworks:"🔥 फ़ायरवर्क्स",animPetals:"🌸 पंखुड़ियाँ",animBubbles:"🫧 बबल्स",animShooting:"🌠 टूटते तारे",animAurora:"🌈 ऑरोरा",animNone:"🚫 कोई नहीं",
+    studioSizeLabel:"📐 कार्ड साइज",studioFontLabel:"🔤 फ़ॉन्ट स्टाइल",studioBorderLabel:"🖼 फ़्रेम",studioEmojiLabel:"🎭 कार्ड इमोजी",
+    presetFestival:"🎉 त्योहार",presetBirthday:"🎂 जन्मदिन",presetLove:"❤️ प्यार",presetThanks:"🙏 धन्यवाद",presetBlessing:"✨ आशीर्वाद",
+    ratioOpts:{"4x3":"🖼 लैंडस्केप (4:3)","1x1":"⬜ स्क्वायर (1:1)","9x16":"📱 स्टोरी / स्टेटस (9:16)"},
+    fontOpts:{modern:"मॉडर्न",serif:"क्लासिक",display:"बोल्ड डिस्प्ले",playful:"प्लेफुल"},
+    borderOpts:{simple:"सिंपल",double:"डबल गोल्ड",neon:"नियॉन ग्लो",none:"कोई नहीं"},
+    quotePresets:{
+      festival:"इस पावन त्योहार की आपको और आपके परिवार को हार्दिक शुभकामनाएँ! हर पल खुशियों से चमके। 🎉✨",
+      birthday:"जन्मदिन की ढेर सारी शुभकामनाएँ! आने वाला साल खुशियाँ, सेहत और सफलता लेकर आए। 🎂🎈",
+      love:"आपको हमेशा ढेर सारा प्यार, सुकून और खुशियाँ मिलती रहें! ❤️✨",
+      thanks:"आपके प्यार, साथ और प्यारी यादों के लिए दिल से धन्यवाद! 🙏💛",
+      blessing:"ईश्वर आपको और आपके परिवार को सदैव सुख, शांति और अच्छा स्वास्थ्य प्रदान करें। ✨🪔"
+    },
+    personalizedFor:(name)=>`💌 ${name} के नाम से संदेश तैयार है!`,
     studioPlayAudio:"▶ प्ले",studioPauseAudio:"⏸ पॉज़",
     studioDownloadPng:"⬇ PNG डाउनलोड",studioExportVideo:"🎬 वीडियो एक्सपोर्ट",studioExporting:"⏳ रिकॉर्डिंग...",
     studioReplay:"▶ एनीमेशन दोबारा चलाएँ",
@@ -1018,6 +1134,10 @@ function applyLanguage(lang,notify=false){
   applyOpts("linkTheme",d.linkThemeOpts);
   applyOpts("animationSelect",d.animOpts);
   applyOpts("countrySelect",d.countryOpts);
+  applyOpts("studioRatio",d.ratioOpts);
+  applyOpts("studioFont",d.fontOpts);
+  applyOpts("studioBorder",d.borderOpts);
+  updateGreetingBanner();
   updateClock();
   if(hasSharedGreeting&&sharedParams)applySharedGreeting(sharedParams);
   else updateUI();
@@ -1427,10 +1547,28 @@ function setTemplate(type){
   const fn=d.tpls[type]||d.tpls.short;
   el.msg.value=fn(name,emoji)+sig;updateCharCount();
 }
-el.userName.addEventListener("input",()=>{if(!el.msg.value.trim())autoFill()});
+function updateGreetingBanner(){
+  const banner=document.getElementById("greetingLiveBanner");if(!banner)return;
+  const uname=getUser();
+  if(uname){banner.textContent=tr().personalizedFor(uname);banner.classList.add("show")}
+  else{banner.textContent="";banner.classList.remove("show")}
+}
+function syncNameIntoMsg(){
+  const uname=getUser();
+  if(!el.msg.value.trim()){
+    if(uname)autoFill();
+    updateGreetingBanner();
+    return;
+  }
+  const stripped=el.msg.value.replace(/\n*\s*—\s*[^\n]*\s*$/,"").trimEnd();
+  el.msg.value=uname?`${stripped}\n\n— ${uname}`:stripped;
+  updateCharCount();
+  updateGreetingBanner();
+}
+el.userName.addEventListener("input",syncNameIntoMsg);
 function updateCharCount(){const l=el.msg.value.length;el.charCount.textContent=`${l} / 280`;el.charCount.style.color=l>260?"var(--accent)":"var(--muted)"}
 el.msg.addEventListener("input",updateCharCount);
-function autoFill(){if(hasSharedGreeting)return;const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const days=Math.ceil((next.full-new Date())/86400000);el.msg.value=d.autoUpcoming(next.emoji,festLabel(next.name),days)+sig}updateCharCount()}
+function autoFill(){if(hasSharedGreeting)return;const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const days=Math.ceil((next.full-new Date())/86400000);el.msg.value=d.autoUpcoming(next.emoji,festLabel(next.name),days)+sig}updateCharCount();updateGreetingBanner()}
 
 /* ══ SHARE ══ */
 function buildMsg(){const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${festLabel(f.name)}`:(next?`${next.emoji} ${festLabel(next.name)}`:"");const u=el.msg.value.trim();return(u||(d.happyFest("",name).trim()+sig))+`\n\n🌐 ${window.location.href}`}
@@ -1502,33 +1640,48 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 /* ══ GREETING CARDS + PHOTO/QUOTE/AUDIO ANIMATED STUDIO ══ */
 let activeCardFilter="All",studioAnim="sparkle",studioBg="sunset",studioTextColor="#ffffff";
+let studioRatio="4x3",studioFont="modern",studioBorder="simple",studioEmoji="";
 let studioOverlay=0.45,studioPhotoImg=null,studioPhotoUrl=null,studioAudioUrl=null,studioAudioName="";
 let studioRafId=null,studioParticles=[],studioStartTime=performance.now(),studioExporting=false;
 let studioAudioCtx=null,studioAudioSource=null,studioAudioDest=null;
 
+const STUDIO_SIZES={"4x3":[960,720],"1x1":[900,900],"9x16":[720,1280]};
+const STUDIO_FONTS={
+  modern:"'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif",
+  serif:"Georgia,'Noto Sans Devanagari',serif",
+  display:"'Syne','Noto Sans Devanagari',sans-serif",
+  playful:"'Trebuchet MS','Noto Sans Devanagari',sans-serif"
+};
 const STUDIO_BGS={
   sunset:["#2b0a3d","#ff5f57","#ff9d00"],
   gold:["#120c00","#4d3300","#f5c518"],
   royal:["#0e0028","#3b0764","#bf5fff"],
   ocean:["#021526","#0c4a6e","#38bdf8"],
-  emerald:["#001a10","#065f46","#34d399"]
+  emerald:["#001a10","#065f46","#34d399"],
+  rose:["#2d001e","#9d174d","#f472b6"],
+  festive:["#2a0800","#b45309","#fb923c"]
 };
-const ANIM_KEY_MAP={sparkle:"animSparkle",confetti:"animConfetti",glow:"animGlow",snow:"animSnow",hearts:"animHearts",fireworks:"animFireworks",none:"animNone"};
-const CARD_FX_EMOJI={sparkle:["✨","✦","⭐"],confetti:["🎊","🎉","●"],glow:["🪔","✨","🌟"],snow:["❄","❅","✦"],hearts:["❤️","💖","💕"],fireworks:["🎆","✨","💥"],none:[]};
+const ANIM_KEY_MAP={sparkle:"animSparkle",confetti:"animConfetti",glow:"animGlow",snow:"animSnow",hearts:"animHearts",fireworks:"animFireworks",petals:"animPetals",bubbles:"animBubbles",shooting:"animShooting",aurora:"animAurora",none:"animNone"};
+const CARD_FX_EMOJI={sparkle:["✨","✦","⭐"],confetti:["🎊","🎉","●"],glow:["🪔","✨","🌟"],snow:["❄","❅","✦"],hearts:["❤️","💖","💕"],fireworks:["🎆","✨","💥"],petals:["🌸","🌺","🌼"],bubbles:["🫧","○","✧"],shooting:["🌠","⭐","✨"],aurora:["🌈","✨","💫"],none:[]};
+
+function studioDims(){return STUDIO_SIZES[studioRatio]||STUDIO_SIZES["4x3"]}
 
 function initStudioParticles(mode){
+  const[cw,ch]=studioDims();
   const list=[];
-  const count=mode==="fireworks"?48:mode==="confetti"?45:mode==="snow"?38:mode==="hearts"?22:mode==="sparkle"?34:mode==="glow"?14:0;
+  const count=mode==="fireworks"?48:mode==="confetti"?45:mode==="snow"?40:mode==="hearts"?22:mode==="sparkle"?34:mode==="glow"?14:mode==="petals"?24:mode==="bubbles"?26:mode==="shooting"?12:mode==="aurora"?6:0;
   for(let i=0;i<count;i++){
     if(mode==="fireworks"){
       const burst=i%3,angle=(Math.floor(i/3)/(count/3))*Math.PI*2;
       list.push({burst,angle,speed:Math.random()*2.4+1.1,color:["#ff5f57","#ffd93d","#38bdf8","#c084fc","#34d399","#ff9ebb"][i%6],r:Math.random()*4+2.5});
+    }else if(mode==="shooting"){
+      list.push({x:Math.random()*cw,y:Math.random()*ch*0.7,vx:Math.random()*7+6,vy:Math.random()*4+3,len:Math.random()*70+55,delay:Math.random()*4,phase:Math.random()*Math.PI*2});
     }else{
       list.push({
-        x:Math.random()*960,y:Math.random()*720,
-        vx:(Math.random()-0.5)*(mode==="snow"?0.7:1.2),
-        vy:mode==="hearts"?-(Math.random()*1.4+0.7):mode==="confetti"?(Math.random()*2.4+1.4):mode==="snow"?(Math.random()*1.3+0.5):mode==="glow"?-(Math.random()*0.4+0.2):(Math.random()-0.5)*0.4,
-        size:Math.random()*14+10,
+        x:Math.random()*cw,y:Math.random()*ch,
+        vx:(Math.random()-0.5)*(mode==="snow"?0.7:mode==="petals"?1.1:1.2),
+        vy:mode==="hearts"||mode==="bubbles"?-(Math.random()*1.4+0.7):mode==="confetti"||mode==="petals"?(Math.random()*2.1+1.1):mode==="snow"?(Math.random()*1.3+0.5):mode==="glow"?-(Math.random()*0.4+0.2):(Math.random()-0.5)*0.4,
+        size:mode==="bubbles"?(Math.random()*20+10):(Math.random()*14+10),
         phase:Math.random()*Math.PI*2,
         rot:Math.random()*Math.PI*2,
         vrot:(Math.random()-0.5)*0.08,
@@ -1565,12 +1718,15 @@ function wrapLines(c,text,maxWidth){
 
 function drawStudioFrame(nowMs){
   const canvas=document.getElementById("studioCanvas");if(!canvas)return;
-  const c=canvas.getContext("2d");const cw=960,ch=720;
+  const[cw,ch]=studioDims();
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  const c=canvas.getContext("2d");
   const t=(nowMs-studioStartTime)/1000;
   const audioEl=document.getElementById("studioAudio");
   const isPlaying=audioEl&&!audioEl.paused&&!audioEl.ended;
   const activeAnim=studioAnim;
   const pal=STUDIO_BGS[studioBg]||STUDIO_BGS.sunset;
+  const fontFam=STUDIO_FONTS[studioFont]||STUDIO_FONTS.modern;
 
   c.clearRect(0,0,cw,ch);
   // 1. Photo or Gradient background with smooth Ken Burns zoom when animated
@@ -1583,18 +1739,30 @@ function drawStudioFrame(nowMs){
     const g=c.createLinearGradient(0,0,cw,ch);
     g.addColorStop(0,pal[0]);g.addColorStop(0.55,pal[1]);g.addColorStop(1,pal[2]);
     c.fillStyle=g;c.fillRect(0,0,cw,ch);
-    const rg=c.createRadialGradient(cw/2+Math.sin(t*0.5)*40,ch/2+Math.cos(t*0.4)*25,30,cw/2,ch/2,440);
+    const rg=c.createRadialGradient(cw/2+Math.sin(t*0.5)*40,ch/2+Math.cos(t*0.4)*25,30,cw/2,ch/2,Math.max(cw,ch)*0.55);
     rg.addColorStop(0,"rgba(255,255,255,0.16)");rg.addColorStop(1,"transparent");
     c.fillStyle=rg;c.fillRect(0,0,cw,ch);
   }
 
-  // 2. Soft vignette + glowing frame border
-  const vig=c.createRadialGradient(cw/2,ch/2,ch*0.25,cw/2,ch/2,cw*0.72);
+  // 2. Soft vignette
+  const vig=c.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*0.22,cw/2,ch/2,Math.max(cw,ch)*0.72);
   vig.addColorStop(0,"transparent");vig.addColorStop(1,"rgba(0,0,0,0.48)");
   c.fillStyle=vig;c.fillRect(0,0,cw,ch);
 
   // 3. Particle animations
-  if(activeAnim==="sparkle"){
+  if(activeAnim==="aurora"){
+    const bands=["rgba(52,211,153,0.22)","rgba(56,189,248,0.2)","rgba(192,132,252,0.2)"];
+    bands.forEach((col,bi)=>{
+      c.save();c.fillStyle=col;c.beginPath();
+      const baseY=ch*(0.24+bi*0.16);
+      c.moveTo(0,ch);
+      for(let x=0;x<=cw;x+=40){
+        const y=baseY+Math.sin(x*0.008+t*(1.1+bi*0.3)+bi)*48+Math.cos(x*0.004-t*0.7)*22;
+        c.lineTo(x,y);
+      }
+      c.lineTo(cw,ch);c.closePath();c.fill();c.restore();
+    });
+  }else if(activeAnim==="sparkle"){
     studioParticles.forEach(p=>{
       const tw=0.25+0.75*(0.5+0.5*Math.sin(t*3.2+p.phase));
       c.save();c.translate(p.x,p.y+Math.sin(t+p.phase)*6);c.globalAlpha=tw;
@@ -1609,6 +1777,36 @@ function drawStudioFrame(nowMs){
       if(p.y>ch+24){p.y=-24;p.x=Math.random()*cw}
       c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.color;
       c.fillRect(-p.size*0.4,-p.size*0.2,p.size*0.8,p.size*0.4);c.restore();
+    });
+  }else if(activeAnim==="petals"){
+    studioParticles.forEach(p=>{
+      p.y+=p.vy*1.7;p.x+=Math.sin(t*1.6+p.phase)*1.9+0.4;p.rot+=p.vrot;
+      if(p.y>ch+28){p.y=-28;p.x=Math.random()*cw}
+      if(p.x>cw+28)p.x=-20;
+      c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.globalAlpha=0.82;
+      c.fillStyle=p.phase>3?"#fda4af":"#f472b6";
+      c.beginPath();c.ellipse(0,0,p.size*0.65,p.size*0.35,0,0,Math.PI*2);c.fill();c.restore();
+    });
+  }else if(activeAnim==="bubbles"){
+    studioParticles.forEach(p=>{
+      p.y+=p.vy*1.4;p.x+=Math.sin(t*1.3+p.phase)*1.1;
+      if(p.y<-40){p.y=ch+40;p.x=Math.random()*cw}
+      c.save();c.globalAlpha=0.45;c.strokeStyle="#bae6fd";c.lineWidth=2.5;
+      c.fillStyle="rgba(125,211,252,0.12)";
+      c.beginPath();c.arc(p.x,p.y,p.size,0,Math.PI*2);c.fill();c.stroke();
+      c.fillStyle="rgba(255,255,255,0.65)";
+      c.beginPath();c.arc(p.x-p.size*0.32,p.y-p.size*0.32,p.size*0.22,0,Math.PI*2);c.fill();c.restore();
+    });
+  }else if(activeAnim==="shooting"){
+    studioParticles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x>cw+120||p.y>ch+120){p.x=-Math.random()*cw*0.5-40;p.y=Math.random()*ch*0.5-40}
+      c.save();
+      const grad=c.createLinearGradient(p.x,p.y,p.x-p.len,p.y-p.len*0.58);
+      grad.addColorStop(0,"rgba(255,255,255,0.95)");grad.addColorStop(0.4,"rgba(255,224,102,0.55)");grad.addColorStop(1,"transparent");
+      c.strokeStyle=grad;c.lineWidth=3.5;c.lineCap="round";
+      c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.len,p.y-p.len*0.58);c.stroke();
+      c.fillStyle="#ffffff";c.beginPath();c.arc(p.x,p.y,4,0,Math.PI*2);c.fill();c.restore();
     });
   }else if(activeAnim==="snow"){
     studioParticles.forEach(p=>{
@@ -1626,7 +1824,7 @@ function drawStudioFrame(nowMs){
     });
   }else if(activeAnim==="glow"){
     const pulse=0.5+0.5*Math.sin(t*2.6);
-    const aura=c.createRadialGradient(cw/2,ch/2,80,cw/2,ch/2,440);
+    const aura=c.createRadialGradient(cw/2,ch/2,80,cw/2,ch/2,Math.max(cw,ch)*0.55);
     aura.addColorStop(0,`rgba(255,195,55,${0.12+pulse*0.18})`);aura.addColorStop(1,"transparent");
     c.fillStyle=aura;c.fillRect(0,0,cw,ch);
     studioParticles.forEach((p,idx)=>{
@@ -1635,7 +1833,7 @@ function drawStudioFrame(nowMs){
       c.fillText(idx%2?"✨":"🪔",p.x+Math.sin(t+p.phase)*10,p.y);c.restore();
     });
   }else if(activeAnim==="fireworks"){
-    const centers=[[cw*0.24,ch*0.26],[cw*0.76,ch*0.28],[cw*0.5,ch*0.18]];
+    const centers=[[cw*0.24,ch*0.24],[cw*0.76,ch*0.26],[cw*0.5,ch*0.17]];
     studioParticles.forEach(p=>{
       const localT=(t*0.75+p.burst*0.33)%1;
       const dist=localT*165*p.speed*0.45;
@@ -1647,36 +1845,44 @@ function drawStudioFrame(nowMs){
     });
   }
 
-  // 4. Quote & Author text (subtle float when animated)
+  // 4. Emoji Stamp + Quote & Author text (subtle float when animated)
   const quoteInput=(document.getElementById("studioQuote")?.value||"").trim();
   const quoteText=quoteInput||tr().studioDefaultQuote;
-  const author=(document.getElementById("studioAuthor")?.value||"").trim();
+  const author=(document.getElementById("studioAuthor")?.value||"").trim()||getUser();
   const floatY=activeAnim==="none"?0:Math.sin(t*1.6)*4;
-  const fontSize=quoteText.length>150?32:quoteText.length>95?38:quoteText.length>50?44:52;
+  const baseScale=cw<800?0.9:1;
+  const fontSize=Math.round((quoteText.length>150?32:quoteText.length>95?38:quoteText.length>50?44:52)*baseScale);
 
   c.save();
   c.textAlign="center";c.textBaseline="middle";
-  c.font=`700 ${fontSize}px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif`;
-  const lines=wrapLines(c,quoteText,cw-160).slice(0,6);
+  c.font=`700 ${fontSize}px ${fontFam}`;
+  const lines=wrapLines(c,quoteText,cw-140).slice(0,studioRatio==="9x16"?10:6);
   const lineH=fontSize*1.32;
   const blockH=lines.length*lineH;
-  const startY=ch/2-blockH/2+(author?-18:0)+floatY;
+  const emojiOffset=studioEmoji?54:0;
+  const startY=ch/2-blockH/2+(author?-18:0)+emojiOffset*0.35+floatY;
 
-  // Decorative quote mark
-  c.fillStyle=studioTextColor;c.globalAlpha=0.3;
-  c.font="700 84px Georgia,serif";
-  c.fillText("“",cw/2,Math.max(88,startY-52));
-  c.globalAlpha=1;
+  if(studioEmoji){
+    c.font="78px sans-serif";
+    c.shadowColor="rgba(0,0,0,0.45)";c.shadowBlur=16;
+    c.fillText(studioEmoji,cw/2,Math.max(96,startY-76));
+    c.shadowBlur=0;
+  }else{
+    c.fillStyle=studioTextColor;c.globalAlpha=0.3;
+    c.font="700 84px Georgia,serif";
+    c.fillText("“",cw/2,Math.max(88,startY-52));
+    c.globalAlpha=1;
+  }
 
-  c.font=`700 ${fontSize}px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif`;
+  c.font=`700 ${fontSize}px ${fontFam}`;
   c.shadowColor="rgba(0,0,0,0.72)";c.shadowBlur=18;c.shadowOffsetY=3;
   c.fillStyle=studioTextColor;
   lines.forEach((ln,i)=>c.fillText(ln,cw/2,startY+i*lineH+lineH/2));
 
   if(author){
-    c.font="600 28px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";
-    c.fillStyle="rgba(255,255,255,0.9)";
-    c.fillText(`— ${author}`,cw/2,startY+blockH+44,cw-140);
+    c.font=`600 ${Math.round(28*baseScale)}px ${fontFam}`;
+    c.fillStyle="rgba(255,255,255,0.92)";
+    c.fillText(`— ${author}`,cw/2,startY+blockH+44,cw-120);
   }
   c.restore();
 
@@ -1692,12 +1898,19 @@ function drawStudioFrame(nowMs){
     c.restore();
   }
 
-  // 6. Border + subtle brand mark
+  // 6. Frame border + subtle brand mark
   c.save();
-  c.strokeStyle=activeAnim==="glow"?"rgba(255,200,70,0.85)":"rgba(255,255,255,0.32)";
-  c.lineWidth=6;c.strokeRect(20,20,cw-40,ch-40);
-  c.font="600 18px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.55)";
-  c.textAlign="right";c.fillText("FestivCount",cw-36,ch-32);
+  if(studioBorder==="simple"){
+    c.strokeStyle="rgba(255,255,255,0.34)";c.lineWidth=6;c.strokeRect(20,20,cw-40,ch-40);
+  }else if(studioBorder==="double"){
+    c.strokeStyle="#f5c518";c.lineWidth=5;c.strokeRect(18,18,cw-36,ch-36);
+    c.strokeStyle="rgba(245,197,24,0.65)";c.lineWidth=2;c.strokeRect(30,30,cw-60,ch-60);
+  }else if(studioBorder==="neon"){
+    c.strokeStyle=studioTextColor;c.lineWidth=6;c.shadowColor=studioTextColor;c.shadowBlur=22;
+    c.strokeRect(22,22,cw-44,ch-44);c.shadowBlur=0;
+  }
+  c.font="600 18px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,0.58)";
+  c.textAlign="right";c.fillText("FestivCount",cw-36,ch-34);
   c.restore();
 }
 
@@ -1735,7 +1948,7 @@ function setStudioAnimation(mode,notify=true){
   document.querySelectorAll("#studioAnimBtns .anim-btn").forEach(b=>b.classList.toggle("active",b.dataset.anim===studioAnim));
   const stage=document.getElementById("studioStage");
   if(stage){
-    stage.className=`studio-stage anim-${studioAnim}`;
+    stage.className=`studio-stage ratio-${studioRatio} anim-${studioAnim}`;
     void stage.offsetWidth;
     stage.classList.add("reveal");
   }
@@ -1745,6 +1958,37 @@ function setStudioAnimation(mode,notify=true){
   startStudioLoop();
   if(notify)showToast(tr().toasts.animApplied(tr()[ANIM_KEY_MAP[studioAnim]]||studioAnim));
 }
+
+// Wire up new Studio customization controls
+document.getElementById("studioRatio").addEventListener("change",e=>{
+  studioRatio=STUDIO_SIZES[e.target.value]?e.target.value:"4x3";
+  initStudioParticles(studioAnim);
+  const stage=document.getElementById("studioStage");
+  if(stage)stage.className=`studio-stage ratio-${studioRatio} anim-${studioAnim}`;
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioFont").addEventListener("change",e=>{
+  studioFont=STUDIO_FONTS[e.target.value]?e.target.value:"modern";
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioBorder").addEventListener("change",e=>{
+  studioBorder=e.target.value||"simple";
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioEmojiBtns").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-emoji]");if(!btn)return;
+  studioEmoji=btn.dataset.emoji||"";
+  document.querySelectorAll("#studioEmojiBtns .emoji-chip").forEach(x=>x.classList.toggle("active",x===btn));
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioQuotePresets").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-preset]");if(!btn)return;
+  const text=tr().quotePresets&&tr().quotePresets[btn.dataset.preset];
+  if(text){
+    document.getElementById("studioQuote").value=text;
+    drawStudioFrame(performance.now());
+  }
+});
 
 // Wire up Studio controls
 document.getElementById("studioAnimBtns").addEventListener("click",e=>{
