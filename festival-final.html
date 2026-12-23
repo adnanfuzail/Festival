@@ -232,6 +232,12 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 .emoji-row{display:flex;gap:5px;flex-wrap:wrap}
 .emoji-chip{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text);font-size:0.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.15s}
 .emoji-chip:hover,.emoji-chip.active{border-color:var(--accent);background:var(--glow);transform:scale(1.08)}
+.photo-fx-box{display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,0.14)}
+.photo-fx-box.show{display:flex;animation:pageReveal 0.3s ease both}
+.fx-btn-row{display:flex;gap:5px;flex-wrap:wrap}
+.fx-btn{padding:5px 10px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.18s}
+.fx-btn:hover{border-color:var(--accent);color:var(--text)}
+.fx-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));border-color:transparent;color:#fff;box-shadow:0 2px 10px var(--glow)}
 .greeting-live-banner{display:none;padding:10px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--glow);color:var(--text);font-size:0.84rem;line-height:1.45}
 .greeting-live-banner.show{display:block;animation:pageReveal 0.3s ease both}
 .studio-stage.reveal{animation:cardReveal 0.65s cubic-bezier(0.22,1.2,0.36,1) both}
@@ -521,6 +527,30 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
           <button class="mini-btn" type="button" id="studioRemovePhoto" style="display:none" data-i18n="studioRemove">✕ Remove</button>
           <span class="file-chip" id="studioPhotoName"></span>
         </div>
+        <div class="photo-fx-box" id="studioPhotoFxBox">
+          <div>
+            <span class="studio-label" data-i18n="photoStyleLabel">🪄 Photo Style (Sketch / Cartoon / Filters)</span>
+            <div class="fx-btn-row" id="studioPhotoStyleBtns">
+              <button type="button" class="fx-btn active" data-pstyle="original" data-i18n="pstyleOriginal">Original</button>
+              <button type="button" class="fx-btn" data-pstyle="sketch" data-i18n="pstyleSketch">✏️ Sketch</button>
+              <button type="button" class="fx-btn" data-pstyle="cartoon" data-i18n="pstyleCartoon">🎨 Cartoon</button>
+              <button type="button" class="fx-btn" data-pstyle="softglow" data-i18n="pstyleSoftglow">✨ Soft Glow</button>
+              <button type="button" class="fx-btn" data-pstyle="bw" data-i18n="pstyleBw">🖤 B&amp;W</button>
+              <button type="button" class="fx-btn" data-pstyle="warm" data-i18n="pstyleWarm">🌅 Warm</button>
+              <button type="button" class="fx-btn" data-pstyle="vintage" data-i18n="pstyleVintage">📷 Vintage</button>
+              <button type="button" class="fx-btn" data-pstyle="neon" data-i18n="pstyleNeon">🌃 Neon</button>
+            </div>
+          </div>
+          <div>
+            <span class="studio-label" data-i18n="photoMotionLabel">🎞 Photo Motion</span>
+            <div class="fx-btn-row" id="studioPhotoMotionBtns">
+              <button type="button" class="fx-btn active" data-pmotion="zoom" data-i18n="pmotionZoom">🔍 Zoom</button>
+              <button type="button" class="fx-btn" data-pmotion="pan" data-i18n="pmotionPan">↔ Pan</button>
+              <button type="button" class="fx-btn" data-pmotion="float" data-i18n="pmotionFloat">🫧 Float</button>
+              <button type="button" class="fx-btn" data-pmotion="still" data-i18n="pmotionStill">⏸ Still</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="studio-inline">
@@ -796,6 +826,10 @@ const I18N={
     templatesTitle:"🎉 Ready-Made Festival Cards",
     activeAnimPrefix:"Active card effect:",
     studioDefaultQuote:"May this celebration bring light, love, and endless happiness into your life. ✨",
+    photoStyleLabel:"🪄 Photo Style (Sketch / Cartoon / Filters)",
+    pstyleOriginal:"Original",pstyleSketch:"✏️ Sketch",pstyleCartoon:"🎨 Cartoon",pstyleSoftglow:"✨ Soft Glow",pstyleBw:"🖤 B&W",pstyleWarm:"🌅 Warm",pstyleVintage:"📷 Vintage",pstyleNeon:"🌃 Neon",
+    photoMotionLabel:"🎞 Photo Motion",
+    pmotionZoom:"🔍 Zoom",pmotionPan:"↔ Pan",pmotionFloat:"🫧 Float",pmotionStill:"⏸ Still",
     linkTitle:"🔗 Custom Festival Link Generator",
     linkIntroHtml:`Generate a personalised greeting link to send to friends &amp; family. When they open it, they'll see a message from <em>you</em>. Share it anywhere — WhatsApp, Instagram, email.`,
     statLinks:"Links Created",statFests:"Festivals",statShares:"Times Shared",
@@ -897,6 +931,10 @@ const I18N={
     templatesTitle:"🎉 तयार सण शुभेच्छा कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड अॅनिमेशन:",
     studioDefaultQuote:"हा सण तुमच्या आयुष्यात आनंद, सुख, शांती आणि प्रेम घेऊन येवो. ✨",
+    photoStyleLabel:"🪄 फोटो स्टाइल (स्केच / कार्टून / फिल्टर्स)",
+    pstyleOriginal:"मूळ",pstyleSketch:"✏️ स्केच",pstyleCartoon:"🎨 कार्टून",pstyleSoftglow:"✨ सॉफ्ट ग्लो",pstyleBw:"🖤 ब्लॅक-व्हाइट",pstyleWarm:"🌅 वॉर्म",pstyleVintage:"📷 व्हिंटेज",pstyleNeon:"🌃 निऑन",
+    photoMotionLabel:"🎞 फोटो मोशन",
+    pmotionZoom:"🔍 झूम",pmotionPan:"↔ पॅन",pmotionFloat:"🫧 फ्लोट",pmotionStill:"⏸ स्थिर",
     linkTitle:"🔗 कस्टम सण लिंक जनरेटर",
     linkIntroHtml:`मित्र आणि कुटुंबासाठी तुमच्या नावाने खास शुभेच्छा लिंक तयार करा. ते लिंक उघडल्यावर त्यांना <em>तुमचा</em> संदेश दिसेल. WhatsApp, Instagram किंवा ईमेलवर शेअर करा.`,
     statLinks:"तयार केलेल्या लिंक्स",statFests:"सण",statShares:"एकूण शेअर्स",
@@ -1032,6 +1070,10 @@ const I18N={
     templatesTitle:"🎉 तैयार त्योहार कार्ड्स",
     activeAnimPrefix:"सक्रिय कार्ड एनीमेशन:",
     studioDefaultQuote:"यह त्योहार आपके जीवन में खुशियाँ, प्रेम और सुख-समृद्धि लेकर आए। ✨",
+    photoStyleLabel:"🪄 फोटो स्टाइल (स्केच / कार्टून / फ़िल्टर्स)",
+    pstyleOriginal:"ओरिजिनल",pstyleSketch:"✏️ स्केच",pstyleCartoon:"🎨 कार्टून",pstyleSoftglow:"✨ सॉफ़्ट ग्लो",pstyleBw:"🖤 ब्लैक & वाइट",pstyleWarm:"🌅 वॉर्म",pstyleVintage:"📷 विंटेज",pstyleNeon:"🌃 नियॉन",
+    photoMotionLabel:"🎞 फोटो मोशन",
+    pmotionZoom:"🔍 ज़ूम",pmotionPan:"↔ पैन",pmotionFloat:"🫧 फ़्लोट",pmotionStill:"⏸ स्थिर",
     linkTitle:"🔗 कस्टम त्योहार लिंक जनरेटर",
     linkIntroHtml:`दोस्तों और परिवार को भेजने के लिए अपने नाम से खास शुभकामना लिंक बनाएँ। जब वे इसे खोलेंगे तो उन्हें <em>आपका</em> संदेश दिखेगा। WhatsApp, Instagram या ईमेल पर शेयर करें।`,
     statLinks:"बनाए गए लिंक",statFests:"त्योहार",statShares:"कुल शेयर",
@@ -1166,6 +1208,10 @@ const I18N={
     studioNote:"બધું તમારા બ્રાઉઝરમાં જ ખાનગી રીતે ચાલે છે — ફોટો અને ઓડિયો કોઈ સર્વર પર અપલોડ થતા નથી.",
     templatesTitle:"🎉 તૈયાર તહેવાર કાર્ડ્સ",activeAnimPrefix:"સક્રિય કાર્ડ એનિમેશન:",
     studioDefaultQuote:"આ તહેવાર તમારા જીવનમાં પ્રકાશ, પ્રેમ અને અપાર ખુશીઓ લાવે. ✨",
+    photoStyleLabel:"🪄 ફોટો સ્ટાઇલ (સ્કેચ / કાર્ટૂન / ફિલ્ટર્સ)",
+    pstyleOriginal:"મૂળ",pstyleSketch:"✏️ સ્કેચ",pstyleCartoon:"🎨 કાર્ટૂન",pstyleSoftglow:"✨ સોફ્ટ ગ્લો",pstyleBw:"🖤 બ્લેક & વ્હાઇટ",pstyleWarm:"🌅 વોર્મ",pstyleVintage:"📷 વિન્ટેજ",pstyleNeon:"🌃 નિયોન",
+    photoMotionLabel:"🎞 ફોટો મોશન",
+    pmotionZoom:"🔍 ઝૂમ",pmotionPan:"↔ પેન",pmotionFloat:"🫧 ફ્લોટ",pmotionStill:"⏸ સ્થિર",
     linkTitle:"🔗 કસ્ટમ તહેવાર લિંક જનરેટર",
     linkIntroHtml:`મિત્રો અને પરિવાર માટે તમારા નામથી ખાસ શુભેચ્છા લિંક બનાવો. તેઓ ખોલશે ત્યારે <em>તમારો</em> સંદેશ દેખાશે.`,
     statLinks:"બનાવેલી લિંક",statFests:"તહેવારો",statShares:"કુલ શેર",
@@ -1283,6 +1329,10 @@ const I18N={
     studioNote:"அனைத்தும் உங்கள் உலாவியிலேயே பாதுகாப்பாக நடக்கும் — புகைப்படம் மற்றும் ஆடியோ எங்கும் பதிவேற்றப்படாது.",
     templatesTitle:"🎉 தயார் திருவிழா அட்டைகள்",activeAnimPrefix:"செயலில் உள்ள அனிமேஷன்:",
     studioDefaultQuote:"இந்த விழா உங்கள் வாழ்வில் ஒளியும் அன்பும் மகிழ்ச்சியும் கொண்டு வரட்டும். ✨",
+    photoStyleLabel:"🪄 புகைப்பட ஸ்டைல் (ஸ்கெட்ச் / கார்ட்டூன்)",
+    pstyleOriginal:"அசல்",pstyleSketch:"✏️ ஸ்கெட்ச்",pstyleCartoon:"🎨 கார்ட்டூன்",pstyleSoftglow:"✨ மென் ஒளி",pstyleBw:"🖤 கருப்பு-வெள்ளை",pstyleWarm:"🌅 வெப்பம்",pstyleVintage:"📷 பழமை",pstyleNeon:"🌃 நியான்",
+    photoMotionLabel:"🎞 புகைப்பட அசைவு",
+    pmotionZoom:"🔍 ஜூம்",pmotionPan:"↔ பான்",pmotionFloat:"🫧 மிதப்பு",pmotionStill:"⏸ அசையா",
     linkTitle:"🔗 தனிப்பயன் இணைப்பு உருவாக்கி",
     linkIntroHtml:`நண்பர்கள் மற்றும் குடும்பத்தினருக்கு <em>உங்கள்</em> பெயரில் தனிப்பயன் வாழ்த்து இணைப்பை உருவாக்கிப் பகிருங்கள்.`,
     statLinks:"உருவாக்கியவை",statFests:"திருவிழாக்கள்",statShares:"பகிர்வுகள்",
@@ -1400,6 +1450,10 @@ const I18N={
     studioNote:"সবকিছু আপনার ব্রাউজারেই নিরাপদে হয় — ফটো ও অডিও কোনো সার্ভারে আপলোড হয় না।",
     templatesTitle:"🎉 তৈরি উৎসব কার্ড",activeAnimPrefix:"সক্রিয় অ্যানিমেশন:",
     studioDefaultQuote:"এই উৎসব আপনার জীবনে আলো, ভালোবাসা ও অসীম আনন্দ নিয়ে আসুক। ✨",
+    photoStyleLabel:"🪄 ফটো স্টাইল (স্কেচ / কার্টুন / ফিল্টার)",
+    pstyleOriginal:"আসল",pstyleSketch:"✏️ স্কেচ",pstyleCartoon:"🎨 কার্টুন",pstyleSoftglow:"✨ সফট গ্লো",pstyleBw:"🖤 সাদা-কালো",pstyleWarm:"🌅 ওয়ার্ম",pstyleVintage:"📷 ভিন্টেজ",pstyleNeon:"🌃 নিয়ন",
+    photoMotionLabel:"🎞 ফটো মোশন",
+    pmotionZoom:"🔍 জুম",pmotionPan:"↔ প্যান",pmotionFloat:"🫧 ফ্লোট",pmotionStill:"⏸ স্থির",
     linkTitle:"🔗 কাস্টম উৎসব লিঙ্ক জেনারেটর",
     linkIntroHtml:`বন্ধু ও পরিবারের জন্য <em>আপনার</em> নামে ব্যক্তিগত শুভেচ্ছা লিঙ্ক তৈরি করুন এবং শেয়ার করুন।`,
     statLinks:"তৈরি লিঙ্ক",statFests:"উৎসব",statShares:"মোট শেয়ার",
@@ -1516,6 +1570,10 @@ const I18N={
     studioNote:"سب کچھ آپ کے براؤزر میں ہی محفوظ رہتا ہے — تصویر اور آڈیو کسی سرور پر اپ لوڈ نہیں ہوتے۔",
     templatesTitle:"🎉 تیار تہوار کارڈز",activeAnimPrefix:"فعال اینیمیشن:",
     studioDefaultQuote:"یہ تہوار آپ کی زندگی میں روشنی، محبت اور بے شمار خوشیاں لے کر آئے۔ ✨",
+    photoStyleLabel:"🪄 تصویر اسٹائل (اسکیچ / کارٹون / فلٹرز)",
+    pstyleOriginal:"اصل",pstyleSketch:"✏️ اسکیچ",pstyleCartoon:"🎨 کارٹون",pstyleSoftglow:"✨ سافٹ گلو",pstyleBw:"🖤 بلیک اینڈ وائٹ",pstyleWarm:"🌅 وارم",pstyleVintage:"📷 ونٹیج",pstyleNeon:"🌃 نیون",
+    photoMotionLabel:"🎞 تصویر موشن",
+    pmotionZoom:"🔍 زوم",pmotionPan:"↔ پین",pmotionFloat:"🫧 فلوٹ",pmotionStill:"⏸ ساکن",
     linkTitle:"🔗 کسٹم لنک جنریٹر",
     linkIntroHtml:`دوستوں اور اہلِ خانہ کے لیے <em>اپنے</em> نام سے خاص مبارکباد لنک بنائیں اور شیئر کریں۔`,
     statLinks:"بنائے گئے لنک",statFests:"تہوار",statShares:"کل شیئرز",
@@ -2124,6 +2182,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 /* ══ GREETING CARDS + PHOTO/QUOTE/AUDIO ANIMATED STUDIO ══ */
 let activeCardFilter="All",studioAnim="sparkle",studioBg="sunset",studioTextColor="#ffffff";
 let studioRatio="4x3",studioFont="modern",studioBorder="simple",studioEmoji="";
+let studioPhotoStyle="original",studioPhotoMotion="zoom",studioStyledCanvas=null;
 let studioOverlay=0.45,studioPhotoImg=null,studioPhotoUrl=null,studioAudioUrl=null,studioAudioName="";
 let studioRafId=null,studioParticles=[],studioStartTime=performance.now(),studioExporting=false;
 let studioAudioCtx=null,studioAudioSource=null,studioAudioDest=null;
@@ -2175,11 +2234,111 @@ function initStudioParticles(mode){
   studioParticles=list;
 }
 
-function drawCoverImage(c,img,cw,ch,zoom=1){
+function drawCoverImage(c,img,cw,ch,zoom=1,offX=0,offY=0){
   const ir=img.width/img.height,cr=cw/ch;
   let dw=cw,dh=ch;
   if(ir>cr){dh=ch*zoom;dw=dh*ir}else{dw=cw*zoom;dh=dw/ir}
-  c.drawImage(img,(cw-dw)/2,(ch-dh)/2,dw,dh);
+  c.drawImage(img,(cw-dw)/2+offX,(ch-dh)/2+offY,dw,dh);
+}
+
+function buildStyledPhoto(img,style){
+  if(!img)return null;
+  const maxSide=960;
+  const scale=Math.min(1,maxSide/Math.max(img.width||1,img.height||1));
+  const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+  const out=document.createElement("canvas");out.width=w;out.height=h;
+  const oc=out.getContext("2d");
+  if(style==="original"){oc.drawImage(img,0,0,w,h);return out}
+  if(style==="bw"||style==="warm"||style==="vintage"||style==="neon"){
+    const fMap={
+      bw:"grayscale(100%) contrast(128%) brightness(102%)",
+      warm:"sepia(28%) saturate(150%) brightness(106%) hue-rotate(-8deg)",
+      vintage:"sepia(58%) contrast(92%) brightness(95%) saturate(82%)",
+      neon:"contrast(132%) saturate(200%) hue-rotate(16deg) brightness(104%)"
+    };
+    oc.filter=fMap[style]||"none";
+    oc.drawImage(img,0,0,w,h);
+    oc.filter="none";
+    if(style==="neon"){
+      oc.globalCompositeOperation="screen";
+      const g=oc.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,"rgba(255,0,153,0.22)");g.addColorStop(1,"rgba(0,229,255,0.24)");
+      oc.fillStyle=g;oc.fillRect(0,0,w,h);
+      oc.globalCompositeOperation="source-over";
+    }
+    return out;
+  }
+  if(style==="softglow"){
+    oc.drawImage(img,0,0,w,h);
+    const blurC=document.createElement("canvas");blurC.width=w;blurC.height=h;
+    const bc=blurC.getContext("2d");
+    bc.filter="blur(10px) brightness(118%) saturate(125%)";
+    bc.drawImage(img,0,0,w,h);
+    oc.globalAlpha=0.55;oc.globalCompositeOperation="screen";
+    oc.drawImage(blurC,0,0,w,h);
+    oc.globalAlpha=1;oc.globalCompositeOperation="source-over";
+    return out;
+  }
+  if(style==="sketch"){
+    // Real pencil sketch: grayscale + inverted blurred color-dodge blend
+    const gray=document.createElement("canvas");gray.width=w;gray.height=h;
+    const gc=gray.getContext("2d");
+    gc.filter="grayscale(100%) contrast(115%)";
+    gc.drawImage(img,0,0,w,h);gc.filter="none";
+    const inv=document.createElement("canvas");inv.width=w;inv.height=h;
+    const ic=inv.getContext("2d");
+    ic.filter="invert(100%) blur(6px)";
+    ic.drawImage(gray,0,0,w,h);ic.filter="none";
+    const gData=gc.getImageData(0,0,w,h);
+    const iData=ic.getImageData(0,0,w,h);
+    const outData=oc.createImageData(w,h);
+    const gd=gData.data,id=iData.data,od=outData.data;
+    for(let i=0;i<gd.length;i+=4){
+      const base=gd[i],blend=id[i];
+      let val=blend>=255?255:Math.min(255,(base*256)/(255-blend+1));
+      val=val<180?val*0.86:Math.min(255,val*1.02);
+      od[i]=val;od[i+1]=val*0.99;od[i+2]=val*0.96;od[i+3]=255;
+    }
+    oc.putImageData(outData,0,0);
+    return out;
+  }
+  if(style==="cartoon"){
+    // Real cartoon/animated look: vibrant color quantization + Sobel dark ink outlines
+    oc.filter="saturate(155%) contrast(112%)";
+    oc.drawImage(img,0,0,w,h);oc.filter="none";
+    const src=oc.getImageData(0,0,w,h);
+    const d=src.data;
+    const outData=oc.createImageData(w,h);
+    const od=outData.data;
+    const lum=new Float32Array(w*h);
+    for(let p=0,i=0;p<w*h;p++,i+=4){
+      lum[p]=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+    }
+    const levels=6,step=255/(levels-1);
+    for(let y=0;y<h;y++){
+      for(let x=0;x<w;x++){
+        const p=y*w+x,i=p*4;
+        let isEdge=false;
+        if(x>0&&x<w-1&&y>0&&y<h-1){
+          const gx=-lum[p-w-1]+lum[p-w+1]-2*lum[p-1]+2*lum[p+1]-lum[p+w-1]+lum[p+w+1];
+          const gy=-lum[p-w-1]-2*lum[p-w]-lum[p-w+1]+lum[p+w-1]+2*lum[p+w]+lum[p+w+1];
+          if(gx*gx+gy*gy>5200)isEdge=true;
+        }
+        if(isEdge){
+          od[i]=22;od[i+1]=18;od[i+2]=28;od[i+3]=255;
+        }else{
+          od[i]=Math.min(255,Math.round(d[i]/step)*step);
+          od[i+1]=Math.min(255,Math.round(d[i+1]/step)*step);
+          od[i+2]=Math.min(255,Math.round(d[i+2]/step)*step);
+          od[i+3]=255;
+        }
+      }
+    }
+    oc.putImageData(outData,0,0);
+    return out;
+  }
+  oc.drawImage(img,0,0,w,h);
+  return out;
 }
 
 function wrapLines(c,text,maxWidth){
@@ -2212,10 +2371,14 @@ function drawStudioFrame(nowMs){
   const fontFam=STUDIO_FONTS[studioFont]||STUDIO_FONTS.modern;
 
   c.clearRect(0,0,cw,ch);
-  // 1. Photo or Gradient background with smooth Ken Burns zoom when animated
+  // 1. Photo (with cached style + selected motion) or Gradient background
   if(studioPhotoImg){
-    const zoom=activeAnim==="none"?1:1+0.035*(0.5+0.5*Math.sin(t*0.65));
-    drawCoverImage(c,studioPhotoImg,cw,ch,zoom);
+    const photoSrc=studioStyledCanvas||studioPhotoImg;
+    let zoom=1,offX=0,offY=0;
+    if(studioPhotoMotion==="zoom"){zoom=1+0.06*(0.5+0.5*Math.sin(t*0.65))}
+    else if(studioPhotoMotion==="pan"){zoom=1.12;offX=Math.sin(t*0.55)*(cw*0.045)}
+    else if(studioPhotoMotion==="float"){zoom=1.08;offX=Math.sin(t*0.5)*(cw*0.015);offY=Math.cos(t*0.65)*(ch*0.018)}
+    drawCoverImage(c,photoSrc,cw,ch,zoom,offX,offY);
     c.fillStyle=`rgba(6,6,18,${studioOverlay})`;
     c.fillRect(0,0,cw,ch);
   }else{
@@ -2503,8 +2666,10 @@ document.getElementById("studioPhotoInput").addEventListener("change",e=>{
   const img=new Image();
   img.onload=()=>{
     studioPhotoImg=img;
+    studioStyledCanvas=buildStyledPhoto(img,studioPhotoStyle);
     document.getElementById("studioPhotoName").textContent=file.name;
     document.getElementById("studioRemovePhoto").style.display="inline-block";
+    document.getElementById("studioPhotoFxBox").classList.add("show");
     drawStudioFrame(performance.now());
     showToast(tr().toasts.photoLoaded);
   };
@@ -2513,11 +2678,26 @@ document.getElementById("studioPhotoInput").addEventListener("change",e=>{
 });
 document.getElementById("studioRemovePhoto").addEventListener("click",()=>{
   if(studioPhotoUrl)URL.revokeObjectURL(studioPhotoUrl);
-  studioPhotoUrl=null;studioPhotoImg=null;
+  studioPhotoUrl=null;studioPhotoImg=null;studioStyledCanvas=null;
   document.getElementById("studioPhotoInput").value="";
   document.getElementById("studioPhotoName").textContent="";
   document.getElementById("studioRemovePhoto").style.display="none";
+  document.getElementById("studioPhotoFxBox").classList.remove("show");
   drawStudioFrame(performance.now());
+});
+document.getElementById("studioPhotoStyleBtns").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-pstyle]");if(!btn||!studioPhotoImg)return;
+  studioPhotoStyle=btn.dataset.pstyle||"original";
+  document.querySelectorAll("#studioPhotoStyleBtns .fx-btn").forEach(x=>x.classList.toggle("active",x===btn));
+  studioStyledCanvas=buildStyledPhoto(studioPhotoImg,studioPhotoStyle);
+  drawStudioFrame(performance.now());
+});
+document.getElementById("studioPhotoMotionBtns").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-pmotion]");if(!btn)return;
+  studioPhotoMotion=btn.dataset.pmotion||"zoom";
+  document.querySelectorAll("#studioPhotoMotionBtns .fx-btn").forEach(x=>x.classList.toggle("active",x===btn));
+  drawStudioFrame(performance.now());
+  startStudioLoop();
 });
 
 document.getElementById("studioAudioInput").addEventListener("change",e=>{
