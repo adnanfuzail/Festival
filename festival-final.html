@@ -25,28 +25,36 @@
 <style>
 :root{
   --bg:#07070f;--bg2:#0e0e1e;--surface:rgba(255,255,255,0.05);--surface-solid:#141428;
-  --border:rgba(255,255,255,0.09);--text:#eeeeff;--muted:rgba(238,238,255,0.42);
+  --border:rgba(255,255,255,0.09);--text:#eeeeff;--muted:rgba(238,238,255,0.62);
   --accent:#ff5f57;--accent-b:#ff8c42;--glow:rgba(255,95,87,0.28);
   --select-bg:#1a1a35;--select-text:#eeeeff;--blur:blur(20px);--ad-bg:rgba(255,255,255,0.03);
   --prose:#d0d0ee;
+  --nav-bg:rgba(12,12,26,0.96);--nav-bar-bg:rgba(20,20,42,0.98);--nav-text:#f2f2ff;
+  --nav-border:rgba(255,255,255,0.16);--nav-pill-bg:rgba(255,255,255,0.07);
+  --nav-pill-hover:rgba(255,255,255,0.14);--nav-active-bg:linear-gradient(135deg,#ff5f57,#ff8c42);
+  --nav-active-text:#111118;--nav-shadow:0 8px 28px rgba(0,0,0,0.48);
 }
-body.vibrant{--bg:#0b0020;--bg2:#110033;--surface-solid:#160028;--accent:#bf5fff;--accent-b:#ff5faa;--glow:rgba(191,95,255,0.3);--select-bg:#1a0035;--select-text:#eeeeff}
-body.minimal{--bg:#f4f2ee;--bg2:#fff;--surface:rgba(0,0,0,0.04);--surface-solid:#f0ede8;--border:rgba(0,0,0,0.09);--text:#1c1c1c;--muted:rgba(0,0,0,0.4);--accent:#e63946;--accent-b:#f4a261;--glow:rgba(230,57,70,0.18);--select-bg:#e8e4df;--select-text:#1c1c1c;--ad-bg:rgba(0,0,0,0.04);--prose:#333}
-body.golden{--bg:#090700;--bg2:#100d00;--surface-solid:#120f01;--surface:rgba(245,197,24,0.05);--border:rgba(245,197,24,0.12);--accent:#f5c518;--accent-b:#ff9d00;--glow:rgba(245,197,24,0.35);--select-bg:#1a1400;--select-text:#f5c518;--prose:#e0d090}
-body.ocean{--bg:#020c1b;--bg2:#0a1628;--surface-solid:#0c1e35;--surface:rgba(56,189,248,0.05);--border:rgba(56,189,248,0.1);--accent:#38bdf8;--accent-b:#34d399;--glow:rgba(56,189,248,0.28);--select-bg:#071525;--select-text:#38bdf8;--prose:#b0d8f0}
+body.vibrant{--bg:#0b0020;--bg2:#110033;--surface-solid:#160028;--accent:#bf5fff;--accent-b:#ff5faa;--glow:rgba(191,95,255,0.3);--select-bg:#1a0035;--select-text:#eeeeff;--nav-bg:rgba(18,0,40,0.96);--nav-bar-bg:rgba(28,0,58,0.98);--nav-text:#f5eeff;--nav-border:rgba(255,255,255,0.18);--nav-pill-bg:rgba(255,255,255,0.07);--nav-pill-hover:rgba(255,255,255,0.15);--nav-active-bg:linear-gradient(135deg,#bf5fff,#ff5faa);--nav-active-text:#120022;--nav-shadow:0 8px 28px rgba(10,0,25,0.55)}
+body.minimal{--bg:#f4f2ee;--bg2:#fff;--surface:rgba(0,0,0,0.04);--surface-solid:#f0ede8;--border:rgba(0,0,0,0.12);--text:#1c1c1c;--muted:rgba(0,0,0,0.58);--accent:#e63946;--accent-b:#f4a261;--glow:rgba(230,57,70,0.18);--select-bg:#e8e4df;--select-text:#1c1c1c;--ad-bg:rgba(0,0,0,0.04);--prose:#333;--nav-bg:rgba(255,255,255,0.98);--nav-bar-bg:#f2efe9;--nav-text:#1c1c1c;--nav-border:rgba(0,0,0,0.16);--nav-pill-bg:#ffffff;--nav-pill-hover:#e8e3da;--nav-active-bg:linear-gradient(135deg,#c92a37,#c2410c);--nav-active-text:#ffffff;--nav-shadow:0 6px 20px rgba(0,0,0,0.1)}
+body.golden{--bg:#090700;--bg2:#100d00;--surface-solid:#120f01;--surface:rgba(245,197,24,0.05);--border:rgba(245,197,24,0.18);--muted:rgba(255,244,196,0.68);--accent:#f5c518;--accent-b:#ff9d00;--glow:rgba(245,197,24,0.35);--select-bg:#1a1400;--select-text:#f5c518;--prose:#e0d090;--nav-bg:rgba(16,13,2,0.96);--nav-bar-bg:rgba(26,21,3,0.98);--nav-text:#fff4c4;--nav-border:rgba(245,197,24,0.3);--nav-pill-bg:rgba(245,197,24,0.08);--nav-pill-hover:rgba(245,197,24,0.18);--nav-active-bg:linear-gradient(135deg,#f5c518,#ff9d00);--nav-active-text:#141000;--nav-shadow:0 8px 28px rgba(0,0,0,0.55)}
+body.ocean{--bg:#020c1b;--bg2:#0a1628;--surface-solid:#0c1e35;--surface:rgba(56,189,248,0.05);--border:rgba(56,189,248,0.16);--muted:rgba(210,240,255,0.68);--accent:#38bdf8;--accent-b:#34d399;--glow:rgba(56,189,248,0.28);--select-bg:#071525;--select-text:#38bdf8;--prose:#b0d8f0;--nav-bg:rgba(5,18,36,0.96);--nav-bar-bg:rgba(10,30,54,0.98);--nav-text:#e6f7ff;--nav-border:rgba(56,189,248,0.28);--nav-pill-bg:rgba(56,189,248,0.08);--nav-pill-hover:rgba(56,189,248,0.18);--nav-active-bg:linear-gradient(135deg,#38bdf8,#34d399);--nav-active-text:#021526;--nav-shadow:0 8px 28px rgba(0,0,0,0.5)}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;min-height:100vh;overflow-x:hidden;transition:background 0.6s,color 0.3s}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;min-height:100vh;overflow-x:hidden;overflow-x:clip;transition:background 0.6s,color 0.3s}
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #festBg{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s ease}
 .page{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100vh}
 
-/* NAV TABS */
-.main-nav{display:flex;gap:0;background:var(--surface-solid);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
-.main-nav::-webkit-scrollbar{display:none}
-.nav-tab{padding:12px 22px;font-size:0.82rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Plus Jakarta Sans',sans-serif}
-.nav-tab.active,.nav-tab:hover{color:var(--accent);border-bottom-color:var(--accent)}
+/* SITE HEADER & NAV TABS */
+.site-header{position:sticky;top:0;z-index:100;background:var(--nav-bg);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1.5px solid var(--nav-border);box-shadow:var(--nav-shadow)}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 20px;background:var(--nav-bar-bg)}
+.nav-tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;min-height:40px;font-size:0.9rem;font-weight:600;color:var(--nav-text);cursor:pointer;border-radius:11px;border:1.5px solid var(--nav-border);background:var(--nav-pill-bg);white-space:nowrap;transition:background 0.2s,border-color 0.2s,color 0.2s,transform 0.15s,box-shadow 0.2s;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.01em}
+.nav-tab:hover{background:var(--nav-pill-hover);border-color:var(--accent);color:var(--nav-text);transform:translateY(-1px)}
+.nav-tab.active{background:var(--nav-active-bg);border-color:transparent;color:var(--nav-active-text);font-weight:700;box-shadow:0 4px 16px var(--glow)}
+.nav-tab.active::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-inline-start:2px;flex-shrink:0}
+.nav-tab:focus-visible,.lang-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(forced-colors:active){.site-header{border-bottom:2px solid CanvasText}.nav-tab{border:1px solid ButtonText;color:ButtonText}.nav-tab.active{background:Highlight;color:HighlightText;border:2px solid HighlightText}}
 
 /* AD */
 .ad-top,.ad-mid,.ad-sidebar,.modal-ad{display:none}
@@ -56,7 +64,7 @@ body.ads-enabled .ad-top,body.ads-enabled .ad-mid,body.ads-enabled .ad-sidebar,b
 .ad-slot{width:100%;display:flex;flex-direction:column;align-items:center}
 
 /* HEADER */
-.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);position:sticky;top:0;z-index:100}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:11px 28px;background:transparent;border-bottom:1px solid var(--nav-border)}
 .brand{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .custom-select{position:relative;display:inline-block}
@@ -69,7 +77,7 @@ body.ads-enabled .ad-top,body.ads-enabled .ad-mid,body.ads-enabled .ad-sidebar,b
 /* LAYOUT */
 .content-grid{flex:1;display:grid;grid-template-columns:1fr 300px;gap:0;max-width:1200px;margin:0 auto;width:100%;padding:40px 24px;align-items:start}
 .main-col{display:flex;flex-direction:column;gap:36px;padding-right:32px}
-.sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:86px}
+.sidebar{display:flex;flex-direction:column;gap:20px;position:sticky;top:132px}
 
 /* PAGE SECTIONS */
 .section-page{display:none}
@@ -392,15 +400,72 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 @media(max-width:860px){.content-grid{grid-template-columns:1fr;padding:28px 16px}.main-col{padding-right:0}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar-card,.ad-sidebar{flex:1;min-width:240px}}
-@media(max-width:540px){.top-bar{padding:12px 14px;flex-wrap:wrap;gap:8px}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.modal-content{padding:20px 18px 28px}.modal-title{font-size:1.5rem}}
+@media(max-width:540px){.top-bar{padding:10px 14px;flex-wrap:wrap;gap:8px}.main-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px}.main-nav .nav-tab:last-child:nth-child(odd){grid-column:1/-1}.nav-tab{padding:9px 8px;font-size:0.82rem;white-space:normal;text-align:center;line-height:1.25}.countdown-grid{grid-template-columns:repeat(2,1fr);max-width:280px}.share-buttons{grid-template-columns:repeat(2,1fr)}.controls{width:100%}.custom-select select{flex:1;font-size:0.76rem;min-width:90px}.article-grid{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.modal-content{padding:20px 18px 28px}.modal-title{font-size:1.5rem}}
+
+/* ══════════════════════ MANANA (CHEER UP GF) CARDS ══════════════════════ */
+.manana-hero{background:linear-gradient(135deg,rgba(255,95,140,0.18),rgba(191,95,255,0.12));border:1.5px solid rgba(255,105,160,0.38);border-radius:22px;padding:22px 24px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+body.minimal .manana-hero{background:linear-gradient(135deg,rgba(230,57,70,0.08),rgba(244,114,182,0.12));border-color:rgba(230,57,70,0.28)}
+.manana-hero-title{font-family:'Syne','Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:clamp(1.25rem,3vw,1.65rem);font-weight:800;line-height:1.2;margin-bottom:6px;background:linear-gradient(135deg,#ff6b9d,#ffb347);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+body.minimal .manana-hero-title{background:linear-gradient(135deg,#b91c4b,#c2410c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.manana-hero-sub{font-size:0.88rem;color:var(--text);opacity:0.86;line-height:1.55;max-width:540px}
+.manana-tone-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1.5px solid rgba(255,105,160,0.35);background:var(--surface-solid);flex-shrink:0}
+.manana-tone-btn{padding:6px 12px;border:none;border-radius:8px;background:transparent;color:var(--nav-text);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.manana-tone-btn:hover{background:var(--nav-pill-hover)}
+.manana-tone-btn.active{background:linear-gradient(135deg,#e11d64,#f97316);color:#fff;font-weight:700}
+.manana-composer{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:20px;margin-bottom:22px;display:flex;flex-direction:column;gap:14px;backdrop-filter:var(--blur)}
+.manana-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.manana-field label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);opacity:0.82;margin-bottom:6px}
+.manana-field input,.manana-field textarea{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.88rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+.manana-field textarea{min-height:68px;resize:vertical;line-height:1.5}
+.manana-field input:focus,.manana-field textarea:focus{border-color:#ff5f9e;box-shadow:0 0 0 3px rgba(255,95,158,0.25)}
+.manana-field input::placeholder,.manana-field textarea::placeholder{color:var(--muted)}
+.manana-chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.manana-chip{padding:6px 12px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+.manana-chip:hover{border-color:#ff5f9e;transform:translateY(-1px)}
+.manana-chip.active{background:linear-gradient(135deg,#e11d64,#db2777);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(225,29,100,0.35)}
+.manana-tip{font-size:0.78rem;color:var(--text);opacity:0.84;background:rgba(255,95,158,0.09);border:1px solid rgba(255,95,158,0.28);border-radius:12px;padding:10px 14px;line-height:1.5}
+.manana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.manana-card{background:var(--surface-solid);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s}
+.manana-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(225,29,100,0.25)}
+.manana-canvas-wrap{position:relative;cursor:pointer;background:#1a0616}
+.manana-canvas{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.manana-card-body{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.manana-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.manana-card-title{font-size:0.88rem;font-weight:700;color:var(--text);line-height:1.3}
+.manana-cat-pill{font-size:0.64rem;font-weight:700;padding:3px 8px;border-radius:50px;background:rgba(255,95,158,0.18);color:#ff8fbe;white-space:nowrap;border:1px solid rgba(255,95,158,0.32)}
+body.minimal .manana-cat-pill{color:#9f1239;background:rgba(225,29,100,0.1)}
+.manana-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.mn-btn{padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;transition:transform 0.15s,opacity 0.2s,background 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.mn-btn:hover{transform:translateY(-1px);opacity:0.94}
+.mn-btn.mn-dl{background:linear-gradient(135deg,#e11d64,#f97316);border-color:transparent;color:#fff}
+.mn-btn.mn-wa{background:#15803d;border-color:transparent;color:#fff}
+.mn-btn.mn-link{border-color:rgba(255,95,158,0.55);color:var(--text)}
+.mn-btn.mn-link:hover{background:rgba(255,95,158,0.18)}
+.mn-btn:focus-visible,.manana-chip:focus-visible,.manana-tone-btn:focus-visible,.mn-forgive-btn:focus-visible,.mn-angry-btn:focus-visible{outline:2px solid #ff5f9e;outline-offset:2px}
+.manana-modal-box{max-width:520px;background:var(--bg2);border:1.5px solid rgba(255,105,160,0.45);border-radius:24px;overflow:hidden;position:relative;width:100%;margin:auto}
+.manana-modal-inner{padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.manana-modal-canvas{width:100%;max-width:340px;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,0.45);border:2px solid rgba(255,105,160,0.5)}
+.manana-plea-bubble{display:none;padding:10px 16px;border-radius:14px;background:rgba(255,95,158,0.16);border:1.5px solid rgba(255,95,158,0.4);color:var(--text);font-size:0.9rem;font-weight:600;line-height:1.45;width:100%}
+.manana-plea-bubble.show{display:block;animation:pageReveal 0.3s ease both}
+.manana-decision-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.mn-forgive-btn{padding:12px 22px;border-radius:50px;border:none;background:linear-gradient(135deg,#e11d64,#f97316);color:#fff;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.92rem;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(225,29,100,0.4);transition:transform 0.2s}
+.mn-forgive-btn:hover{transform:scale(1.04)}
+.mn-angry-btn{padding:12px 18px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:0.86rem;font-weight:700;cursor:pointer;transition:transform 0.2s}
+.manana-success-box{display:none;flex-direction:column;gap:10px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(22,163,74,0.16);border:1.5px solid rgba(74,222,128,0.45);width:100%}
+.manana-success-box.show{display:flex;animation:pageReveal 0.35s ease both}
+.manana-success-box p{font-size:0.92rem;font-weight:600;color:var(--text);line-height:1.45}
+.manana-share-box{width:100%;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.manana-share-url{font-size:0.78rem;color:var(--accent-b);word-break:break-all;background:var(--surface-solid);border:1px solid var(--border);padding:8px 10px;border-radius:10px;text-align:left}
+@media(max-width:600px){.manana-fields{grid-template-columns:1fr}.manana-hero{padding:16px}}
+@media(max-width:420px){.manana-grid{grid-template-columns:1fr}}
 .article-note{font-size:0.8rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px}
-.lang-bar{display:flex;align-items:center;gap:8px;padding:8px 24px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.lang-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
 .lang-bar::-webkit-scrollbar{display:none}
-.lang-bar-label{font-size:0.74rem;font-weight:600;color:var(--muted);white-space:nowrap}
-.lang-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-solid);flex-shrink:0}
-.lang-tab{padding:5px 11px;border:none;border-radius:8px;background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
-.lang-tab:hover{color:var(--text)}
-.lang-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent-b));color:#fff;box-shadow:0 2px 10px var(--glow)}
+.lang-bar-label{font-size:0.76rem;font-weight:600;color:var(--nav-text);opacity:0.85;white-space:nowrap}
+.lang-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:11px;border:1.5px solid var(--nav-border);background:var(--surface-solid);flex-shrink:0}
+.lang-tab{padding:5px 11px;border:none;border-radius:8px;background:transparent;color:var(--nav-text);opacity:0.86;font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.lang-tab:hover{opacity:1;background:var(--nav-pill-hover)}
+.lang-tab.active{opacity:1;background:var(--nav-active-bg);color:var(--nav-active-text);box-shadow:0 2px 10px var(--glow)}
 .clock,.countdown-grid{direction:ltr}
 .custom-select select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif}
 .nav-tab,.tpl-btn,.share-main,.share-buttons button,.tab,.fest-read-btn,.gc-dl,.gen-btn,.link-actions button,.history-search input,.name-row input,textarea#customMsg,.link-field input,.link-field select{font-family:'Plus Jakarta Sans','Noto Sans Devanagari','Noto Sans Gujarati','Noto Sans Tamil','Noto Sans Bengali','Noto Sans Arabic',sans-serif}
@@ -427,16 +492,53 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
   </div>
 </div>
 
+<div id="mananaModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mananaModalHeading" aria-hidden="true">
+  <div class="manana-modal-box">
+    <button class="modal-close" type="button" aria-label="Close card" id="mananaModalClose">✕</button>
+    <div class="manana-modal-inner">
+      <h2 id="mananaModalHeading" style="font-family:'Syne','Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;font-size:1.2rem;font-weight:800;padding-right:28px">💌 Special Sorry Card</h2>
+      <canvas class="manana-modal-canvas" id="mananaModalCanvas" width="600" height="750"></canvas>
+      <div class="manana-plea-bubble" id="mananaPleaBubble" aria-live="polite"></div>
+      <div class="manana-decision-row" id="mananaDecisionRow">
+        <button class="mn-forgive-btn" type="button" id="mananaForgiveBtn">💖 Maan Gayi!</button>
+        <button class="mn-angry-btn" type="button" id="mananaAngryBtn">😤 Abhi Nahi</button>
+      </div>
+      <div class="manana-success-box" id="mananaSuccessBox" aria-live="polite">
+        <p id="mananaSuccessText">Yayyy! Thank you jaan ❤️ Ab tumhari treat pakki!</p>
+        <button class="mn-btn mn-wa" type="button" id="mananaReplyWaBtn" style="padding:10px 18px;font-size:0.84rem">💬 Reply on WhatsApp</button>
+      </div>
+      <div class="manana-share-box" id="mananaShareBox">
+        <div class="manana-share-url" id="mananaModalUrl"></div>
+        <div class="manana-actions">
+          <button class="mn-btn mn-dl" type="button" id="mananaModalDlBtn">⬇ Download PNG</button>
+          <button class="mn-btn mn-wa" type="button" id="mananaModalWaBtn">💬 Send on WhatsApp</button>
+          <button class="mn-btn" type="button" id="mananaModalCopyBtn">📋 Copy Link</button>
+          <button class="mn-btn" type="button" id="mananaModalMsgCopyBtn">💌 Copy Msg</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="page">
 <div class="ad-top" id="adTopSlot"><div class="ad-slot"><div class="ad-label">Advertisement</div></div></div>
 
-<header class="top-bar">
-  <div class="brand">🎉 FestivCount</div>
-  <div class="controls">
-    <div class="custom-select"><select id="themeSelect" aria-label="Select theme"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
-    <div class="custom-select"><select id="animationSelect" aria-label="Select animation mode"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
-    <div class="custom-select"><select id="countrySelect" aria-label="Select country public holidays" title="Public holidays by country"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
+<header class="site-header">
+  <div class="top-bar">
+    <div class="brand">🎉 FestivCount</div>
+    <div class="controls">
+      <div class="custom-select"><select id="themeSelect" aria-label="Select theme"><option value="dark">🌙 Dark</option><option value="vibrant">🔮 Vibrant</option><option value="minimal">☀️ Minimal</option><option value="golden">✨ Golden</option><option value="ocean">🌊 Ocean</option></select></div>
+      <div class="custom-select"><select id="animationSelect" aria-label="Select animation mode"><option value="subtle">✦ Subtle</option><option value="balanced">◉ Balanced</option><option value="festive">🎉 Festive</option></select></div>
+      <div class="custom-select"><select id="countrySelect" aria-label="Select country public holidays" title="Public holidays by country"><option value="IN">🇮🇳 India</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="AU">🇦🇺 Australia</option></select></div>
+    </div>
   </div>
+  <nav class="main-nav" role="tablist" aria-label="Main sections">
+    <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home" data-i18n="navHome">🏠 Home</button>
+    <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="history" data-i18n="navHistory">📖 Festival History</button>
+    <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="cards" data-i18n="navCards">🎨 Greeting Cards</button>
+    <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="manana" data-i18n="navManana">🥺 Cheer Up GF</button>
+    <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="link" data-i18n="navLink">🔗 Custom Link</button>
+  </nav>
 </header>
 
 <div class="lang-bar">
@@ -451,13 +553,6 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
     <button class="lang-tab" type="button" data-lang="ur" aria-pressed="false">اردو</button>
   </div>
 </div>
-
-<nav class="main-nav" role="tablist" aria-label="Main sections">
-  <button class="nav-tab active" type="button" role="tab" aria-selected="true" data-tab="home" data-i18n="navHome">🏠 Home</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="history" data-i18n="navHistory">📖 Festival History</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="cards" data-i18n="navCards">🎨 Greeting Cards</button>
-  <button class="nav-tab" type="button" role="tab" aria-selected="false" data-tab="link" data-i18n="navLink">🔗 Custom Link</button>
-</nav>
 
 <div class="content-grid">
 <div class="main-col">
@@ -761,6 +856,49 @@ body.minimal .studio-textarea,body.minimal .studio-input{background:var(--bg2)}
   <div class="card-grid" id="cardGrid"></div>
 </div>
 
+<!-- ══ MANANA (CHEER UP GF) TAB ══ -->
+<div id="tab-manana" class="section-page">
+  <div class="manana-hero">
+    <div>
+      <h2 class="manana-hero-title">🥺 Roothi Hui Girlfriend Ko Manane Ke Cards</h2>
+      <p class="manana-hero-sub">Apna naam, uska pyaara nickname, apni promise aur ek chhoti si treat add karo — phir PNG download karo ya interactive <strong>"Maan Gayi / Abhi Nahi"</strong> link seedha WhatsApp pe bhejo!</p>
+    </div>
+    <div class="manana-tone-tabs" id="mananaToneTabs" role="group" aria-label="Card message language">
+      <button class="manana-tone-btn active" type="button" data-tone="hinglish" aria-pressed="true">Hinglish</button>
+      <button class="manana-tone-btn" type="button" data-tone="hi" aria-pressed="false">हिंदी</button>
+      <button class="manana-tone-btn" type="button" data-tone="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="manana-composer">
+    <div class="manana-fields">
+      <div class="manana-field">
+        <label for="mnHerName">💕 Girlfriend Ka Naam / Nickname</label>
+        <input type="text" id="mnHerName" placeholder="e.g. Priya, Jaan, Cutie, Baby" maxlength="32"/>
+      </div>
+      <div class="manana-field">
+        <label for="mnYourName">🙋 Tumhara Naam</label>
+        <input type="text" id="mnYourName" placeholder="e.g. Rahul, Adnan" maxlength="32"/>
+      </div>
+    </div>
+    <div class="manana-field">
+      <label for="mnCustomNote">✍️ Custom Sorry / Dil Ki Baat (optional — khaali chhodo to ready-made message use hoga)</label>
+      <textarea id="mnCustomNote" placeholder="e.g. Sorry jaan, galti meri thi. Tum meri smile ki wajah ho, please maaf kar do..." maxlength="160"></textarea>
+    </div>
+    <div>
+      <span class="studio-label">🎁 Peace-Offering Treat Add Karo (Card pe badge ban ke aayega)</span>
+      <div class="manana-chip-row" id="mananaTreatRow"></div>
+    </div>
+    <div>
+      <span class="studio-label">🎭 Mood / Category</span>
+      <div class="manana-chip-row" id="mananaFilterRow"></div>
+    </div>
+    <div class="manana-tip">💡 <strong>Tip:</strong> Kisi bhi card par <strong>🔗 Interactive Link</strong> dabao — jab wo link kholegi to usko floating hearts ke saath <em>"Maan Gayi!"</em> aur <em>"Abhi Nahi"</em> wale cute buttons dikhenge!</div>
+  </div>
+
+  <div class="manana-grid" id="mananaGrid"></div>
+</div>
+
 <!-- ══ CUSTOM LINK TAB ══ -->
 <div id="tab-link" class="section-page">
   <div class="link-tool">
@@ -833,7 +971,7 @@ const I18N={
   en:{
     pageTitle:"🎉 FestivCount — Festival History, Greetings & Cards",
     langLabel:"🌐 Language:",
-    navHome:"🏠 Home",navHistory:"📖 Festival History",navCards:"🎨 Greeting Cards",navLink:"🔗 Custom Link",
+    navHome:"🏠 Home",navHistory:"📖 Festival History",navCards:"🎨 Greeting Cards",navManana:"🥺 Cheer Up GF",navLink:"🔗 Custom Link",
     adLabel:"Advertisement",
     days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",daysShort:"days",
     msgTitle:"📝 Your Greeting",tplFormal:"Formal",tplFun:"Fun 🎊",tplShort:"Short",
@@ -944,7 +1082,7 @@ const I18N={
   mr:{
     pageTitle:"🎉 FestivCount — सणांचा इतिहास, शुभेच्छा आणि कार्ड्स",
     langLabel:"🌐 भाषा:",
-    navHome:"🏠 मुख्यपृष्ठ",navHistory:"📖 सणांचा इतिहास",navCards:"🎨 शुभेच्छा कार्ड्स",navLink:"🔗 कस्टम लिंक",
+    navHome:"🏠 मुख्यपृष्ठ",navHistory:"📖 सणांचा इतिहास",navCards:"🎨 शुभेच्छा कार्ड्स",navManana:"🥺 रुसलेल्या GF ला मनवा",navLink:"🔗 कस्टम लिंक",
     adLabel:"जाहिरात",
     days:"दिवस",hours:"तास",minutes:"मिनिटे",seconds:"सेकंद",daysShort:"दिवस",
     msgTitle:"📝 तुमचा शुभेच्छा संदेश",tplFormal:"औपचारिक",tplFun:"मजेशीर 🎊",tplShort:"थोडक्यात",
@@ -1089,7 +1227,7 @@ const I18N={
   hi:{
     pageTitle:"🎉 FestivCount — त्योहारों का इतिहास, शुभकामनाएँ और कार्ड्स",
     langLabel:"🌐 भाषा:",
-    navHome:"🏠 होम",navHistory:"📖 त्योहार इतिहास",navCards:"🎨 ग्रीटिंग कार्ड्स",navLink:"🔗 कस्टम लिंक",
+    navHome:"🏠 होम",navHistory:"📖 त्योहार इतिहास",navCards:"🎨 ग्रीटिंग कार्ड्स",navManana:"🥺 रूठी GF को मनाएं",navLink:"🔗 कस्टम लिंक",
     adLabel:"विज्ञापन",
     days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",daysShort:"दिन",
     msgTitle:"📝 आपका संदेश",tplFormal:"औपचारिक",tplFun:"मज़ेदार 🎊",tplShort:"छोटा",
@@ -1234,7 +1372,7 @@ const I18N={
   gu:{
     pageTitle:"🎉 FestivCount — તહેવારોનો ઇતિહાસ, શુભેચ્છાઓ અને કાર્ડ્સ",
     langLabel:"🌐 ભાષા:",
-    navHome:"🏠 હોમ",navHistory:"📖 તહેવાર ઇતિહાસ",navCards:"🎨 ગ્રીટિંગ કાર્ડ્સ",navLink:"🔗 કસ્ટમ લિંક",
+    navHome:"🏠 હોમ",navHistory:"📖 તહેવાર ઇતિહાસ",navCards:"🎨 ગ્રીટિંગ કાર્ડ્સ",navManana:"🥺 રીસાયેલી GF ને મનાવો",navLink:"🔗 કસ્ટમ લિંક",
     adLabel:"જાહેરાત",
     days:"દિવસ",hours:"કલાક",minutes:"મિનિટ",seconds:"સેકન્ડ",daysShort:"દિવસ",
     msgTitle:"📝 તમારો સંદેશ",tplFormal:"ઔપચારિક",tplFun:"મજેદાર 🎊",tplShort:"ટૂંકું",
@@ -1361,7 +1499,7 @@ const I18N={
   ta:{
     pageTitle:"🎉 FestivCount — திருவிழா வரலாறு, வாழ்த்துக்கள் & கார்டுகள்",
     langLabel:"🌐 மொழி:",
-    navHome:"🏠 முகப்பு",navHistory:"📖 திருவிழா வரலாறு",navCards:"🎨 வாழ்த்து அட்டைகள்",navLink:"🔗 தனிப்பயன் இணைப்பு",
+    navHome:"🏠 முகப்பு",navHistory:"📖 திருவிழா வரலாறு",navCards:"🎨 வாழ்த்து அட்டைகள்",navManana:"🥺 GF சமாதானம்",navLink:"🔗 தனிப்பயன் இணைப்பு",
     adLabel:"விளம்பரம்",
     days:"நாட்கள்",hours:"மணி",minutes:"நிமிடம்",seconds:"வினாடி",daysShort:"நாள்",
     msgTitle:"📝 உங்கள் வாழ்த்து",tplFormal:"மரியாதை",tplFun:"மகிழ்ச்சி 🎊",tplShort:"சுருக்கம்",
@@ -1488,7 +1626,7 @@ const I18N={
   bn:{
     pageTitle:"🎉 FestivCount — উৎসবের ইতিহাস, শুভেচ্ছা ও কার্ড",
     langLabel:"🌐 ভাষা:",
-    navHome:"🏠 হোম",navHistory:"📖 উৎসবের ইতিহাস",navCards:"🎨 শুভেচ্ছা কার্ড",navLink:"🔗 কাস্টম লিঙ্ক",
+    navHome:"🏠 হোম",navHistory:"📖 উৎসবের ইতিহাস",navCards:"🎨 শুভেচ্ছা কার্ড",navManana:"🥺 GF-কে মানান",navLink:"🔗 কাস্টম লিঙ্ক",
     adLabel:"বিজ্ঞাপন",
     days:"দিন",hours:"ঘণ্টা",minutes:"মিনিট",seconds:"সেকেন্ড",daysShort:"দিন",
     msgTitle:"📝 আপনার শুভেচ্ছা বার্তা",tplFormal:"আনুষ্ঠানিক",tplFun:"মজার 🎊",tplShort:"সংক্ষিপ্ত",
@@ -1614,7 +1752,7 @@ const I18N={
   ur:{
     pageTitle:"🎉 FestivCount — تہواروں کی تاریخ، مبارکباد اور کارڈز",
     langLabel:"🌐 زبان:",
-    navHome:"🏠 ہوم",navHistory:"📖 تہواروں کی تاریخ",navCards:"🎨 گریٹنگ کارڈز",navLink:"🔗 کسٹم لنک",
+    navHome:"🏠 ہوم",navHistory:"📖 تہواروں کی تاریخ",navCards:"🎨 گریٹنگ کارڈز",navManana:"🥺 روٹھی GF کو منائیں",navLink:"🔗 کسٹم لنک",
     adLabel:"اشتہار",
     days:"دن",hours:"گھنٹے",minutes:"منٹ",seconds:"سیکنڈ",daysShort:"دن",
     msgTitle:"📝 آپ کا پیغام",tplFormal:"باوقار",tplFun:"پُرجوش 🎊",tplShort:"مختصر",
@@ -2064,6 +2202,7 @@ document.querySelectorAll(".nav-tab").forEach(btn=>{
     document.getElementById("tab-"+tab).classList.add("active");
     if(tab==="history")renderArticles(document.getElementById("historySearch").value);
     if(tab==="cards"){renderCards();startStudioLoop()}else{stopStudioLoop()}
+    if(tab==="manana")renderManana();
     if(tab==="link")updateLinkStats();
   });
 });
@@ -2307,7 +2446,7 @@ function closeModal(){
   if(lastFocusedEl&&typeof lastFocusedEl.focus==="function")lastFocusedEl.focus();
 }
 document.getElementById("articleModal").addEventListener("click",e=>{if(e.target===document.getElementById("articleModal"))closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMananaModal()}});
 
 /* ══ GREETING CARDS + PHOTO/QUOTE/AUDIO ANIMATED STUDIO ══ */
 let activeCardFilter="All",studioAnim="sparkle",studioBg="sunset",studioTextColor="#ffffff";
@@ -3193,6 +3332,12 @@ function readURLParams(){
   const p=new URLSearchParams(window.location.search);
   const langParam=(p.get("lang")||"").trim();
   if(VALID_LANGS.has(langParam)){currentLang=langParam;storageSet("lang",currentLang)}
+  if(p.get("manana")==="1"){
+    const safeTheme=(p.get("theme")||"").trim();
+    if(safeTheme&&VALID_THEMES.has(safeTheme))applyTheme(safeTheme);
+    setTimeout(()=>openMananaFromParams(p),120);
+    return;
+  }
   const from=(p.get("from")||"").trim();
   if(!from)return;
   hasSharedGreeting=true;
@@ -3260,6 +3405,423 @@ function spawnTapSparks(x,y){
 document.addEventListener("click",e=>{
   if(e.target.closest(".share-main,.cp,.anim-btn,.fest-item,.gen-btn"))spawnTapSparks(e.clientX,e.clientY);
 });
+
+/* ══ MANANA (CHEER UP GF) CARDS ══ */
+const MANANA_CATS=[
+  {id:"All",label:{hinglish:"All Cards",hi:"सभी कार्ड",en:"All Cards"}},
+  {id:"cute",label:{hinglish:"🥺 Cute Sorry",hi:"🥺 क्यूट सॉरी",en:"🥺 Cute Sorry"}},
+  {id:"funny",label:{hinglish:"😂 Funny Manana",hi:"😂 फनी मनाना",en:"😂 Playful"}},
+  {id:"romantic",label:{hinglish:"💕 Romantic",hi:"💕 रोमांटिक",en:"💕 Romantic"}},
+  {id:"promise",label:{hinglish:"🤞 Promises",hi:"🤞 वादे",en:"🤞 Promises"}},
+  {id:"treat",label:{hinglish:"🍫 Treat Offer",hi:"🍫 ट्रीट ऑफर",en:"🍫 Treat Offer"}}
+];
+const MANANA_TREATS=[
+  {id:"none",label:{hinglish:"No Treat",hi:"कोई नहीं",en:"None"},badge:""},
+  {id:"choco",label:{hinglish:"🍫 Chocolate",hi:"🍫 चॉकलेट",en:"🍫 Chocolate"},badge:"🍫 Dairy Milk Treat Included!"},
+  {id:"icecream",label:{hinglish:"🍦 Ice Cream",hi:"🍦 आइसक्रीम",en:"🍦 Ice Cream"},badge:"🍦 Ice Cream Date On Me!"},
+  {id:"momos",label:{hinglish:"🥟 Momos",hi:"🥟 मोमोज़",en:"🥟 Momos"},badge:"🥟 Unlimited Momos Party!"},
+  {id:"chai",label:{hinglish:"☕ Coffee / Chai",hi:"☕ कॉफी / चाय",en:"☕ Coffee / Chai"},badge:"☕ Special Coffee / Chai Date!"},
+  {id:"roses",label:{hinglish:"🌹 Roses",hi:"🌹 गुलाब",en:"🌹 Roses"},badge:"🌹 Fresh Rose Bouquet For You!"},
+  {id:"hug",label:{hinglish:"🤗 Tight Hug",hi:"🤗 प्यारा हग",en:"🤗 Tight Hug"},badge:"🤗 100 Tight Hugs Voucher!"},
+  {id:"drive",label:{hinglish:"🚗 Long Drive",hi:"🚗 लॉन्ग ड्राइव",en:"🚗 Long Drive"},badge:"🚗 Long Drive + Your Playlist!"},
+  {id:"movie",label:{hinglish:"🎬 Movie Night",hi:"🎬 मूवी नाइट",en:"🎬 Movie Night"},badge:"🎬 Movie Night + Popcorn!"}
+];
+const MANANA_PLEAS={
+  hinglish:[
+    "Please na baby, maan jao 🥺",
+    "Ek chocolate extra dunga pakka! 🍫",
+    "Kaan pakad ke sorry bol raha hoon 🙏",
+    "Tum naraz hoti ho to din soona lagta hai 💔",
+    "Acha baba, 2 hugs + ice cream + tumhari pasand ki movie 🍦🎬",
+    "Ab toh ek chhoti si smile kar do jaan 🥹"
+  ],
+  hi:[
+    "प्लीज़ ना बेबी, मान जाओ 🥺",
+    "एक चॉकलेट एक्स्ट्रा दूँगा पक्का! 🍫",
+    "कान पकड़ के सॉरी बोल रहा हूँ 🙏",
+    "तुम नाराज़ होती हो तो पूरा दिन सूना लगता है 💔",
+    "अच्छा बाबा, 2 हग + आइसक्रीम + तुम्हारी पसंद की मूवी 🍦🎬",
+    "अब तो एक प्यारी सी स्माइल कर दो जान 🥹"
+  ],
+  en:[
+    "Please forgive me, love 🥺",
+    "I'll bring extra chocolates too! 🍫",
+    "Truly sorry — I'm owning my mistake 🙏",
+    "My whole day feels incomplete without your smile 💔",
+    "Okay okay — 2 big hugs + ice cream + your movie pick 🍦🎬",
+    "Just one little smile for me, please? 🥹"
+  ]
+};
+const mananaCards=[
+  {
+    id:"sorry-jaan",cat:"cute",emoji:"🥺",bg1:"#3b0a26",bg2:"#190517",accent:"#ff75a0",pattern:"hearts",
+    title:{hinglish:"I'm Really Sorry, Jaan",hi:"आई एम रियली सॉरी, जान",en:"I'm Truly Sorry, Love"},
+    msg:{
+      hinglish:"Galti meri thi aur mujhe dil se afsos hai. Tumhari smile mere liye sabse important hai. Please maaf kar do na?",
+      hi:"ग़लती मेरी थी और मुझे दिल से अफ़सोस है। तुम्हारी मुस्कान मेरे लिए सबसे ज़रूरी है। प्लीज़ माफ़ कर दो ना?",
+      en:"I messed up and I'm truly sorry. Your smile means everything to me. Can we talk and make things right?"
+    },
+    promise:{hinglish:"Promise: Aage se dhyaan rakhunga 🤞",hi:"वादा: आगे से पूरा ध्यान रखूँगा 🤞",en:"Promise: I'll do better 🤞"}
+  },
+  {
+    id:"kaan-pakad",cat:"cute",emoji:"🙇",bg1:"#2e1042",bg2:"#12061f",accent:"#d8b4fe",pattern:"sparkles",
+    title:{hinglish:"Kaan Pakad Ke Sorry!",hi:"कान पकड़ के सॉरी!",en:"Official Big Apology!"},
+    msg:{
+      hinglish:"Dono kaan pakad ke sorry bol raha hoon! Ab zyada der naraz mat raho, meri cutie.",
+      hi:"दोनों कान पकड़ के सॉरी बोल रहा हूँ! अब ज़्यादा देर नाराज़ मत रहो, मेरी क्यूटी।",
+      en:"Hands up, ego down — I'm officially apologizing with a full puppy-dog face! Please don't stay mad."
+    },
+    promise:{hinglish:"Status: Full Sharminda Mode",hi:"स्टेटस: पूरा शर्मिंदा मोड",en:"Status: Sincerely Sorry Mode"}
+  },
+  {
+    id:"galti-meri",cat:"romantic",emoji:"💌",bg1:"#3d0814",bg2:"#1a0309",accent:"#fda4af",pattern:"petals",
+    title:{hinglish:"Galti Meri Thi, Pyaar Bhi Mera",hi:"ग़लती मेरी थी, प्यार भी मेरा",en:"My Mistake, My Whole Heart"},
+    msg:{
+      hinglish:"Main perfect nahi hoon, par tumse saccha pyaar karta hoon. Mujhse ruthna chalega, par door mat jaana.",
+      hi:"मैं परफेक्ट नहीं हूँ, पर तुमसे सच्चा प्यार करता हूँ। मुझसे रूठना चलेगा, पर दूर मत जाना।",
+      en:"I'm not perfect, but my love for you is real. It's okay to be upset — I just want to listen and fix it."
+    },
+    promise:{hinglish:"Always Team Us ❤️",hi:"हमेशा सिर्फ़ हम ❤️",en:"Always On Your Team ❤️"}
+  },
+  {
+    id:"cute-fight",cat:"funny",emoji:"🧸",bg1:"#422006",bg2:"#1c0d02",accent:"#fbbf24",pattern:"stars",
+    title:{hinglish:"Ladai Khatam, Hug Shuru!",hi:"लड़ाई ख़त्म, हग शुरू!",en:"Ceasefire & Cuddles"},
+    msg:{
+      hinglish:"Tum gussa karte hue bhi cute lagti ho, par hanste hue 100x zyada! Chalo peace sign karte hain.",
+      hi:"तुम गुस्सा करते हुए भी क्यूट लगती हो, पर हँसते हुए 100x ज़्यादा! चलो सुलह करते हैं।",
+      en:"You're cute even when mad, but 100x cuter when smiling! Calling an official ceasefire right now."
+    },
+    promise:{hinglish:"No More Ego, Only Hugs",hi:"कोई ईगो नहीं, सिर्फ़ हग्स",en:"Zero Ego, Unlimited Hugs"}
+  },
+  {
+    id:"smile-karo",cat:"cute",emoji:"🥹",bg1:"#082f49",bg2:"#041626",accent:"#7dd3fc",pattern:"bubbles",
+    title:{hinglish:"Bas Ek Smile Kar Do",hi:"बस एक स्माइल कर दो",en:"Just One Smile, Please"},
+    msg:{
+      hinglish:"Jab tum chup ho jaati ho na, phone bhi boring lagta hai. Ek pyaari si smile bhej do please!",
+      hi:"जब तुम चुप हो जाती हो ना, तो सब कुछ सूना लगता है। एक प्यारी सी स्माइल भेज दो प्लीज़!",
+      en:"Everything feels quiet and dull when you're upset with me. Sending you this card just to see you smile."
+    },
+    promise:{hinglish:"Waiting For Your Text 💬",hi:"तुम्हारे मैसेज का इंतज़ार 💬",en:"Waiting For Your Call 💬"}
+  },
+  {
+    id:"treat-coupon",cat:"treat",emoji:"🍫",bg1:"#3b1d0e",bg2:"#1a0c05",accent:"#fb923c",pattern:"sparkles",
+    title:{hinglish:"Official Treat Coupon",hi:"ऑफ़िशियल ट्रीट कूपन",en:"Official Peace Coupon"},
+    msg:{
+      hinglish:"Yeh card tumhare liye ek official coupon hai! Narazgi maaf karo aur jo pasand ho wo order karwa lo.",
+      hi:"यह कार्ड तुम्हारे लिए ऑफ़िशियल कूपन है! नाराज़गी माफ़ करो और अपनी पसंद की ट्रीट ले लो।",
+      en:"This card is your official redeemable peace coupon! Forgive me and pick whatever treat you're craving."
+    },
+    promise:{hinglish:"Lifetime Valid · No Expiry",hi:"लाइफ़टाइम वैलिड · नो एक्सपायरी",en:"Valid Anytime · No Expiry"}
+  },
+  {
+    id:"promise-again",cat:"promise",emoji:"🤞",bg1:"#064e3b",bg2:"#022019",accent:"#6ee7b7",pattern:"stars",
+    title:{hinglish:"Promise: Dil Se Sununga",hi:"वादा: दिल से सुनूँगा",en:"I Promise To Listen"},
+    msg:{
+      hinglish:"Sirf sorry nahi bol raha — main tumhari baat samjhunga aur apni galti sach mein sudhaarunga.",
+      hi:"सिर्फ़ सॉरी नहीं बोल रहा — मैं तुम्हारी बात समझूँगा और अपनी ग़लती सच में सुधारूँगा।",
+      en:"Not just empty words — I promise to listen better, respect your feelings, and genuinely do better."
+    },
+    promise:{hinglish:"Actions > Words 💛",hi:"वादा सिर्फ़ शब्दों का नहीं 💛",en:"Actions Over Words 💛"}
+  },
+  {
+    id:"miss-chai",cat:"funny",emoji:"☕",bg1:"#2c1810",bg2:"#120906",accent:"#fdba74",pattern:"bubbles",
+    title:{hinglish:"Chai Se Zyada Miss You",hi:"चाय से ज़्यादा मिस यू",en:"Miss You More Than Coffee"},
+    msg:{
+      hinglish:"Main chai/coffee bhi miss kar sakta hoon, par tumhari aawaz aur hassi bilkul nahi! Maan jao na?",
+      hi:"मैं चाय/कॉफी भी छोड़ सकता हूँ, पर तुम्हारी आवाज़ और हँसी बिल्कुल नहीं! मान जाओ ना?",
+      en:"I could survive without morning coffee, but not without your laugh. Please let me make you grin today!"
+    },
+    promise:{hinglish:"Chai Date Pending ☕",hi:"चाय डेट पेंडिंग ☕",en:"Coffee Date On Me ☕"}
+  },
+  {
+    id:"heart-yours",cat:"romantic",emoji:"🌹",bg1:"#4a0427",bg2:"#1d0210",accent:"#f472b6",pattern:"petals",
+    title:{hinglish:"Mera Dil Sirf Tumhara",hi:"मेरा दिल सिर्फ़ तुम्हारा",en:"My Heart Chose You"},
+    msg:{
+      hinglish:"Duniya bhar ki shikayatein ek taraf, aur tumhara ek 'theek hai baba' doosri taraf. You're my favorite person.",
+      hi:"दुनिया भर की शिकायतें एक तरफ़, और तुम्हारा एक 'ठीक है बाबा' दूसरी तरफ़। तुम मेरी सबसे ख़ास हो।",
+      en:"No matter how silly our little arguments get, you are always my favorite person to come back to."
+    },
+    promise:{hinglish:"Forever Grateful For You 🌹",hi:"हमेशा तुम्हारे लिए आभारी 🌹",en:"Grateful For You Always 🌹"}
+  },
+  {
+    id:"momos-treaty",cat:"treat",emoji:"🥟",bg1:"#31102f",bg2:"#140514",accent:"#f9a8d4",pattern:"hearts",
+    title:{hinglish:"Momos Peace Treaty",hi:"मोमोज़ पीस ट्रीटी",en:"Snack Peace Treaty"},
+    msg:{
+      hinglish:"Chup-chaap gussa chhodo, taiyaar ho jao! Garma-garam momos + teekhi chutney meri taraf se.",
+      hi:"चुप-चाप गुस्सा छोड़ो, तैयार हो जाओ! गरमा-गरम मोमोज़ + तीखी चटनी मेरी तरफ़ से।",
+      en:"Drop the grumpy face and get ready! Hot snacks, your favorite drink, and my undivided attention — on me."
+    },
+    promise:{hinglish:"100% Extra Chutney Included",hi:"100% एक्स्ट्रा चटनी के साथ",en:"Zero Excuses, Full Treat"}
+  },
+  {
+    id:"chhoti-narazgi",cat:"romantic",emoji:"💖",bg1:"#1e1b4b",bg2:"#0a0920",accent:"#a5b4fc",pattern:"stars",
+    title:{hinglish:"Chhoti Narazgi, Bada Pyaar",hi:"छोटी नाराज़गी, बड़ा प्यार",en:"Small Fight, Endless Love"},
+    msg:{
+      hinglish:"Har rishte mein nok-jhok hoti hai, par usse zyada zaroori hai ek doosre ko mana lena. I love you so much.",
+      hi:"हर रिश्ते में नोक-झोंक होती है, पर उससे ज़्यादा ज़रूरी है एक-दूसरे को मना लेना। आई लव यू सो मच।",
+      en:"Little bumps happen, what matters is choosing each other after. Thank you for being patient with me."
+    },
+    promise:{hinglish:"Together Always ✨",hi:"हमेशा साथ ✨",en:"Always Better Together ✨"}
+  },
+  {
+    id:"hug-tonight",cat:"promise",emoji:"🤗",bg1:"#14532d",bg2:"#052010",accent:"#86efac",pattern:"hearts",
+    title:{hinglish:"Ek Lamba Hug Chalega?",hi:"एक लंबा हग चलेगा?",en:"Let's Hug It Out"},
+    msg:{
+      hinglish:"Saari tension side mein rakhte hain. Bas ek lamba hug, dil ki baat, aur phir se wahi pyari si vibe.",
+      hi:"सारी टेंशन साइड में रखते हैं। बस एक लंबा हग, दिल की बात, और फिर से वही प्यारी सी वाइब।",
+      en:"Let's leave the stress behind. One long hug, an honest talk, and back to our favorite calm vibe."
+    },
+    promise:{hinglish:"Listening With Zero Interruptions",hi:"पूरी बात ध्यान से सुनूँगा",en:"All Ears, Full Heart"}
+  }
+];
+
+let mnTone="hinglish",mnFilter="All",mnTreat="choco",mnModalState=null,mnPleaIdx=0,mnRecipientMode=false;
+function getMnTreatObj(id){return MANANA_TREATS.find(t=>t.id===id)||MANANA_TREATS[0]}
+function getMnState(cardId){
+  const her=(document.getElementById("mnHerName").value||"").trim()||(mnTone==="en"?"My Love":"Jaan");
+  const from=(document.getElementById("mnYourName").value||"").trim();
+  const note=(document.getElementById("mnCustomNote").value||"").trim();
+  return{cid:cardId,to:her,from,note,treat:mnTreat,tone:mnTone};
+}
+function buildMananaUrl(st){
+  const baseUrl=window.location.href.split(/[?#]/)[0];
+  const rawTheme=(document.getElementById("themeSelect")||{}).value||"dark";
+  const safeTheme=VALID_THEMES.has(rawTheme)?rawTheme:"dark";
+  const p=new URLSearchParams({manana:"1",cid:st.cid,to:st.to,tone:st.tone,lang:currentLang,theme:safeTheme});
+  if(st.from)p.set("from",st.from);
+  if(st.treat&&st.treat!=="none")p.set("treat",st.treat);
+  if(st.note)p.set("note",st.note);
+  return`${baseUrl}?${p.toString()}`;
+}
+function buildMananaShareText(card,st){
+  const t=card.title[st.tone]||card.title.hinglish;
+  const m=st.note||(card.msg[st.tone]||card.msg.hinglish);
+  const trObj=getMnTreatObj(st.treat);
+  const trLine=trObj.badge?`\n${trObj.badge}`:"";
+  const sig=st.from?`\n— ${st.from}`:"";
+  const url=buildMananaUrl(st);
+  return`${card.emoji} ${t}\n\nDear ${st.to},\n${m}${trLine}${sig}\n\n💌 Open your interactive card:\n${url}`;
+}
+function drawMananaCard(canvas,card,st){
+  if(!canvas||!card)return;
+  const c=canvas.getContext("2d"),cw=600,ch=750;
+  c.save();
+  c.clearRect(0,0,canvas.width,canvas.height);
+  c.scale(canvas.width/cw,canvas.height/ch);
+  let seed=card.id.length*113+cw+card.accent.charCodeAt(1);
+  const rand=()=>seededRand(seed++);
+  c.textAlign="center";c.shadowBlur=0;
+  const g=c.createLinearGradient(0,0,cw,ch);g.addColorStop(0,card.bg1);g.addColorStop(1,card.bg2);
+  c.fillStyle=g;c.fillRect(0,0,cw,ch);
+  const rg=c.createRadialGradient(cw/2,ch*0.32,20,cw/2,ch*0.38,cw*0.68);
+  rg.addColorStop(0,card.accent+"44");rg.addColorStop(1,"transparent");
+  c.fillStyle=rg;c.fillRect(0,0,cw,ch);
+  // Decorative background pattern
+  c.save();
+  if(card.pattern==="hearts"){for(let i=0;i<16;i++){c.globalAlpha=0.14+rand()*0.2;c.font=`${18+rand()*26}px sans-serif`;c.fillText(i%3===0?"💗":"❤️",rand()*cw,rand()*ch)}}
+  else if(card.pattern==="petals"){for(let i=0;i<18;i++){c.globalAlpha=0.16+rand()*0.2;c.font=`${18+rand()*24}px sans-serif`;c.fillText(i%2===0?"🌸":"🌹",rand()*cw,rand()*ch)}}
+  else if(card.pattern==="bubbles"){for(let i=0;i<16;i++){c.globalAlpha=0.14+rand()*0.18;c.strokeStyle=card.accent;c.lineWidth=2;c.beginPath();c.arc(rand()*cw,rand()*ch,12+rand()*34,0,Math.PI*2);c.stroke()}}
+  else{for(let i=0;i<24;i++){c.globalAlpha=0.22+rand()*0.4;c.fillStyle=i%2===0?"#ffffff":card.accent;c.font=`${12+rand()*20}px sans-serif`;c.fillText(i%3===0?"✨":"★",rand()*cw,rand()*ch)}}
+  c.restore();
+  // Frame
+  c.strokeStyle=card.accent+"aa";c.lineWidth=4;c.strokeRect(20,20,cw-40,ch-40);
+  c.strokeStyle="rgba(255,255,255,0.22)";c.lineWidth=1.5;c.strokeRect(30,30,cw-60,ch-60);
+  // Recipient pill
+  const toText=`FOR ${String(st.to||"JAAN").toUpperCase()}`;
+  c.font="700 20px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";
+  const pillW=Math.min(cw-100,Math.max(180,c.measureText(toText).width+52));
+  c.fillStyle="rgba(255,255,255,0.12)";
+  c.beginPath();c.roundRect((cw-pillW)/2,58,pillW,42,21);c.fill();
+  c.strokeStyle=card.accent+"99";c.lineWidth=1.5;c.stroke();
+  c.fillStyle="#ffffff";c.fillText(toText,cw/2,86,pillW-24);
+  // Main emoji
+  c.shadowColor=card.accent;c.shadowBlur=32;c.font="96px sans-serif";c.fillText(card.emoji,cw/2,205);c.shadowBlur=0;
+  // Title
+  const title=card.title[st.tone]||card.title.hinglish;
+  c.font="800 36px 'Syne','Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle=card.accent;
+  const titleLines=wrapLines(c,title,cw-96).slice(0,2);
+  let y=272;
+  titleLines.forEach(line=>{c.fillText(line,cw/2,y,cw-96);y+=44});
+  // Message
+  const bodyText=st.note||(card.msg[st.tone]||card.msg.hinglish);
+  c.font="500 25px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle="rgba(255,255,255,0.94)";
+  const msgLines=wrapLines(c,bodyText,cw-110).slice(0,5);
+  y+=22;
+  msgLines.forEach(line=>{c.fillText(line,cw/2,y,cw-100);y+=36});
+  // Treat badge if selected
+  const trObj=getMnTreatObj(st.treat);
+  if(trObj.badge){
+    const by=Math.max(y+22,ch-175);
+    c.font="700 20px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";
+    const bw=Math.min(cw-90,Math.max(240,c.measureText(trObj.badge).width+44));
+    c.fillStyle=card.accent;
+    c.beginPath();c.roundRect((cw-bw)/2,by,bw,44,22);c.fill();
+    c.fillStyle="#140812";c.fillText(trObj.badge,cw/2,by+29,bw-24);
+  }
+  // Promise line
+  const prom=card.promise[st.tone]||card.promise.hinglish;
+  c.font="600 19px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle="rgba(255,255,255,0.78)";
+  c.fillText(prom,cw/2,ch-96,cw-96);
+  // Signature
+  const sig=st.from?`— Always yours, ${st.from}`:"— Made with love just for you ❤️";
+  c.font="700 22px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif";c.fillStyle=card.accent;
+  c.fillText(sig,cw/2,ch-56,cw-96);
+  c.restore();
+}
+function renderMananaControls(){
+  document.getElementById("mananaTreatRow").innerHTML=MANANA_TREATS.map(t=>`<button type="button" class="manana-chip ${t.id===mnTreat?"active":""}" data-mn-treat="${escapeHtml(t.id)}" aria-pressed="${t.id===mnTreat?"true":"false"}">${escapeHtml(t.label[mnTone]||t.label.hinglish)}</button>`).join("");
+  document.getElementById("mananaFilterRow").innerHTML=MANANA_CATS.map(cat=>`<button type="button" class="manana-chip ${cat.id===mnFilter?"active":""}" data-mn-cat="${escapeHtml(cat.id)}" aria-pressed="${cat.id===mnFilter?"true":"false"}">${escapeHtml(cat.label[mnTone]||cat.label.hinglish)}</button>`).join("");
+  document.querySelectorAll(".manana-tone-btn").forEach(b=>{
+    const active=b.dataset.tone===mnTone;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active?"true":"false");
+  });
+}
+function renderManana(){
+  renderMananaControls();
+  const list=mnFilter==="All"?mananaCards:mananaCards.filter(c=>c.cat===mnFilter);
+  const grid=document.getElementById("mananaGrid");
+  grid.innerHTML=list.map(c=>`
+    <article class="manana-card" style="border-color:${escapeHtml(c.accent)}55">
+      <div class="manana-canvas-wrap" data-mn-open="${escapeHtml(c.id)}" role="button" tabindex="0" aria-label="Preview ${escapeHtml(c.title[mnTone]||c.title.hinglish)}">
+        <canvas class="manana-canvas" id="mnc-${escapeHtml(c.id)}" width="600" height="750"></canvas>
+      </div>
+      <div class="manana-card-body">
+        <div class="manana-card-top">
+          <div class="manana-card-title">${escapeHtml(c.title[mnTone]||c.title.hinglish)}</div>
+          <span class="manana-cat-pill">${escapeHtml((MANANA_CATS.find(x=>x.id===c.cat)?.label[mnTone]||c.cat).replace(/^[^\s]+\s/,""))}</span>
+        </div>
+        <div class="manana-actions">
+          <button type="button" class="mn-btn mn-dl" data-mn-dl="${escapeHtml(c.id)}">⬇ PNG</button>
+          <button type="button" class="mn-btn mn-wa" data-mn-wa="${escapeHtml(c.id)}">💬 WhatsApp</button>
+          <button type="button" class="mn-btn" data-mn-copy="${escapeHtml(c.id)}">📋 Copy</button>
+          <button type="button" class="mn-btn mn-link" data-mn-open="${escapeHtml(c.id)}">🔗 Link / Try</button>
+        </div>
+      </div>
+    </article>`).join("");
+  list.forEach(c=>drawMananaCard(document.getElementById("mnc-"+c.id),c,getMnState(c.id)));
+  attachTilt();
+}
+function openMananaModal(card,st,isRecipient=false){
+  mnModalState={card,st};mnPleaIdx=0;mnRecipientMode=isRecipient;
+  const modal=document.getElementById("mananaModal");
+  document.getElementById("mananaModalHeading").textContent=isRecipient?`💌 ${st.from?st.from+" sent you":"Special Card For"} ${st.to}`:`${card.emoji} ${card.title[st.tone]||card.title.hinglish}`;
+  drawMananaCard(document.getElementById("mananaModalCanvas"),card,st);
+  document.getElementById("mananaPleaBubble").classList.remove("show");
+  document.getElementById("mananaPleaBubble").textContent="";
+  document.getElementById("mananaSuccessBox").classList.remove("show");
+  document.getElementById("mananaDecisionRow").style.display="flex";
+  document.getElementById("mananaForgiveBtn").textContent=st.tone==="en"?"💖 I Forgive You!":(st.tone==="hi"?"💖 मान गई!":"💖 Maan Gayi!");
+  document.getElementById("mananaAngryBtn").textContent=st.tone==="en"?"😤 Still Mad":(st.tone==="hi"?"😤 अभी नहीं":"😤 Abhi Nahi");
+  document.getElementById("mananaAngryBtn").style.transform="";
+  const url=buildMananaUrl(st);
+  document.getElementById("mananaModalUrl").textContent=url;
+  document.getElementById("mananaShareBox").style.display=isRecipient?"none":"flex";
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  if(isRecipient){for(let i=0;i<18;i++)setTimeout(()=>spawnPetal(["#ff75a0","#fda4af","#f472b6","#e11d64"],"hearts"),i*90)}
+}
+function openMananaFromParams(p){
+  const cid=(p.get("cid")||"sorry-jaan").trim();
+  const card=mananaCards.find(x=>x.id===cid)||mananaCards[0];
+  const rawTone=(p.get("tone")||"hinglish").trim();
+  const tone=["hinglish","hi","en"].includes(rawTone)?rawTone:"hinglish";
+  const rawTreat=(p.get("treat")||"none").trim();
+  const treat=MANANA_TREATS.some(x=>x.id===rawTreat)?rawTreat:"none";
+  const st={
+    cid:card.id,
+    to:((p.get("to")||"").trim()||(tone==="en"?"My Love":"Jaan")).slice(0,32),
+    from:(p.get("from")||"").trim().slice(0,32),
+    note:(p.get("note")||"").trim().slice(0,160),
+    treat,tone
+  };
+  document.querySelectorAll(".nav-tab").forEach(b=>{const a=b.dataset.tab==="manana";b.classList.toggle("active",a);b.setAttribute("aria-selected",a?"true":"false")});
+  document.querySelectorAll(".section-page").forEach(s=>s.classList.remove("active"));
+  document.getElementById("tab-manana").classList.add("active");
+  mnTone=tone;mnTreat=treat;
+  renderManana();
+  openMananaModal(card,st,true);
+}
+function closeMananaModal(){
+  const modal=document.getElementById("mananaModal");if(!modal||!modal.classList.contains("open"))return;
+  modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+function downloadMananaPng(card,st){
+  const tmp=document.createElement("canvas");tmp.width=720;tmp.height=900;
+  drawMananaCard(tmp,card,st);
+  const a=document.createElement("a");
+  a.download=`sorry-${(st.to||"jaan").replace(/[^a-zA-Z0-9\u0900-\u097F]+/g,"-")}-${card.id}.png`;
+  a.href=tmp.toDataURL("image/png");a.click();
+  showToast("💌 Card PNG downloaded!");trackShare();
+}
+document.getElementById("mananaToneTabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tone]");if(!b)return;mnTone=b.dataset.tone;renderManana();
+});
+document.getElementById("mananaTreatRow").addEventListener("click",e=>{
+  const b=e.target.closest("[data-mn-treat]");if(!b)return;mnTreat=b.dataset.mnTreat;renderManana();
+});
+document.getElementById("mananaFilterRow").addEventListener("click",e=>{
+  const b=e.target.closest("[data-mn-cat]");if(!b)return;mnFilter=b.dataset.mnCat;renderManana();
+});
+["mnHerName","mnYourName","mnCustomNote"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",()=>{
+    const list=mnFilter==="All"?mananaCards:mananaCards.filter(c=>c.cat===mnFilter);
+    list.forEach(c=>drawMananaCard(document.getElementById("mnc-"+c.id),c,getMnState(c.id)));
+  });
+});
+document.getElementById("mananaGrid").addEventListener("click",e=>{
+  const dl=e.target.closest("[data-mn-dl]");
+  const wa=e.target.closest("[data-mn-wa]");
+  const cp=e.target.closest("[data-mn-copy]");
+  const op=e.target.closest("[data-mn-open]");
+  if(dl){const c=mananaCards.find(x=>x.id===dl.dataset.mnDl);if(c)downloadMananaPng(c,getMnState(c.id));return}
+  if(wa){const c=mananaCards.find(x=>x.id===wa.dataset.mnWa);if(c){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMananaShareText(c,getMnState(c.id)))}`);trackShare()}return}
+  if(cp){const c=mananaCards.find(x=>x.id===cp.dataset.mnCopy);if(c){copyText(buildMananaShareText(c,getMnState(c.id)),"💌 Sorry message + link copied!");trackShare()}return}
+  if(op){const c=mananaCards.find(x=>x.id===op.dataset.mnOpen);if(c)openMananaModal(c,getMnState(c.id),false)}
+});
+document.getElementById("mananaGrid").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const op=e.target.closest(".manana-canvas-wrap[data-mn-open]");
+    if(op){e.preventDefault();const c=mananaCards.find(x=>x.id===op.dataset.mnOpen);if(c)openMananaModal(c,getMnState(c.id),false)}
+  }
+});
+document.getElementById("mananaModalClose").addEventListener("click",closeMananaModal);
+document.getElementById("mananaModal").addEventListener("click",e=>{if(e.target===document.getElementById("mananaModal"))closeMananaModal()});
+document.getElementById("mananaForgiveBtn").addEventListener("click",()=>{
+  if(!mnModalState)return;
+  const st=mnModalState.st,trObj=getMnTreatObj(st.treat);
+  document.getElementById("mananaDecisionRow").style.display="none";
+  document.getElementById("mananaPleaBubble").classList.remove("show");
+  const trNote=trObj.badge?` (${trObj.badge})`:"";
+  document.getElementById("mananaSuccessText").textContent=st.tone==="en"?`Yayyy ${st.to}! Thank you for forgiving me ❤️${trNote}`:(st.tone==="hi"?`येय्य ${st.to}! माफ़ करने के लिए शुक्रिया जान ❤️${trNote}`:`Yayyy ${st.to}! Maaf karne ke liye thank you jaan ❤️${trNote}`);
+  document.getElementById("mananaSuccessBox").classList.add("show");
+  spawnConfetti();
+});
+document.getElementById("mananaAngryBtn").addEventListener("click",()=>{
+  if(!mnModalState)return;
+  const st=mnModalState.st;
+  const list=MANANA_PLEAS[st.tone]||MANANA_PLEAS.hinglish;
+  const bubble=document.getElementById("mananaPleaBubble");
+  bubble.textContent=list[mnPleaIdx%list.length];
+  bubble.classList.add("show");
+  mnPleaIdx++;
+  const btn=document.getElementById("mananaAngryBtn");
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced){
+    const dx=(Math.random()*28-14).toFixed(0),dy=(Math.random()*10-5).toFixed(0);
+    btn.style.transform=`translate(${dx}px,${dy}px) scale(${Math.max(0.84,1-mnPleaIdx*0.03).toFixed(2)})`;
+  }
+});
+document.getElementById("mananaReplyWaBtn").addEventListener("click",()=>{
+  if(!mnModalState)return;
+  const st=mnModalState.st,trObj=getMnTreatObj(st.treat);
+  const trText=trObj.badge?` Ab ${trObj.label[st.tone]||trObj.label.hinglish} pakka!`:"";
+  const msg=st.tone==="en"?`Okay, I forgive you! ❤️${trObj.badge?" "+trObj.badge:""}`:`Haan baba, maan gayi! ❤️${trText}`;
+  openExternal(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+});
+document.getElementById("mananaModalDlBtn").addEventListener("click",()=>{if(mnModalState)downloadMananaPng(mnModalState.card,mnModalState.st)});
+document.getElementById("mananaModalWaBtn").addEventListener("click",()=>{if(mnModalState){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMananaShareText(mnModalState.card,mnModalState.st))}`);trackShare()}});
+document.getElementById("mananaModalCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaUrl(mnModalState.st),"🔗 Interactive card link copied!");trackShare()}});
+document.getElementById("mananaModalMsgCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaShareText(mnModalState.card,mnModalState.st),"💌 Message + link copied!");trackShare()}});
 
 /* ══ INIT ══ */
 async function init(){
