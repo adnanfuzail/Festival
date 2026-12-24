@@ -18,7 +18,9 @@
 <link rel="manifest" href="manifest.json"/>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E"/>
 <title>🎉 FestivCount — Festival History, Greetings & Cards</title>
-<!-- AdSense: disabled while publisher ID is a placeholder. Set ADSENSE_CONFIG.enabled = true and replace client/slot IDs in script below once approved. -->
+<meta name="google-adsense-account" content="ca-pub-6908669787293451"/>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6908669787293451" crossorigin="anonymous"></script>
+<!-- Manual ad slots stay disabled until real Ad Unit slot IDs are created & approved. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1948,18 +1950,20 @@ function applyLanguage(lang,notify=false){
 /* ══ CONFIG ══ */
 const VALID_THEMES=new Set(["dark","vibrant","minimal","golden","ocean"]);
 const ADSENSE_CONFIG={
-  enabled:false, // Set to true after replacing with your approved AdSense publisher ID & slots
-  client:"ca-pub-XXXXXXXXXXXXXXXX",
+  enabled:false, // Keep false until you replace the placeholder slot IDs below with real AdSense Ad Unit slot IDs (Auto Ads run via the <head> script).
+  client:"ca-pub-6908669787293451",
   slots:{top:"1234567890",mid:"0987654321",sidebar:"1122334455",modal:"5566778899"}
 };
 function initAds(){
   if(!ADSENSE_CONFIG.enabled||!ADSENSE_CONFIG.client||ADSENSE_CONFIG.client.includes("XXXX"))return;
   document.body.classList.add("ads-enabled");
-  const script=document.createElement("script");
-  script.async=true;
-  script.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
-  script.crossOrigin="anonymous";
-  document.head.appendChild(script);
+  if(!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')){
+    const script=document.createElement("script");
+    script.async=true;
+    script.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
+    script.crossOrigin="anonymous";
+    document.head.appendChild(script);
+  }
   const map=[
     ["adTopSlot",ADSENSE_CONFIG.slots.top,"horizontal","display:block;width:100%;max-width:728px;"],
     ["adMidSlot",ADSENSE_CONFIG.slots.mid,"fluid","display:block;width:100%;"],
