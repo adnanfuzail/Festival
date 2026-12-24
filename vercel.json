@@ -1,5 +1,9 @@
 {
   "cleanUrls": false,
+  "rewrites": [
+    { "source": "/for/:slug", "destination": "/index.html" },
+    { "source": "/wish/:slug", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

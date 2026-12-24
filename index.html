@@ -510,11 +510,12 @@ body.minimal .manana-cat-pill{color:#9f1239;background:rgba(225,29,100,0.1)}
       <div class="manana-share-box" id="mananaShareBox">
         <div class="manana-share-url" id="mananaModalUrl"></div>
         <div class="manana-actions">
-          <button class="mn-btn mn-dl" type="button" id="mananaModalDlBtn">⬇ Download PNG</button>
-          <button class="mn-btn mn-wa" type="button" id="mananaModalWaBtn">💬 Send on WhatsApp</button>
-          <button class="mn-btn" type="button" id="mananaModalCopyBtn">📋 Copy Link</button>
-          <button class="mn-btn" type="button" id="mananaModalMsgCopyBtn">💌 Copy Msg</button>
+          <button class="mn-btn mn-dl" type="button" id="mananaModalNativeShareBtn">📤 Share</button>
+          <button class="mn-btn mn-wa" type="button" id="mananaModalWaBtn">💬 WhatsApp</button>
+          <button class="mn-btn" type="button" id="mananaModalCopyBtn">🔗 Copy Link</button>
+          <button class="mn-btn" type="button" id="mananaModalDlBtn">⬇ Download PNG</button>
         </div>
+        <button class="mn-btn" type="button" id="mananaModalMsgCopyBtn" style="width:100%">💌 Copy Message + Link</button>
       </div>
     </div>
   </div>
@@ -928,6 +929,7 @@ body.minimal .manana-cat-pill{color:#9f1239;background:rgba(225,29,100,0.1)}
       <div class="link-result-label" data-i18n="linkResultLabel">🔗 Your Personalised Link</div>
       <div class="link-url" id="linkUrl"></div>
       <div class="link-actions">
+        <button class="btn-copy" type="button" id="linkNativeShareBtn">📤 Share</button>
         <button class="btn-copy" type="button" data-i18n="copyBtn" onclick="copyGeneratedLink()">📋 Copy</button>
         <button class="btn-wa" type="button" onclick="shareGenWA()">WhatsApp</button>
         <button class="btn-tw" type="button" onclick="shareGenTW()">Twitter</button>
@@ -2381,10 +2383,10 @@ el.msg.addEventListener("input",updateCharCount);
 function autoFill(){if(hasSharedGreeting)return;const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";if(f)el.msg.value=getRandMsg(f)+sig;else if(next){const days=Math.ceil((next.full-new Date())/86400000);el.msg.value=d.autoUpcoming(next.emoji,festLabel(next.name),days)+sig}updateCharCount();updateGreetingBanner()}
 
 /* ══ SHARE ══ */
-function buildMsg(){const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${festLabel(f.name)}`:(next?`${next.emoji} ${festLabel(next.name)}`:"");const u=el.msg.value.trim();return(u||(d.happyFest("",name).trim()+sig))+`\n\n🌐 ${window.location.href}`}
+function buildMsg(){const d=tr();const f=getTodayFestival(),next=getNextFestival();const sig=getUser()?`\n\n— ${getUser()}`:"";const name=f?`${f.emoji} ${festLabel(f.name)}`:(next?`${next.emoji} ${festLabel(next.name)}`:"");const u=el.msg.value.trim();return(u||(d.happyFest("",name).trim()+sig))+`\n\n🌐 ${cleanBaseUrl()}`}
 function shareMessage(){const t=buildMsg();if(navigator.share){navigator.share({title:"FestivCount",text:t}).then(()=>trackShare()).catch(()=>{})}else{openExternal(`https://wa.me/?text=${encodeURIComponent(t)}`);trackShare()}}
 function shareWhatsApp(){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMsg())}`);trackShare()}
-function shareFacebook(){openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`)}
+function shareFacebook(){openExternal(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(cleanBaseUrl())}`)}
 function shareTwitter(){openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent(buildMsg())}`);trackShare()}
 function copyMsg(){copyText(buildMsg(),tr().toasts.copied)}
 function trackShare(){shareCount++;storageSet("sc",shareCount);updateLinkStats()}
@@ -2421,7 +2423,7 @@ function renderModalArticle(a){
   document.getElementById("modalMeta").innerHTML=`<span>📂 ${escapeHtml(catLabel(a.cat))}</span><span>📖 ${escapeHtml(a.words)} ${escapeHtml(d.wordsLabel)}</span><span>⏱ ${escapeHtml(a.read)} ${escapeHtml(d.readTimeLabel)}</span>`;
   const note=d.articleLangNote?`<div class="article-note">${escapeHtml(d.articleLangNote)}</div>`:"";
   const slug=ARTICLE_SLUGS[a.id];
-  const fullLink=slug?`<a class="modal-full-link" href="articles/${escapeHtml(slug)}.html">${escapeHtml(d.openFullArticle)}</a>`:"";
+  const fullLink=slug?`<a class="modal-full-link" href="${escapeHtml(appHref(`articles/${slug}.html`))}">${escapeHtml(d.openFullArticle)}</a>`:"";
   document.getElementById("modalBody").innerHTML=note+a.content+fullLink;
 }
 function openArticle(id){
@@ -3276,6 +3278,77 @@ function downloadCard(idx,name){
   const a=document.createElement("a");a.download=`${name.replace(/\s+/g,"-")}-greeting-FestivCount.png`;a.href=cardCanvas.toDataURL("image/png");a.click();showToast(tr().toasts.cardDownloaded);trackShare();
 }
 
+/* ══ CLEAN SHARE LINK CODEC & ROUTER ══ */
+const SHARE_SEP="\x1f";
+const SHARE_THEMES=["dark","vibrant","minimal","golden","ocean"];
+const SHARE_LANGS=["en","mr","hi","gu","ta","bn","ur"];
+const SHARE_TONES=["hinglish","hi","en"];
+const isHttpOrigin=()=>location.protocol==="http:"||location.protocol==="https:";
+const isDeepSharePath=()=>/^\/(for|wish)\/[^/]+\/?$/.test(location.pathname);
+function cleanBaseUrl(){
+  if(isHttpOrigin())return location.origin+"/";
+  return window.location.href.split(/[?#]/)[0];
+}
+function appHref(rel){return(isHttpOrigin()&&isDeepSharePath()?"/":"")+rel}
+function fixRelativeLinksForDeepPath(){
+  if(!isHttpOrigin()||!isDeepSharePath())return;
+  document.querySelectorAll('a[href$=".html"],link[rel="manifest"]').forEach(node=>{
+    const h=node.getAttribute("href");
+    if(h&&!/^(https?:|mailto:|\/|#)/.test(h))node.setAttribute("href","/"+h);
+  });
+}
+function makeSlug(text,fallback="card"){
+  const s=String(text||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28);
+  return s||fallback;
+}
+function bytesToB64Url(bytes){
+  let bin="";for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64UrlToBytes(str){
+  const pad=str.length%4?"=".repeat(4-(str.length%4)):"";
+  const bin=atob(str.replace(/-/g,"+").replace(/_/g,"/")+pad);
+  const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function encodeShareToken(prefix,parts){
+  const trimmed=[...parts];
+  while(trimmed.length>0&&(trimmed[trimmed.length-1]===""||trimmed[trimmed.length-1]==null))trimmed.pop();
+  const payload=trimmed.map(v=>v==null?"":String(v)).join(SHARE_SEP);
+  const bytes=new TextEncoder().encode(payload);
+  return prefix+bytesToB64Url(bytes);
+}
+function decodeShareToken(token,expectedPrefix){
+  try{
+    if(!token||!token.startsWith(expectedPrefix)||token.length>800)return null;
+    const raw=token.slice(expectedPrefix.length);
+    if(!/^[A-Za-z0-9\-_]+$/.test(raw))return null;
+    const bytes=b64UrlToBytes(raw);
+    return new TextDecoder().decode(bytes).split(SHARE_SEP);
+  }catch(e){return null}
+}
+function buildCleanShareUrl(kind,slugText,token){
+  const slug=makeSlug(slugText,kind==="for"?"special":"greeting");
+  if(isHttpOrigin())return`${location.origin}/${kind}/${slug}#${token}`;
+  return`${cleanBaseUrl()}#${kind}/${slug}/${token}`;
+}
+function extractTokenFromLocation(){
+  const hash=(location.hash||"").replace(/^#/,"");
+  if(!hash)return"";
+  const m=hash.match(/^(?:for|wish)\/[^/]+\/([A-Za-z0-9\-_]+)$/);
+  return m?m[1]:hash;
+}
+function shareNativeOrWA(title,text,url){
+  if(navigator.share){
+    navigator.share({title,text,url}).then(()=>trackShare()).catch(err=>{
+      if(err&&err.name==="AbortError")return;
+      openExternal(`https://wa.me/?text=${encodeURIComponent(text+"\n\n"+url)}`);trackShare();
+    });
+  }else{
+    openExternal(`https://wa.me/?text=${encodeURIComponent(text+"\n\n"+url)}`);trackShare();
+  }
+}
+
 /* ══ CUSTOM LINK GENERATOR ══ */
 function populateLinkFest(){
   const sel=document.getElementById("linkFest");const prev=sel.value;
@@ -3292,9 +3365,10 @@ function generateLink(){
   const theme=document.getElementById("linkTheme").value;
   if(!name){showToast(d.toasts.enterName);return}
   const safeTheme=VALID_THEMES.has(theme)?theme:"dark";
-  const params=new URLSearchParams({from:name,msg:msg||"",fest:fest,theme:safeTheme,lang:currentLang});
-  const baseUrl=window.location.href.split(/[?#]/)[0];
-  generatedLink=`${baseUrl}?${params.toString()}`;
+  const tIdx=Math.max(0,SHARE_THEMES.indexOf(safeTheme));
+  const lIdx=Math.max(0,SHARE_LANGS.indexOf(currentLang));
+  const token=encodeShareToken("w",[fest,name,tIdx,lIdx,msg]);
+  generatedLink=buildCleanShareUrl("wish",fest,token);
   generatedFest=fest;generatedName=name;generatedMsg=msg;
   document.getElementById("linkUrl").textContent=generatedLink;
   const f=festivals.find(x=>x.name===fest)||{emoji:"🎉",msg:["Wishing you joy!"]};
@@ -3305,8 +3379,13 @@ function generateLink(){
   linkCount++;storageSet("lc",linkCount);
   updateLinkStats();showToast(d.toasts.linkReady);
 }
+const linkNativeBtn=document.getElementById("linkNativeShareBtn");
+if(linkNativeBtn)linkNativeBtn.addEventListener("click",()=>{
+  if(!generatedLink)return;
+  shareNativeOrWA(`FestivCount — ${festLabel(generatedFest)}`,`🎉 ${festLabel(generatedFest)} wishes from ${generatedName}`,generatedLink);
+});
 function copyGeneratedLink(){if(generatedLink)copyText(generatedLink,tr().toasts.linkCopied)}
-function shareGenWA(){if(!generatedLink)return;openExternal(`https://wa.me/?text=${encodeURIComponent("🎉 "+festLabel(generatedFest)+" — "+generatedName+"\n\n"+generatedLink)}`);trackShare()}
+function shareGenWA(){if(!generatedLink)return;openExternal(`https://wa.me/?text=${encodeURIComponent("🎉 "+festLabel(generatedFest)+" — from "+generatedName+"\n\n"+generatedLink)}`);trackShare()}
 function shareGenTW(){if(!generatedLink)return;openExternal(`https://twitter.com/intent/tweet?text=${encodeURIComponent(tr().happyFest("🎉",festLabel(generatedFest))+" "+generatedLink)}`);trackShare()}
 function updateLinkStats(){
   document.getElementById("statLinks").textContent=linkCount;
@@ -3314,7 +3393,7 @@ function updateLinkStats(){
   document.getElementById("statShares").textContent=shareCount;
 }
 
-/* ══ READ URL PARAMS (when someone opens a shared link) ══ */
+/* ══ READ URL PARAMS (clean hash links + legacy query links) ══ */
 function applySharedGreeting(data){
   const d=tr();
   const{from,msg,fest,theme}=data;
@@ -3326,9 +3405,52 @@ function applySharedGreeting(data){
   el.badge.textContent=d.personalBadge(from);
   el.greeting.innerText=d.personalHero(f?f.emoji:"🎉",from,lbl||"Celebration");
   el.subGreeting.textContent=greeting;
+  document.title=`${f?f.emoji:"🎉"} ${lbl||"Greeting"} from ${from} — FestivCount`;
   triggerFestBg(f?f.name:"default");
 }
 function readURLParams(){
+  fixRelativeLinksForDeepPath();
+  // 1. New clean hash tokens (#m... for Manana card, #w... for Festival wish)
+  const token=extractTokenFromLocation();
+  if(token.startsWith("m")){
+    const parts=decodeShareToken(token,"m");
+    if(parts&&parts.length>=2){
+      const cidIdx=parseInt(parts[0],10);
+      const card=mananaCards[cidIdx]||mananaCards[0];
+      const to=(parts[1]||"").trim().slice(0,32);
+      const from=(parts[2]||"").trim().slice(0,32);
+      const treatIdx=parseInt(parts[3]||"0",10);
+      const treat=(MANANA_TREATS[treatIdx]||MANANA_TREATS[0]).id;
+      const tone=SHARE_TONES[parseInt(parts[4]||"0",10)]||"hinglish";
+      const theme=SHARE_THEMES[parseInt(parts[5]||"0",10)]||"dark";
+      const lang=SHARE_LANGS[parseInt(parts[6]||"0",10)]||"en";
+      const note=(parts[7]||"").trim().slice(0,160);
+      if(VALID_LANGS.has(lang)){currentLang=lang;storageSet("lang",currentLang)}
+      if(VALID_THEMES.has(theme))applyTheme(theme);
+      setTimeout(()=>openMananaCardData({cid:card.id,to:to||(tone==="en"?"My Love":"Jaan"),from,note,treat,tone},true),120);
+      return;
+    }
+  }
+  if(token.startsWith("w")){
+    const parts=decodeShareToken(token,"w");
+    if(parts&&parts.length>=2){
+      const fest=(parts[0]||"").trim().slice(0,60);
+      const from=(parts[1]||"").trim().slice(0,40);
+      const theme=SHARE_THEMES[parseInt(parts[2]||"0",10)]||"dark";
+      const lang=SHARE_LANGS[parseInt(parts[3]||"0",10)]||"en";
+      const msg=(parts[4]||"").trim().slice(0,240);
+      if(from){
+        if(VALID_LANGS.has(lang)){currentLang=lang;storageSet("lang",currentLang)}
+        hasSharedGreeting=true;
+        sharedParams={from,msg,fest,theme};
+        applySharedGreeting(sharedParams);
+        showToast(tr().toasts.sharedFrom(sharedParams.from));
+        spawnConfetti();
+        return;
+      }
+    }
+  }
+  // 2. Legacy query-param fallback (keeps all older shared links working)
   const p=new URLSearchParams(window.location.search);
   const langParam=(p.get("lang")||"").trim();
   if(VALID_LANGS.has(langParam)){currentLang=langParam;storageSet("lang",currentLang)}
@@ -3583,15 +3705,16 @@ function getMnState(cardId){
   const note=(document.getElementById("mnCustomNote").value||"").trim();
   return{cid:cardId,to:her,from,note,treat:mnTreat,tone:mnTone};
 }
+function getMananaCard(id){return mananaCards.find(x=>x.id===id)||mananaCards[0]}
 function buildMananaUrl(st){
-  const baseUrl=window.location.href.split(/[?#]/)[0];
+  const cidIdx=Math.max(0,mananaCards.findIndex(x=>x.id===st.cid));
+  const treatIdx=Math.max(0,MANANA_TREATS.findIndex(x=>x.id===st.treat));
+  const toneIdx=Math.max(0,SHARE_TONES.indexOf(st.tone));
   const rawTheme=(document.getElementById("themeSelect")||{}).value||"dark";
-  const safeTheme=VALID_THEMES.has(rawTheme)?rawTheme:"dark";
-  const p=new URLSearchParams({manana:"1",cid:st.cid,to:st.to,tone:st.tone,lang:currentLang,theme:safeTheme});
-  if(st.from)p.set("from",st.from);
-  if(st.treat&&st.treat!=="none")p.set("treat",st.treat);
-  if(st.note)p.set("note",st.note);
-  return`${baseUrl}?${p.toString()}`;
+  const themeIdx=Math.max(0,SHARE_THEMES.indexOf(VALID_THEMES.has(rawTheme)?rawTheme:"dark"));
+  const langIdx=Math.max(0,SHARE_LANGS.indexOf(currentLang));
+  const token=encodeShareToken("m",[cidIdx,st.to,st.from||"",treatIdx,toneIdx,themeIdx,langIdx,st.note||""]);
+  return buildCleanShareUrl("for",st.to||"special",token);
 }
 function buildMananaShareText(card,st){
   const t=card.title[st.tone]||card.title.hinglish;
@@ -3600,7 +3723,7 @@ function buildMananaShareText(card,st){
   const trLine=trObj.badge?`\n${trObj.badge}`:"";
   const sig=st.from?`\n— ${st.from}`:"";
   const url=buildMananaUrl(st);
-  return`${card.emoji} ${t}\n\nDear ${st.to},\n${m}${trLine}${sig}\n\n💌 Open your interactive card:\n${url}`;
+  return`${card.emoji} *${t}*\n\nDear ${st.to},\n${m}${trLine}${sig}\n\n💌 Open your card:\n${url}`;
 }
 function drawMananaCard(canvas,card,st){
   if(!canvas||!card)return;
@@ -3719,26 +3842,29 @@ function openMananaModal(card,st,isRecipient=false){
   document.body.style.overflow="hidden";
   if(isRecipient){for(let i=0;i<18;i++)setTimeout(()=>spawnPetal(["#ff75a0","#fda4af","#f472b6","#e11d64"],"hearts"),i*90)}
 }
+function openMananaCardData(st,isRecipient=true){
+  const card=getMananaCard(st.cid);
+  document.querySelectorAll(".nav-tab").forEach(b=>{const a=b.dataset.tab==="manana";b.classList.toggle("active",a);b.setAttribute("aria-selected",a?"true":"false")});
+  document.querySelectorAll(".section-page").forEach(s=>s.classList.remove("active"));
+  document.getElementById("tab-manana").classList.add("active");
+  mnTone=st.tone;mnTreat=st.treat;
+  if(isRecipient)document.title=`💌 For ${st.to}${st.from?" from "+st.from:""} — FestivCount`;
+  renderManana();
+  openMananaModal(card,st,isRecipient);
+}
 function openMananaFromParams(p){
-  const cid=(p.get("cid")||"sorry-jaan").trim();
-  const card=mananaCards.find(x=>x.id===cid)||mananaCards[0];
+  const card=getMananaCard((p.get("cid")||"sorry-jaan").trim());
   const rawTone=(p.get("tone")||"hinglish").trim();
-  const tone=["hinglish","hi","en"].includes(rawTone)?rawTone:"hinglish";
+  const tone=SHARE_TONES.includes(rawTone)?rawTone:"hinglish";
   const rawTreat=(p.get("treat")||"none").trim();
   const treat=MANANA_TREATS.some(x=>x.id===rawTreat)?rawTreat:"none";
-  const st={
+  openMananaCardData({
     cid:card.id,
     to:((p.get("to")||"").trim()||(tone==="en"?"My Love":"Jaan")).slice(0,32),
     from:(p.get("from")||"").trim().slice(0,32),
     note:(p.get("note")||"").trim().slice(0,160),
     treat,tone
-  };
-  document.querySelectorAll(".nav-tab").forEach(b=>{const a=b.dataset.tab==="manana";b.classList.toggle("active",a);b.setAttribute("aria-selected",a?"true":"false")});
-  document.querySelectorAll(".section-page").forEach(s=>s.classList.remove("active"));
-  document.getElementById("tab-manana").classList.add("active");
-  mnTone=tone;mnTreat=treat;
-  renderManana();
-  openMananaModal(card,st,true);
+  },true);
 }
 function closeMananaModal(){
   const modal=document.getElementById("mananaModal");if(!modal||!modal.classList.contains("open"))return;
@@ -3819,9 +3945,16 @@ document.getElementById("mananaReplyWaBtn").addEventListener("click",()=>{
   openExternal(`https://wa.me/?text=${encodeURIComponent(msg)}`);
 });
 document.getElementById("mananaModalDlBtn").addEventListener("click",()=>{if(mnModalState)downloadMananaPng(mnModalState.card,mnModalState.st)});
+document.getElementById("mananaModalNativeShareBtn").addEventListener("click",()=>{
+  if(!mnModalState)return;
+  const{card,st}=mnModalState;
+  const title=card.title[st.tone]||card.title.hinglish;
+  const note=st.note||(card.msg[st.tone]||card.msg.hinglish);
+  shareNativeOrWA(`💌 ${title}`,`${card.emoji} ${title} — Dear ${st.to}, ${note}`,buildMananaUrl(st));
+});
 document.getElementById("mananaModalWaBtn").addEventListener("click",()=>{if(mnModalState){openExternal(`https://wa.me/?text=${encodeURIComponent(buildMananaShareText(mnModalState.card,mnModalState.st))}`);trackShare()}});
-document.getElementById("mananaModalCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaUrl(mnModalState.st),"🔗 Interactive card link copied!");trackShare()}});
-document.getElementById("mananaModalMsgCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaShareText(mnModalState.card,mnModalState.st),"💌 Message + link copied!");trackShare()}});
+document.getElementById("mananaModalCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaUrl(mnModalState.st),"🔗 Clean link copied!");trackShare()}});
+document.getElementById("mananaModalMsgCopyBtn").addEventListener("click",()=>{if(mnModalState){copyText(buildMananaShareText(mnModalState.card,mnModalState.st),"💌 Message + clean link copied!");trackShare()}});
 
 /* ══ INIT ══ */
 async function init(){
